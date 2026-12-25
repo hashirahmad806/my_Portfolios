@@ -15,7 +15,7 @@ const links = [
     <a href={home ? '#hero' : '/'} class="brand">Hashir Ahmad</a>
     <nav aria-label="Main">
       {links.map(([id, text]) => <a class="nav-link" href={`${base}#${id}`}>{text}</a>)}
-      <button class="quick" type="button" data-palette aria-label="Open quick menu"><span class="wide">Ctrl K</span><span class="narrow">Menu</span></button>
+      <button class="quick" type="button" data-palette><span class="sr">Open quick menu </span><span class="wide">Ctrl K</span><span class="narrow">Menu</span></button>
       <a class="btn" href={`${base}#contact`}>Contact</a>
     </nav>
   </div>

@@ -1,11 +1,13 @@
 ---
 ---
-<dl id="inspect" hidden>
+<aside id="inspect" aria-label="Inspect mode" hidden>
+  <dl>
   <div><dt>Frames per second</dt><dd data-fps>…</dd></div>
   <div><dt>Draw calls</dt><dd data-calls>…</dd></div>
   <div><dt>Page loaded in</dt><dd data-load>…</dd></div>
+  </dl>
   <p>Measured in your browser, just now.</p>
-</dl>
+</aside>
 
 <script>
   const panel = document.querySelector<HTMLElement>('#inspect')!
