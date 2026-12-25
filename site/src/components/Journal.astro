@@ -1,0 +1,27 @@
+---
+import Heading from './Heading.astro'
+import { monthYear } from '../lib/format'
+import type { Post } from '../lib/types'
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+---
+{posts.length > 0 && (
+  <section id="journal" class="wrap sec">
+    <Heading label="Journal" lines={['Notes from the work']} />
+    <ul class="list">
+      {posts.slice(0, 6).map((post) => (
+        <li>
+          <a class="item" href={`/journal/${post.slug}/`}>
+            <small>{post.kind === 'entry' ? 'Daily' : 'Post'} · {monthYear(post.date)}</small>
+            <h3>{post.title}</h3>
+            <small>Read →</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .list { list-style: none; }
+</style>

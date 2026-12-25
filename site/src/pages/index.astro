@@ -1,11 +1,26 @@
 ---
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
+import Work from '../components/Work.astro'
+import Milestones from '../components/Milestones.astro'
+import Journal from '../components/Journal.astro'
+import Goals from '../components/Goals.astro'
+import Background from '../components/Background.astro'
+import Credentials from '../components/Credentials.astro'
+import { getContent } from '../lib/content'
+
+const { projects, posts, milestones, goals, certificates } = await getContent()
 ---
 <Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad builds AI agents that keep a person in the loop, and websites that clients can run themselves.">
-  <Header home />
+  <Header home hasJournal={posts.length > 0} />
   <main id="main">
     <section id="hero" class="wrap sec"><h1>I engineer AI agents that ask before they act.</h1></section>
+    <Work projects={projects} />
+    <Milestones milestones={milestones} />
+    <Journal posts={posts} />
+    <Goals goals={goals} />
+    <Background />
+    <Credentials certificates={certificates} />
     <section id="contact" class="wrap sec"><h2>Contact</h2></section>
   </main>
 </Base>

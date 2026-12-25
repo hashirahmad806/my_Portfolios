@@ -1,0 +1,64 @@
+import { createClient } from '@sanity/client'
+import { projects } from '../data/projects'
+import { milestones } from '../data/milestones'
+import { goals } from '../data/goals'
+import { certificates } from '../data/certificates'
+import type { Certificate, Goal, Milestone, Post, Project } from './types'
+
+export type Fetcher = (groq: string) => Promise<unknown[]>
+
+const QUERIES = {
+  project: `*[_type == "project"] | order(order asc){"slug": slug.current, title, problem, summary, stack, flow, gateStep, liveUrl, codeUrl, decision}`,
+  post: `*[_type == "post" || _type == "entry"]{"slug": slug.current, title, "kind": _type, date, summary, tags, body}`,
+  achievement: `*[_type == "achievement"]{date, title, detail}`,
+  goal: `*[_type == "goal"]{text, status}`,
+  certificate: `*[_type == "certificate"] | order(date desc){title, issuer, date, verifyUrl}`,
+}
+
+const sanity: Fetcher = async (groq) => {
+  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID
+  if (!projectId) return []
+  const client = createClient({
+    projectId,
+    dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
+    apiVersion: '2026-12-01',
+    useCdn: false,
+    perspective: 'published',
+    timeout: 10_000,
+  })
+  return client.fetch<unknown[]>(groq)
+}
+
+/** Documents that have every required field, or none if Sanity cannot be reached. */
+async function load<T>(fetcher: Fetcher, groq: string, required: (keyof T)[]): Promise<T[]> {
+  try {
+    const docs = (await fetcher(groq)) as T[]
+    return docs.filter((doc) => required.every((key) => doc?.[key]))
+  } catch (error) {
+    console.warn('Sanity is unreachable, using local content:', (error as Error).message)
+    return []
+  }
+}
+
+const orElse = <T>(found: T[], local: T[]) => (found.length ? found : local)
+
+export async function getContent(fetcher: Fetcher = sanity) {
+  const [project, post, achievement, goal, certificate] = await Promise.all([
+    load<Project>(fetcher, QUERIES.project, ['slug', 'title', 'problem', 'summary']),
+    load<Post>(fetcher, QUERIES.post, ['slug', 'title', 'date']),
+    load<Milestone>(fetcher, QUERIES.achievement, ['date', 'title']),
+    load<Goal>(fetcher, QUERIES.goal, ['text', 'status']),
+    load<Certificate>(fetcher, QUERIES.certificate, ['title', 'issuer', 'date']),
+  ])
+  return {
+    projects: orElse(project, projects).map((p) => ({ ...p, stack: p.stack ?? [], flow: p.flow ?? [] })),
+    posts: post
+      .map((p) => ({ ...p, kind: p.kind ?? 'post', body: p.body ?? [] }))
+      .sort((a, b) => b.date.localeCompare(a.date)),
+    milestones: orElse(achievement, milestones)
+      .map((m) => ({ ...m, date: m.date.slice(0, 7), detail: m.detail ?? '' }))
+      .sort((a, b) => a.date.localeCompare(b.date)),
+    goals: orElse(goal, goals),
+    certificates: orElse(certificate, certificates),
+  }
+}
