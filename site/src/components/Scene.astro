@@ -8,7 +8,7 @@
   async function start() {
     try {
       const { mountScene } = await import('../scene/scene')
-      mountScene(document.querySelector<HTMLCanvasElement>('#gl')!, {
+      await mountScene(document.querySelector<HTMLCanvasElement>('#gl')!, {
         still: document.documentElement.classList.contains('still'),
         small: innerWidth < 880,
       })
@@ -16,7 +16,12 @@
       console.warn('3D is unavailable, keeping the drawing:', (error as Error).message)
     }
   }
-  if (!saving) requestAnimationFrame(() => setTimeout(start, 0))
+  // after everything else has loaded, at a quiet moment
+  const whenQuiet = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200))
+  if (!saving) {
+    if (document.readyState === 'complete') whenQuiet()
+    else addEventListener('load', whenQuiet, { once: true })
+  }
 </script>
 
 <style>

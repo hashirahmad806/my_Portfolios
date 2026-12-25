@@ -9,9 +9,13 @@ import * as heroPart from './hero'
 import * as tracePart from './trace'
 
 /** Draws the page's one scene behind the content. Returns a function that removes it. */
-export function mountScene(canvas: HTMLCanvasElement, { still, small }: { still: boolean; small: boolean }): () => void {
+export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { still: boolean; small: boolean }): Promise<() => void> {
+  // set up in slices, so taps and scrolling are answered in between
+  const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+  await breathe()
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.toneMapping = ACESFilmicToneMapping
+  await breathe()
   const scene = new Scene()
   const camera = new PerspectiveCamera(38, 1, 0.1, 140)
   const fog = new Fog(0x090b0e, 18, 40)
@@ -24,6 +28,7 @@ export function mountScene(canvas: HTMLCanvasElement, { still, small }: { still:
   const warm = new PointLight(SIGNAL, 40, 14)
   scene.add(key, rim, warm)
 
+  await breathe()
   const diagram = heroPart.create(scene, document.querySelector<HTMLElement>('#tags')!)
   const line = tracePart.create(scene)
 
@@ -40,7 +45,7 @@ export function mountScene(canvas: HTMLCanvasElement, { still, small }: { still:
   const traceSection = document.querySelector<HTMLElement>('#trace')!
   const contact = document.querySelector<HTMLElement>('#contact')!
 
-  let mx = 0, my = 0, smooth = scrollY, frameId = 0, reported = 0
+  let mx = 0, my = 0, smooth = scrollY, frameId = 0, reported = 0, drawn = 0
   const size = () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
     renderer.setSize(innerWidth, innerHeight, false)
@@ -50,6 +55,12 @@ export function mountScene(canvas: HTMLCanvasElement, { still, small }: { still:
 
   function draw(ms: number) {
     frameId = 0
+    // phones draw at 30 frames a second, to leave time for touch and save battery
+    if (small && !still && ms - drawn < 30) {
+      frameId = requestAnimationFrame(draw)
+      return
+    }
+    drawn = ms
     const t = still ? 0 : ms * 0.001
     const h = innerHeight
     smooth = still ? scrollY : smooth + (scrollY - smooth) * 0.09
@@ -101,6 +112,8 @@ export function mountScene(canvas: HTMLCanvasElement, { still, small }: { still:
   canvas.addEventListener('webglcontextlost', lost)
   canvas.addEventListener('webglcontextrestored', request)
   size()
+  // shaders compile off the main thread where the browser allows it
+  await renderer.compileAsync(scene, camera)
   request()
 
   return () => {
