@@ -24,7 +24,8 @@ const year = new Date().getFullYear()
     </div>
     <p class="top"><a class="btn" href="#main">Back to top</a></p>
   </div>
-  <p class="mark" aria-hidden="true">Hashir Ahmad</p>
+  <!-- decoration, so it is drawn rather than written -->
+  <svg class="mark wrap" viewBox="0 0 1000 150" aria-hidden="true"><text x="500" y="122" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">Hashir Ahmad</text></svg>
   <div class="wrap base">
     <span>© {year} Hashir Ahmad. Built with Astro and Three.js. <a href="https://github.com/hashirahmad806/my_Portfolios">Source code</a></span>
     <span class="tools">
@@ -43,7 +44,7 @@ const year = new Date().getFullYear()
   ul { list-style: none; }
   li a { display: inline-block; padding: 4px 0; font-size: 14px; color: var(--muted); }
   li a:hover { color: var(--text); }
-  .mark { font-size: clamp(36px, 12.5vw, 176px); font-weight: 800; letter-spacing: -.055em; line-height: 1.1; text-align: center; white-space: nowrap; color: #161b22; margin-top: 32px; user-select: none; }
+  .mark { display: block; width: 100%; margin-top: 32px; fill: #161b22; font: 800 150px var(--sans); letter-spacing: -.055em; user-select: none; }
   .base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: 10px; font: 400 12px var(--mono); color: var(--muted); }
   .base a { text-decoration: underline; }
   .tools { display: flex; gap: 20px; }
