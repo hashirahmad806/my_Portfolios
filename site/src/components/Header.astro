@@ -1,0 +1,37 @@
+---
+interface Props { hasJournal?: boolean; home?: boolean }
+const { hasJournal = false, home = false } = Astro.props
+const base = home ? '' : '/'
+const links = [
+  ['work', 'Work'],
+  ['ach', 'Achievements'],
+  ...(hasJournal ? [['journal', 'Journal']] : []),
+  ['certs', 'Credentials'],
+]
+---
+<header>
+  <div class="wrap">
+    <a href={home ? '#hero' : '/'} class="brand">Hashir Ahmad</a>
+    <nav aria-label="Main">
+      {links.map(([id, text]) => <a class="nav-link" href={`${base}#${id}`}>{text}</a>)}
+      <a class="btn" href={`${base}#contact`}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: .25s; }
+  header.solid { background: rgba(9, 11, 14, .84); backdrop-filter: blur(12px); border-color: var(--line); }
+  .wrap { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+  nav { display: flex; gap: 28px; align-items: center; font-size: 14px; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  nav .btn { color: var(--text); min-height: 40px; }
+  .brand { font-weight: 600; letter-spacing: -.01em; }
+  @media (max-width: 880px) { .nav-link { display: none; } }
+</style>
+<script>
+  const header = document.querySelector('header')!
+  const update = () => header.classList.toggle('solid', scrollY > 40)
+  addEventListener('scroll', update, { passive: true })
+  update()
+</script>
