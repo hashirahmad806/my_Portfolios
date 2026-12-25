@@ -1,0 +1,55 @@
+---
+import { profile } from '../data/profile'
+
+const site = [['work', 'Work'], ['experience', 'Experience'], ['ach', 'Achievements'], ['certs', 'Credentials'], ['contact', 'Contact']]
+const year = new Date().getFullYear()
+---
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p class="name">Hashir Ahmad</p>
+      <p class="role">AI engineer and full-stack developer<br />Peshawar, Pakistan</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Site</h2>
+      <ul>{site.map(([id, text]) => <li><a href={`/#${id}`}>{text}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href={profile.github}>GitHub</a></li>
+        <li><a href={profile.linkedin}>LinkedIn</a></li>
+        <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      </ul>
+    </div>
+    <p class="top"><a class="btn" href="#main">Back to top</a></p>
+  </div>
+  <p class="mark" aria-hidden="true">Hashir Ahmad</p>
+  <div class="wrap base">
+    <span>© {year} Hashir Ahmad. Built with Astro and Three.js. <a href="https://github.com/hashirahmad806/my_Portfolios">Source code</a></span>
+    <span class="tools">
+      <button id="inspect-toggle" type="button" aria-pressed="false">Inspect</button>
+      <button id="motion" type="button"></button>
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--line); background: var(--bg); padding-top: 56px; overflow: hidden; }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 32px; align-items: start; }
+  .name { font-weight: 600; font-size: 18px; }
+  .role { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  h2 { font: 500 12px var(--mono); letter-spacing: 0; color: var(--sig); margin-bottom: 8px; }
+  ul { list-style: none; }
+  li a { display: inline-block; padding: 4px 0; font-size: 14px; color: var(--muted); }
+  li a:hover { color: var(--text); }
+  .mark { font-size: clamp(36px, 12.5vw, 176px); font-weight: 800; letter-spacing: -.055em; line-height: 1.1; text-align: center; white-space: nowrap; color: #161b22; margin-top: 32px; user-select: none; }
+  .base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: 10px; font: 400 12px var(--mono); color: var(--muted); }
+  .base a { text-decoration: underline; }
+  .tools { display: flex; gap: 20px; }
+  button { background: none; border: 0; color: inherit; font: inherit; min-height: 44px; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 880px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .cols > :first-child, .top { grid-column: 1 / -1; }
+  }
+</style>

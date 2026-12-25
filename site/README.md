@@ -13,6 +13,9 @@ npm run build      # static site in dist/
 
 Set `PW_CHANNEL` to use another installed browser for the browser tests.
 
+`public/og.png` is the picture shown when the site is shared. After changing the first screen, run
+`npm run preview -- --port 4330` and, in a second terminal, `npm run og`.
+
 ## Settings
 
 | Name | Use |

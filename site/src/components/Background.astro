@@ -20,6 +20,7 @@ const learning = ['Machine learning', 'Deep learning', 'LangChain', 'LangGraph',
   <ol class="steps">
     {steps.map(([title, text], i) => <li><small>0{i + 1}</small><h3>{title}</h3><p>{text}</p></li>)}
   </ol>
+  <p class="label" id="experience">Experience</p>
   <ul class="list">
     {experience.map(([when, role, place]) => (
       <li class="item"><small>{when}</small><h3>{role}</h3><small>{place}</small></li>
@@ -34,7 +35,8 @@ const learning = ['Machine learning', 'Deep learning', 'LangChain', 'LangGraph',
   .steps small { font: 500 12px var(--mono); color: var(--sig); }
   .steps h3 { font-size: 19px; margin: 6px 0; }
   .steps p { color: var(--muted); font-size: 14px; }
-  .list { list-style: none; margin-top: 72px; }
+  #experience { margin-top: 72px; margin-bottom: 0; }
+  .list { list-style: none; margin-top: 18px; }
   .list h3 { font-size: 18px; }
   .path { margin-top: 44px; font: 500 14px var(--mono); }
   @media (max-width: 880px) { .steps { grid-template-columns: 1fr; row-gap: 18px; } }
