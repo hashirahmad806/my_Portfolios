@@ -16,6 +16,13 @@ const QUERIES = {
 }
 
 const sanity: Fetcher = async (groq) => {
+  // build-time only: the browser tests supply their own documents
+  const fixture = typeof process !== 'undefined' ? process.env.CONTENT_FIXTURE : undefined
+  if (fixture) {
+    const { readFile } = await import('node:fs/promises')
+    const docs = JSON.parse(await readFile(fixture, 'utf8')) as Record<string, unknown[]>
+    return docs[/_type == "(\w+)"/.exec(groq)![1]] ?? []
+  }
   const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID
   if (!projectId) return []
   const client = createClient({
@@ -62,3 +69,6 @@ export async function getContent(fetcher: Fetcher = sanity) {
     certificates: orElse(certificate, certificates),
   }
 }
+
+/** A project gets its own page once its hardest decision is written down. */
+export const caseStudies = (all: Project[]) => all.filter((p) => p.decision?.trim())

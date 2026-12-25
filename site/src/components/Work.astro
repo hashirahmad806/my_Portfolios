@@ -19,7 +19,7 @@ const { projects } = Astro.props
         <div class="links">
           {p.liveUrl && <a class="btn" href={p.liveUrl}>Live site ↗<span class="sr"> of {p.title}</span></a>}
           {p.codeUrl && <a class="btn" href={p.codeUrl}>Code ↗<span class="sr"> of {p.title}</span></a>}
-          {p.decision && <a class="btn" href={`/work/${p.slug}/`}>Case study<span class="sr"> of {p.title}</span></a>}
+          {p.decision?.trim() && <a class="btn" href={`/work/${p.slug}/`}>Case study<span class="sr"> of {p.title}</span></a>}
         </div>
       </div>
       <ul class="flow" aria-label="How it flows">

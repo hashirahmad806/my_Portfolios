@@ -9,5 +9,6 @@ export default defineConfig({
     url: 'http://localhost:4329',
     reuseExistingServer: false,
     timeout: 180_000,
+    env: { CONTENT_FIXTURE: 'tests/fixtures/content.json' },
   },
 })
