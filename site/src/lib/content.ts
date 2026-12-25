@@ -58,7 +58,10 @@ export async function getContent(fetcher: Fetcher = sanity) {
     load<Certificate>(fetcher, QUERIES.certificate, ['title', 'issuer', 'date']),
   ])
   return {
-    projects: orElse(project, projects).map((p) => ({ ...p, stack: p.stack ?? [], flow: p.flow ?? [] })),
+    projects: orElse(project, projects).map((p) => ({
+      ...p, stack: p.stack ?? [], flow: p.flow ?? [],
+      image: p.image ?? projects.find((local) => local.slug === p.slug)?.image,
+    })),
     posts: post
       .map((p) => ({ ...p, kind: p.kind ?? 'post', body: p.body ?? [] }))
       .sort((a, b) => b.date.localeCompare(a.date)),

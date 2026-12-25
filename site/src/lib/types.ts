@@ -4,6 +4,8 @@ export type Project = {
   /** index in `flow` where a person has to approve */
   gateStep?: number
   liveUrl?: string; codeUrl?: string; decision?: string
+  /** picture of the live site, 960 by 600 */
+  image?: string
 }
 export type Post = { slug: string; title: string; kind: 'post' | 'entry'; date: string; summary?: string; tags?: string[]; body: unknown[] }
 export type Milestone = { date: string; title: string; detail: string }

@@ -3,6 +3,7 @@ import type { Project } from '../lib/types'
 export const projects: Project[] = [
   {
     slug: 'paypulse',
+    image: '/work/paypulse.webp',
     title: 'PayPulse: payment reminder agent',
     problem: 'Chasing unpaid invoices by hand is slow and easy to get wrong.',
     summary: 'Reads invoices from Excel, drafts WhatsApp reminders and waits for approval. Companies can switch on automatic reminders, off by default.',
@@ -14,6 +15,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dr-hassan-clinic',
+    image: '/work/dr-hassan-clinic.webp',
     title: 'Dr. Hassan Dental Clinic',
     problem: 'A clinic needs to update its own site without calling a developer.',
     summary: 'Staff edit treatments, cases and articles. I did the whole project, from design to deployment.',
@@ -24,6 +26,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'triostep',
+    image: '/work/triostep.webp',
     title: 'Triostep Heritage Footwear',
     problem: 'Shoppers need to find the right pair and keep their cart.',
     summary: 'Search, filters, wishlist and a lasting cart. I wrote most of the storefront, working with one teammate.',

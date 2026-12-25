@@ -21,10 +21,11 @@ const { projects } = Astro.props
           {p.codeUrl && <a class="btn" href={p.codeUrl}>Code ↗<span class="sr"> of {p.title}</span></a>}
           {p.decision?.trim() && <a class="btn" href={`/work/${p.slug}/`}>Case study<span class="sr"> of {p.title}</span></a>}
         </div>
+        <ul class="flow" aria-label="How it flows">
+          {p.flow.map((step, i) => <li class:list={{ gate: i === p.gateStep }}>{step}</li>)}
+        </ul>
       </div>
-      <ul class="flow" aria-label="How it flows">
-        {p.flow.map((step, i) => <li class:list={{ gate: i === p.gateStep }}>{step}</li>)}
-      </ul>
+      {p.image && <img class="shot" src={p.image} alt={`Home page of ${p.title}`} width="960" height="600" loading="lazy" decoding="async" />}
     </article>
   ))}
   <ul class="list">
@@ -35,15 +36,15 @@ const { projects } = Astro.props
 </section>
 
 <style>
-  .case { position: sticky; top: 92px; background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 40px; margin-top: 52px; min-height: 430px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; transform-origin: 50% 0; }
+  .case { position: sticky; top: 92px; background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 40px; margin-top: 52px; min-height: 430px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; transform-origin: 50% 0; }
   dl { margin-top: 16px; }
   dt { font: 500 12px var(--mono); color: var(--sig); margin-top: 14px; }
   dd { color: var(--muted); }
   .links { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-  .flow { border-left: 1px solid var(--line); padding-left: 36px; display: flex; flex-direction: column; justify-content: center; }
-  .flow li { list-style: none; font: 500 13px var(--mono); padding: 10px 0 10px 24px; position: relative; color: var(--muted); }
-  .flow li::before { content: ''; position: absolute; left: 0; top: 15px; width: 9px; height: 9px; border: 1px solid var(--muted); border-radius: 2px; }
-  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 4px; top: 24px; height: calc(100% - 9px); width: 1px; background: var(--line); }
+  .shot { width: 100%; height: auto; align-self: center; border: 1px solid var(--line); border-radius: 8px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .flow li { list-style: none; display: flex; align-items: center; gap: 7px; font: 500 12px var(--mono); color: var(--muted); }
+  .flow li::before { content: ''; width: 8px; height: 8px; border: 1px solid var(--muted); border-radius: 2px; }
   .flow li.gate { color: var(--sig); }
   .flow li.gate::before { background: var(--sig); border-color: var(--sig); }
   .list { list-style: none; margin-top: 72px; }
@@ -54,7 +55,7 @@ const { projects } = Astro.props
   @media (max-height: 699px) { .case { position: static; } }
   @media (max-width: 880px) {
     .case { position: static; padding: 24px; grid-template-columns: 1fr; transform: none !important; filter: none !important; }
-    .flow { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
+    .shot { order: -1; }
     .list .item { grid-template-columns: 1fr; }
   }
 </style>
