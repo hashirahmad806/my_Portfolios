@@ -4,6 +4,7 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Trace from '../components/Trace.astro'
 import Motion from '../components/Motion.astro'
+import Scene from '../components/Scene.astro'
 import Work from '../components/Work.astro'
 import Milestones from '../components/Milestones.astro'
 import Journal from '../components/Journal.astro'
@@ -16,6 +17,7 @@ const { projects, posts, milestones, goals, certificates } = await getContent()
 ---
 <Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad builds AI agents that keep a person in the loop, and websites that clients can run themselves.">
   <Header home hasJournal={posts.length > 0} />
+  <Scene />
   <main id="main">
     <Hero />
     <Trace />

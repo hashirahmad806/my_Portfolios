@@ -41,3 +41,9 @@ a.item:hover { padding-left: 24px; background: var(--surf); }
 }
 .still { scroll-behavior: auto; }
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+
+/* the drawing gives way to the 3D diagram once the first frame is on screen */
+.gl #view svg { opacity: 0; }
+#tags span { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0; font: 500 11px var(--mono); color: var(--text); background: rgba(9, 11, 14, .86); border: 1px solid var(--line); padding: 2px 7px; white-space: nowrap; }
+#tags span.gate { border-color: var(--sig); color: var(--sig); }
+@media (max-width: 880px) { #tags span { font-size: 9px; padding: 1px 4px; } }
