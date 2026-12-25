@@ -16,6 +16,7 @@ test('the 3D diagram takes over from the drawing, without errors', async ({ page
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.route('**/api/github', (route) => route.fulfill({ json: { success: false } })) // no backend in tests
   await page.goto('/')
   await expect(page.locator('html')).toHaveClass(/\bgl\b/, { timeout: 15000 })
   await expect(page.locator('#view svg')).toHaveCSS('opacity', '0')
