@@ -3,15 +3,21 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import '../styles/tokens.css'
 import '../styles/global.css'
+import { motionOn } from '../lib/motion'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
 const url = new URL(Astro.url.pathname, Astro.site)
+// runs before the first paint, so nothing flashes
+const setMotion = `(function(){var s=null;try{s=localStorage.getItem('motion')}catch(e){}
+var c=document.documentElement.classList;c.add('js');
+if(!(${motionOn})(s,matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('still')})()`
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline set:html={setMotion} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
+import Trace from '../components/Trace.astro'
+import Motion from '../components/Motion.astro'
 import Work from '../components/Work.astro'
 import Milestones from '../components/Milestones.astro'
 import Journal from '../components/Journal.astro'
@@ -16,6 +18,7 @@ const { projects, posts, milestones, goals, certificates } = await getContent()
   <Header home hasJournal={posts.length > 0} />
   <main id="main">
     <Hero />
+    <Trace />
     <Work projects={projects} />
     <Milestones milestones={milestones} />
     <Journal posts={posts} />
@@ -24,4 +27,5 @@ const { projects, posts, milestones, goals, certificates } = await getContent()
     <Credentials certificates={certificates} />
     <section id="contact" class="wrap sec"><h2>Contact</h2></section>
   </main>
+  <Motion />
 </Base>
