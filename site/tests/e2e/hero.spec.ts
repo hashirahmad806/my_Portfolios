@@ -58,3 +58,10 @@ test('the portrait has no background', async ({ page }) => {
   })
   expect(corner).toBe(0)
 })
+
+test('the portrait is dark and without colour, to sit in the page', async ({ page }) => {
+  await page.goto('/')
+  const filter = await page.locator('#hero .portrait').evaluate((el) => getComputedStyle(el).filter)
+  expect(filter).toContain('grayscale(1)')
+  expect(filter).toContain('brightness(0.')
+})
