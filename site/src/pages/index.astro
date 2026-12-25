@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
+import AgentDemo from '../components/AgentDemo.astro'
 import Trace from '../components/Trace.astro'
 import Motion from '../components/Motion.astro'
 import Scene from '../components/Scene.astro'
@@ -22,6 +23,7 @@ const { projects, posts, milestones, goals, certificates } = await getContent()
   <Scene />
   <main id="main">
     <Hero />
+    <AgentDemo />
     <Trace />
     <Work projects={projects} />
     <Milestones milestones={milestones} />

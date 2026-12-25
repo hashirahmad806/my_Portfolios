@@ -1,49 +1,11 @@
----
-const nodes = [
-  { x: -4, y: 0, text: 'input · Excel' },
-  { x: -2, y: 0, text: 'validate' },
-  { x: 0, y: 0, text: 'agent · draft', big: true },
-  { x: 2.2, y: 0, text: 'human approval', gate: true },
-  { x: 4.4, y: 0, text: 'send' },
-  { x: 0, y: -2.1, text: 'memory' },
-  { x: 2.2, y: 2.1, text: 'record' },
-]
-const links = [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [3, 6]]
----
 <section id="hero" class="rv">
   <div class="grid" aria-hidden="true"></div>
-  <div class="wrap hgrid">
-    <div>
-      <p class="label">Hashir Ahmad · AI and full-stack engineer</p>
-      <h1>
-        <span class="mask"><span>I engineer AI </span></span>
-        <span class="mask"><span>agents that ask </span></span>
-        <span class="mask"><span>before they <em>act.</em></span></span>
-      </h1>
-      <p class="lead">Office agents with a person in the loop, and websites that clients can run themselves.</p>
-      <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Start a conversation</a></div>
-    </div>
-    <figure class="fig">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <figcaption><span>fig. 01 · approval-gated agent</span><span>demo</span></figcaption>
-      <div id="view">
-        <svg viewBox="-5 -3 10.4 6" role="img" aria-label="Diagram: input is validated, an agent drafts, a person approves, then it is sent and recorded.">
-          {links.map(([a, b]) => <line x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} />)}
-          {nodes.map((n) => (
-            <g class:list={{ gate: n.gate }}>
-              <rect x={n.x - (n.big ? .75 : .55)} y={n.y - (n.big ? .45 : .28)} width={n.big ? 1.5 : 1.1} height={n.big ? .9 : .56} rx=".06" />
-              <text x={n.x} y={n.y - (n.big ? .65 : .45)} text-anchor="middle">{n.text}</text>
-            </g>
-          ))}
-          <circle cx="2.2" cy="0" r=".16" />
-        </svg>
-      </div>
-      <div class="console">
-        <span id="state">run 01 · reading input</span>
-        <span id="said" class="sr" aria-live="polite"></span>
-        <button id="hok" class="btn p" type="button" disabled>Approve</button>
-      </div>
-    </figure>
+  <div class="wrap intro">
+    <p class="label">Peshawar, Pakistan</p>
+    <h1><span class="mask"><span>Hashir </span></span><span class="mask"><span>Ahmad<em>.</em></span></span></h1>
+    <p class="role">AI engineer and full-stack developer</p>
+    <p class="lead">I build office agents with a person in the loop, and websites that clients can run themselves.</p>
+    <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Start a conversation</a></div>
   </div>
   <div class="wrap">
     <dl class="spec">
@@ -53,73 +15,21 @@ const links = [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [3, 6]]
       <div><dt>Study</dt><dd>BS Computer Science, UET Peshawar</dd></div>
     </dl>
   </div>
-  <div id="tags" aria-hidden="true"></div>
 </section>
-
-<script>
-  import { hero } from '../lib/hero-run'
-  import { start, tick, approve, status } from '../lib/run'
-
-  const state = document.querySelector('#state')!
-  const said = document.querySelector('#said')!
-  const button = document.querySelector<HTMLButtonElement>('#hok')!
-  const still = document.documentElement.classList.contains('still')
-
-  function show() {
-    const text = still && hero.run.phase === 'wait' ? 'motion off · draft waits for approval' : status(hero.run)
-    if (state.textContent !== text) state.textContent = text
-    button.disabled = hero.run.phase !== 'wait'
-  }
-
-  if (still) hero.run = { ...start(), phase: 'wait', u: 3 }
-  else setInterval(() => {
-    if (document.hidden) return
-    hero.run = tick(hero.run, 0.05)
-    show()
-  }, 50)
-
-  button.addEventListener('click', () => {
-    hero.run = approve(hero.run)
-    said.textContent = status(hero.run)
-    show()
-  })
-  show()
-</script>
 
 <style>
   #hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding-top: 90px; padding-bottom: 30px; }
   .grid { position: absolute; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000, transparent); }
-  .hgrid { width: 100%; display: grid; grid-template-columns: 1fr 1.08fr; gap: 44px; align-items: center; margin-top: auto; margin-bottom: auto; }
-  .hgrid > * { min-width: 0; }
+  .intro { width: 100%; margin-top: auto; margin-bottom: auto; }
+  h1 { font-size: clamp(64px, 12vw, 168px); line-height: .95; }
   em { font-style: normal; color: var(--sig); }
+  .role { font-size: clamp(21px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-top: 24px; }
+  .lead { margin-top: 12px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-  .fig { position: relative; border: 1px solid var(--line); display: flex; flex-direction: column; height: min(520px, 64vh); min-height: 400px; }
-  .c { position: absolute; width: 11px; height: 11px; border: 0 solid var(--text); }
-  .tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-  .tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
-  .bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
-  .br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
-  figcaption, .console { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; font: 500 12px var(--mono); color: var(--muted); }
-  figcaption { border-bottom: 1px solid var(--line); }
-  .console { border-top: 1px solid var(--line); background: rgba(18, 21, 26, .7); }
-  .console .btn { padding: 7px 16px; font-size: 13px; }
-  #view { flex: 1; min-height: 0; display: flex; }
-  svg { width: 100%; height: 100%; padding: 12px; }
-  line { stroke: #56606d; stroke-width: .03; }
-  rect { fill: #252c36; stroke: #8b95a3; stroke-width: .025; }
-  text { fill: var(--text); font: 500 .21px var(--mono); }
-  .gate rect { fill: var(--sig); stroke: #ffb29c; }
-  .gate text { fill: var(--sig); }
-  circle { fill: var(--sig); }
   .spec { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .spec div { padding: 14px 18px 0; border-left: 1px solid var(--line); }
   .spec div:first-child { border: 0; padding-left: 0; }
   dt { font: 500 11px var(--mono); color: var(--sig); }
   dd { font-size: 14px; }
-  @media (max-width: 880px) {
-    .hgrid { grid-template-columns: 1fr; }
-    .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; }
-    .fig { height: 360px; min-height: 0; }
-    svg { padding: 6px; }
-  }
+  @media (max-width: 880px) { .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; } }
 </style>

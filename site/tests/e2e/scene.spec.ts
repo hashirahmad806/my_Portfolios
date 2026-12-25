@@ -4,7 +4,7 @@ test('page works when 3D cannot load', async ({ page }) => {
   let blocked = 0
   await page.route(/\/_astro\/scene[^/]*\.js$/, (route) => { blocked++; return route.abort() })
   await page.goto('/')
-  await expect(page.locator('h1')).toContainText('before they act')
+  await expect(page.locator('h1')).toContainText('Hashir')
   await expect.poll(() => blocked).toBeGreaterThan(0)
   await expect(page.locator('#view svg')).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/\bgl\b/)

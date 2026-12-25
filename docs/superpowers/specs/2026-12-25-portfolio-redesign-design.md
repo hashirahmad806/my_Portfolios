@@ -214,3 +214,7 @@ Replaces the hero in revision 4, including the single abstract 3D core.
 - Motion off: a still diagram with the task waiting at approval.
 
 The prototype's hero is the visual reference.
+
+## Revision 6: the hero introduces Hashir (2026-12-25)
+
+The first screen is now the name, the role "AI engineer and full-stack developer", one line on what Hashir does, two buttons and the spec strip. The approval diagram and its headline move to their own section directly below, so it no longer reads as one project. This replaces the hero in revision 5.

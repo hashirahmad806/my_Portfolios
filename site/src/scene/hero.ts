@@ -6,7 +6,7 @@ import type { Run } from '../lib/run'
 import { clamp, fade, hot, metal } from './kit'
 
 const NODE = {
-  input: [-4, 0, 'input · Excel'],
+  input: [-4, 0, 'input'],
   validate: [-2, 0, 'validate'],
   agent: [0, 0, 'agent · draft'],
   approve: [2.2, 0, 'human approval'],

@@ -41,7 +41,6 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
   scene.add(new Points(floorGeometry, floorMaterial))
 
   const view = document.querySelector<HTMLElement>('#view')!
-  const heroSection = document.querySelector<HTMLElement>('#hero')!
   const traceSection = document.querySelector<HTMLElement>('#trace')!
   const contact = document.querySelector<HTMLElement>('#contact')!
 
@@ -65,7 +64,7 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     const h = innerHeight
     smooth = still ? scrollY : smooth + (scrollY - smooth) * 0.09
 
-    const split = ease(clamp((smooth - Math.max(h * 0.35, heroSection.offsetHeight - h * 0.75)) / (h * 0.6)))
+    const split = ease(clamp((smooth - (traceSection.offsetTop - h * 0.6)) / (h * 0.5)))
     const leave = ease(clamp((smooth - (traceSection.offsetTop + traceSection.offsetHeight - h)) / (h * 0.7)))
     const back = ease(clamp((smooth - (contact.offsetTop - h)) / h))
     // an unpinned trace is ordinary page text, so no stations are drawn behind it
@@ -88,7 +87,8 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
       }
       floorGeometry.attributes.position.needsUpdate = true
     }
-    floorMaterial.opacity = 0.18 + 0.2 * leave * (1 - back)
+    // brighter behind the introduction, which has no other 3D
+    floorMaterial.opacity = 0.18 + 0.3 * (1 - clamp(smooth / h)) + 0.2 * leave * (1 - back)
 
     renderer.render(scene, camera)
     document.documentElement.classList.add('gl')
