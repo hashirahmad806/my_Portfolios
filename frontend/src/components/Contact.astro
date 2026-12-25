@@ -29,7 +29,7 @@ const needs = [
       <div><span>Local time, Peshawar</span><span id="clock"></span></div>
     </div>
   </div>
-  <form id="form" data-api={import.meta.env.PUBLIC_API_URL || '/api'}>
+  <form id="form" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'}>
     <fieldset>
       <legend>What do you need?</legend>
       {needs.map(([value, text, hint], i) => <label><input type="radio" name="need" value={value} data-hint={hint} checked={i === 0} /><span>{text}</span></label>)}
