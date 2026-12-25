@@ -46,3 +46,15 @@ test('the whole first screen fits a laptop', async ({ page }) => {
   const bottom = await page.locator('#hero .spec').evaluate((el) => el.getBoundingClientRect().bottom)
   expect(bottom).toBeLessThanOrEqual(720)
 })
+
+test('the portrait has no background', async ({ page }) => {
+  await page.goto('/')
+  const photo = page.locator('#hero .portrait')
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(720)
+  const corner = await photo.evaluate((img: HTMLImageElement) => {
+    const ctx = Object.assign(document.createElement('canvas'), { width: 720, height: 900 }).getContext('2d')!
+    ctx.drawImage(img, 0, 0)
+    return ctx.getImageData(10, 10, 1, 1).data[3]
+  })
+  expect(corner).toBe(0)
+})
