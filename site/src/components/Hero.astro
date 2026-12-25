@@ -1,11 +1,35 @@
+---
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { profile } from '../data/profile'
+import type { Project } from '../lib/types'
+interface Props { photo: string; cv?: string; projects: Project[] }
+const { photo, projects } = Astro.props
+const cv = Astro.props.cv ?? (existsSync(join(process.cwd(), 'public', 'cv.pdf')) ? '/cv.pdf' : undefined)
+const live = projects.filter((p) => p.liveUrl)
+---
 <section id="hero" class="rv">
   <div class="grid" aria-hidden="true"></div>
   <div class="wrap intro">
+    <img class="portrait" src={photo} alt="Portrait of Hashir Ahmad" width="720" height="900" fetchpriority="high" />
+    <div class="words">
     <p class="label">Peshawar, Pakistan</p>
     <h1><span class="mask"><span>Hashir </span></span><span class="mask"><span>Ahmad<em>.</em></span></span></h1>
     <p class="role">AI engineer and full-stack developer</p>
-    <p class="lead">I build office agents with a person in the loop, and websites that clients can run themselves.</p>
+    <p class="lead">I build web apps, and AI agents that take repetitive work off an office’s plate.</p>
     <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Start a conversation</a></div>
+    <ul class="social">
+      <li><a href={profile.github}>GitHub</a></li>
+      <li><a href={profile.linkedin}>LinkedIn</a></li>
+      {cv && <li><a href={cv}>CV</a></li>}
+    </ul>
+    {live.length > 0 && (
+      <div class="live">
+        <p>Live now</p>
+        <ul>{live.map((p) => <li><a href={p.liveUrl}>{p.title.split(':')[0]} ↗</a></li>)}</ul>
+      </div>
+    )}
+    </div>
   </div>
   <div class="wrap">
     <dl class="spec">
@@ -20,8 +44,18 @@
 <style>
   #hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding-top: 90px; padding-bottom: 30px; }
   .grid { position: absolute; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000, transparent); }
-  .intro { width: 100%; margin-top: auto; margin-bottom: auto; }
-  h1 { font-size: clamp(64px, 12vw, 168px); line-height: .95; }
+  .intro { width: 100%; margin-top: auto; margin-bottom: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 56px; align-items: center; }
+  .words { grid-column: 1; grid-row: 1; min-width: 0; }
+  .portrait { grid-column: 2; grid-row: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
+  .social, .live ul { list-style: none; display: flex; flex-wrap: wrap; }
+  .social { gap: 22px; margin-top: 18px; font: 500 13px var(--mono); }
+  .social a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); }
+  .live { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .live p { font: 500 11px var(--mono); color: var(--sig); }
+  .live ul { gap: 4px 24px; }
+  .live a { display: inline-block; padding: 6px 0; font-size: 15px; }
+  .social a:hover, .live a:hover { color: var(--sig); }
+  h1 { font-size: clamp(52px, 8vw, 112px); line-height: .98; }
   em { font-style: normal; color: var(--sig); }
   .role { font-size: clamp(21px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-top: 24px; }
   .lead { margin-top: 12px; }
@@ -31,5 +65,20 @@
   .spec div:first-child { border: 0; padding-left: 0; }
   dt { font: 500 11px var(--mono); color: var(--sig); }
   dd { font-size: 14px; }
-  @media (max-width: 880px) { .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; } }
+  /* laptops: tighten so the whole introduction fits one screen */
+  @media (min-width: 881px) and (max-height: 860px) {
+    #hero { gap: 18px; padding-top: 78px; padding-bottom: 18px; }
+    h1 { font-size: clamp(52px, min(8vw, 11vh), 112px); }
+    .role { margin-top: 14px; font-size: 26px; }
+    .lead { margin-top: 6px; }
+    .cta { margin-top: 20px; }
+    .social { margin-top: 8px; }
+    .live { margin-top: 12px; padding-top: 10px; }
+  }
+  @media (max-width: 880px) {
+    .intro { grid-template-columns: 1fr; gap: 20px; }
+    .words, .portrait { grid-column: 1; grid-row: auto; }
+    .portrait { width: 104px; }
+    .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  }
 </style>

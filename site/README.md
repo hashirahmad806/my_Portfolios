@@ -24,7 +24,9 @@ Set `PW_CHANNEL` to use another installed browser for the browser tests.
 | `PUBLIC_SANITY_PROJECT_ID` | Sanity project; leave empty to use `src/data` |
 | `PUBLIC_SANITY_DATASET` | defaults to `production` |
 
-Add `public/cv.pdf` to offer "Open CV" in the Ctrl K menu.
+The photo and CV on the first screen come from "Photo and CV" in the studio. Without them the site
+shows `public/me.webp` and no CV link. A change in Sanity appears after the next deploy.
+Adding `public/cv.pdf` also offers "Open CV" in the Ctrl K menu.
 
 ## Measured on 25 December 2026
 

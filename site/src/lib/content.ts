@@ -7,7 +7,16 @@ import type { Certificate, Goal, Milestone, Post, Project } from './types'
 
 export type Fetcher = (groq: string) => Promise<unknown[]>
 
+type ProfileDoc = { photo?: string; focus?: { x: number; y: number }; cv?: string }
+
+const portrait = ({ photo, focus }: ProfileDoc = {}) => {
+  if (!photo) return '/me.webp'
+  const point = focus ? `&crop=focalpoint&fp-x=${focus.x}&fp-y=${focus.y}` : ''
+  return `${photo}?w=720&h=900&fit=crop${point}&auto=format`
+}
+
 const QUERIES = {
+  profile: `*[_type == "profile" && _id == "profile"]{"photo": photo.asset->url, "focus": photo.hotspot{x, y}, "cv": cv.asset->url}`,
   project: `*[_type == "project"] | order(order asc){"slug": slug.current, title, problem, summary, stack, flow, gateStep, liveUrl, codeUrl, decision}`,
   post: `*[_type == "post" || _type == "entry"]{"slug": slug.current, title, "kind": _type, date, summary, tags, body}`,
   achievement: `*[_type == "achievement"]{date, title, detail}`,
@@ -50,14 +59,16 @@ async function load<T>(fetcher: Fetcher, groq: string, required: (keyof T)[]): P
 const orElse = <T>(found: T[], local: T[]) => (found.length ? found : local)
 
 export async function getContent(fetcher: Fetcher = sanity) {
-  const [project, post, achievement, goal, certificate] = await Promise.all([
+  const [project, post, achievement, goal, certificate, profile] = await Promise.all([
     load<Project>(fetcher, QUERIES.project, ['slug', 'title', 'problem', 'summary']),
     load<Post>(fetcher, QUERIES.post, ['slug', 'title', 'date']),
     load<Milestone>(fetcher, QUERIES.achievement, ['date', 'title']),
     load<Goal>(fetcher, QUERIES.goal, ['text', 'status']),
     load<Certificate>(fetcher, QUERIES.certificate, ['title', 'issuer', 'date']),
+    load<ProfileDoc>(fetcher, QUERIES.profile, []),
   ])
   return {
+    profile: { photo: portrait(profile[0]), cv: profile[0]?.cv },
     projects: orElse(project, projects).map((p) => ({
       ...p, stack: p.stack ?? [], flow: p.flow ?? [],
       image: p.image ?? projects.find((local) => local.slug === p.slug)?.image,

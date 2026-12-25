@@ -16,13 +16,13 @@ import Background from '../components/Background.astro'
 import Credentials from '../components/Credentials.astro'
 import { getContent } from '../lib/content'
 
-const { projects, posts, milestones, goals, certificates } = await getContent()
+const { profile, projects, posts, milestones, goals, certificates } = await getContent()
 ---
 <Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad builds AI agents that keep a person in the loop, and websites that clients can run themselves.">
   <Header home hasJournal={posts.length > 0} />
   <Scene />
   <main id="main">
-    <Hero />
+    <Hero photo={profile.photo} cv={profile.cv} projects={projects} />
     <AgentDemo />
     <Trace />
     <Work projects={projects} />
