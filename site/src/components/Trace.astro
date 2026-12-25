@@ -25,17 +25,18 @@ const steps = [
   const section = document.querySelector<HTMLElement>('#trace')!
   const button = document.querySelector<HTMLButtonElement>('#approve')!
   const steps = [...section.querySelectorAll('.steps li')]
-  const still = document.documentElement.classList.contains('still')
+  const stick = section.querySelector('.stick')!
 
   function update() {
+    trace.pinned = getComputedStyle(stick).position === 'sticky'
     trace.p = progress(scrollY, section.offsetTop, section.offsetHeight, innerHeight)
     if (trace.p > 0.8) trace.approved = true
     if (trace.p < 0.05) trace.approved = false
     // without a yes the token cannot pass the third stage
     trace.token = clamp(((trace.approved ? trace.p : Math.min(trace.p, 0.5)) - 0.05) / 0.85)
     trace.stage = Math.round(trace.token * 4)
-    steps.forEach((step, i) => step.classList.toggle('on', still || i <= trace.stage))
-    button.classList.toggle('show', !still && !trace.approved && trace.p >= 0.45 && trace.p < 1)
+    steps.forEach((step, i) => step.classList.toggle('on', !trace.pinned || i <= trace.stage))
+    button.classList.toggle('show', trace.pinned && !trace.approved && trace.p >= 0.45 && trace.p < 1)
   }
 
   button.addEventListener('click', () => {
@@ -57,10 +58,12 @@ const steps = [
   .steps li:global(.on) { color: var(--text); box-shadow: inset 0 2px 0 var(--sig); }
   b { display: block; font: 500 13px var(--mono); }
   span { font-size: 13px; color: var(--muted); display: block; line-height: 1.4; margin-top: 4px; }
+  @media (min-height: 640px) {
   :global(.js:not(.still)) #trace { height: 420vh; padding-top: 0; }
-  :global(.js:not(.still)) .stick { position: sticky; top: 0; height: 100vh; justify-content: space-between; padding-top: 104px; padding-bottom: 40px; }
-  :global(.js:not(.still)) #approve { display: inline-flex; align-self: center; margin-top: auto; margin-bottom: 24px; visibility: hidden; opacity: 0; transform: translateY(10px); transition: .25s var(--ease); }
-  :global(.js:not(.still)) #approve:global(.show) { visibility: visible; opacity: 1; transform: none; }
+    :global(.js:not(.still)) .stick { position: sticky; top: 0; height: 100vh; justify-content: space-between; padding-top: 104px; padding-bottom: 40px; }
+    :global(.js:not(.still)) #approve { display: inline-flex; align-self: center; margin-top: auto; margin-bottom: 24px; visibility: hidden; opacity: 0; transform: translateY(10px); transition: .25s var(--ease); }
+    :global(.js:not(.still)) #approve:global(.show) { visibility: visible; opacity: 1; transform: none; }
+  }
   @media (max-width: 880px) {
     .steps span { display: none; }
     .steps b { font-size: 10px; }

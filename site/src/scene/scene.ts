@@ -68,8 +68,8 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     const split = ease(clamp((smooth - Math.max(h * 0.35, heroSection.offsetHeight - h * 0.75)) / (h * 0.6)))
     const leave = ease(clamp((smooth - (traceSection.offsetTop + traceSection.offsetHeight - h)) / (h * 0.7)))
     const back = ease(clamp((smooth - (contact.offsetTop - h)) / h))
-    // without motion the trace is ordinary page text, so no stations are drawn behind it
-    const show = still ? 0 : split * (1 - leave)
+    // an unpinned trace is ordinary page text, so no stations are drawn behind it
+    const show = !traceStore.pinned ? 0 : split * (1 - leave)
 
     const far = Math.max(14, 22 / camera.aspect)
     const unit = (2 * Math.tan((19 * Math.PI) / 180) * far) / h

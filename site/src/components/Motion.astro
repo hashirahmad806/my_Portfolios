@@ -50,12 +50,13 @@ import Inspect from './Inspect.astro'
 
   function update() {
     bar.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight))})`
-    const wide = innerWidth > 880 && !still
+    const roomy = (px: number) => innerWidth > 880 && innerHeight >= px && !still
+    const wide = roomy(640)
 
     // each card sinks back as the next one slides over it
     cards.forEach((card, i) => {
       const next = cards[i + 1]
-      const k = next && wide ? clamp(1 - (next.getBoundingClientRect().top - 92) / card.offsetHeight) : 0
+      const k = next && roomy(700) ? clamp(1 - (next.getBoundingClientRect().top - 92) / card.offsetHeight) : 0
       card.style.transform = k ? `scale(${1 - k * 0.07})` : ''
       card.style.filter = k ? `brightness(${1 - k * 0.55})` : ''
     })

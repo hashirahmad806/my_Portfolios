@@ -24,7 +24,7 @@ const { milestones } = Astro.props
   .track li:global(.on) { border-color: var(--sig); }
   b { display: block; font-weight: 800; font-size: clamp(30px, 3.4vw, 52px); letter-spacing: -.04em; margin-bottom: 12px; }
   p { color: var(--muted); margin-top: 8px; }
-  @media (min-width: 881px) {
+  @media (min-width: 881px) and (min-height: 640px) {
     :global(.js:not(.still)) #ach { height: 320vh; padding-top: 0; }
     :global(.js:not(.still)) .achstick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
     :global(.js:not(.still)) .track { flex-direction: row; width: max-content; will-change: transform; }
