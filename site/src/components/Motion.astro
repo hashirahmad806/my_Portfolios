@@ -1,10 +1,15 @@
 ---
+import Inspect from './Inspect.astro'
 ---
+<Inspect />
 <div id="bar" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
     <span>Designed and built by Hashir Ahmad</span>
-    <button id="motion" type="button"></button>
+    <span class="tools">
+      <button id="inspect-toggle" type="button" aria-pressed="false">Inspect</button>
+      <button id="motion" type="button"></button>
+    </span>
   </div>
 </footer>
 <div id="note" hidden>
@@ -71,7 +76,8 @@
   #bar { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--sig); transform-origin: 0 0; transform: scaleX(0); z-index: 11; }
   footer { border-top: 1px solid var(--line); padding: 16px 0; font: 400 12px var(--mono); color: var(--muted); position: relative; z-index: 1; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  #motion { background: none; border: 0; color: inherit; font: inherit; min-height: 44px; cursor: pointer; text-decoration: underline; }
+  #motion, #inspect-toggle { background: none; border: 0; color: inherit; font: inherit; min-height: 44px; cursor: pointer; text-decoration: underline; }
+  .tools { display: flex; gap: 20px; }
   #note { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 12; background: var(--surf); border: 1px solid var(--sig); border-radius: 8px; padding: 12px 16px; display: flex; gap: 16px; align-items: center; font-size: 14px; width: max-content; max-width: 94vw; }
   #note[hidden] { display: none; }
 </style>

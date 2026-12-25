@@ -1,4 +1,5 @@
 ---
+import Palette from './Palette.astro'
 interface Props { hasJournal?: boolean; home?: boolean }
 const { hasJournal = false, home = false } = Astro.props
 const base = home ? '' : '/'
@@ -14,10 +15,12 @@ const links = [
     <a href={home ? '#hero' : '/'} class="brand">Hashir Ahmad</a>
     <nav aria-label="Main">
       {links.map(([id, text]) => <a class="nav-link" href={`${base}#${id}`}>{text}</a>)}
+      <button class="quick" type="button" data-palette aria-label="Open quick menu"><span class="wide">Ctrl K</span><span class="narrow">Menu</span></button>
       <a class="btn" href={`${base}#contact`}>Contact</a>
     </nav>
   </div>
 </header>
+<Palette hasJournal={hasJournal} home={home} />
 
 <style>
   header { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: .25s; }
@@ -27,7 +30,14 @@ const links = [
   nav a:hover { color: var(--text); }
   nav .btn { color: var(--text); min-height: 40px; }
   .brand { font-weight: 600; letter-spacing: -.01em; }
-  @media (max-width: 880px) { .nav-link { display: none; } }
+  .quick { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: 500 12px var(--mono); min-height: 40px; padding: 0 12px; cursor: pointer; }
+  .quick:hover { color: var(--text); border-color: var(--text); }
+  .narrow { display: none; }
+  @media (max-width: 880px) {
+    nav { gap: 10px; }
+    .nav-link, .wide { display: none; }
+    .narrow { display: inline; }
+  }
 </style>
 <script>
   const header = document.querySelector('header')!

@@ -1,0 +1,54 @@
+---
+---
+<dl id="inspect" hidden>
+  <div><dt>Frames per second</dt><dd data-fps>…</dd></div>
+  <div><dt>Draw calls</dt><dd data-calls>…</dd></div>
+  <div><dt>Page loaded in</dt><dd data-load>…</dd></div>
+  <p>Measured in your browser, just now.</p>
+</dl>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('#inspect')!
+  const toggle = document.querySelector<HTMLButtonElement>('#inspect-toggle')!
+  const show = (name: string, value: string) => { panel.querySelector(`[data-${name}]`)!.textContent = value }
+
+  let calls: number | null = null
+  let frames = 0
+  let since = 0
+  let frame = 0
+  addEventListener('scene-stats', (e) => {
+    calls = (e as CustomEvent<{ calls: number }>).detail.calls
+    if (!panel.hidden) show('calls', String(calls))
+  })
+
+  function count(now: number) {
+    frames++
+    if (now - since >= 500) {
+      show('fps', String(Math.round((frames * 1000) / (now - since))))
+      frames = 0
+      since = now
+    }
+    frame = requestAnimationFrame(count)
+  }
+
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden
+    toggle.setAttribute('aria-pressed', String(!panel.hidden))
+    cancelAnimationFrame(frame)
+    if (panel.hidden) return
+    const [page] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    show('load', page?.loadEventEnd ? `${Math.round(page.loadEventEnd)} ms` : 'still loading')
+    show('calls', calls === null ? 'no 3D' : String(calls))
+    frames = 0
+    since = performance.now()
+    frame = requestAnimationFrame(count)
+  })
+</script>
+
+<style>
+  #inspect { position: fixed; right: 16px; bottom: 16px; z-index: 13; background: var(--surf); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: 500 12px var(--mono); min-width: 240px; }
+  #inspect[hidden] { display: none; }
+  #inspect div { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+  dt { color: var(--muted); }
+  p { margin-top: 8px; font-weight: 400; color: var(--muted); }
+</style>
