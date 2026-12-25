@@ -20,7 +20,7 @@ Set `PW_CHANNEL` to use another installed browser for the browser tests.
 
 | Name | Use |
 |---|---|
-| `PUBLIC_API_URL` | backend address ending in `/api`; defaults to `/api` |
+| `PUBLIC_API_URL` or `VITE_API_URL` | backend address ending in `/api`; defaults to `/api` |
 | `PUBLIC_SANITY_PROJECT_ID` | Sanity project; leave empty to use `src/data` |
 | `PUBLIC_SANITY_DATASET` | defaults to `production` |
 
