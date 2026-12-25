@@ -1,3 +1,6 @@
+// error details stay on a developer's computer: a host left in development mode must not send them
+const showDetails = () => process.env.NODE_ENV === 'development' && !process.env.VERCEL && !process.env.RENDER
+
 const errorHandler = (err, req, res, next) => {
   let status  = err.statusCode || 500
   let message = err.message    || 'Internal Server Error'
@@ -15,7 +18,7 @@ const errorHandler = (err, req, res, next) => {
   res.status(status).json({
     success: false,
     message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    ...(showDetails() && { stack: err.stack }),
   })
 }
 
