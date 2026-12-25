@@ -1,0 +1,29 @@
+---
+---
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<script>
+  // the 3D library is fetched only after the page has painted, and never when data is being saved
+  const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  async function start() {
+    try {
+      const { mountScene } = await import('../scene/scene')
+      await mountScene(document.querySelector<HTMLCanvasElement>('#gl')!, {
+        still: document.documentElement.classList.contains('still'),
+        small: innerWidth < 880,
+      })
+    } catch (error) {
+      console.warn('3D is unavailable, keeping the drawing:', (error as Error).message)
+    }
+  }
+  // after everything else has loaded, at a quiet moment
+  const whenQuiet = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200))
+  if (!saving) {
+    if (document.readyState === 'complete') whenQuiet()
+    else addEventListener('load', whenQuiet, { once: true })
+  }
+</script>
+
+<style>
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+</style>

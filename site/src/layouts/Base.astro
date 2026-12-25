@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '../styles/tokens.css'
+import '../styles/global.css'
+import { motionOn } from '../lib/motion'
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site)
+// runs before the first paint, so nothing flashes
+const setMotion = `(function(){var s=null;try{s=localStorage.getItem('motion')}catch(e){}
+var c=document.documentElement.classList;c.add('js');
+if(!(${motionOn})(s,matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('still')})()`
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={setMotion} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#090b0e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip btn" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

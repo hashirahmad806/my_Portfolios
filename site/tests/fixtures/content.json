@@ -1,0 +1,47 @@
+{
+ "post": [
+  {
+   "slug": "long-title",
+   "title": "A very long journal title about agents, approvals and everything that went wrong on the way SupercalifragilisticexpialidociousSupercalifragilisticexpialidociousSupercalifragilisticexpialidocious",
+   "kind": "post",
+   "date": "2026-12-20",
+   "tags": [
+    "agents"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "First ",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "s",
+       "text": "First paragraph of the post.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "<scrip",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "s",
+       "text": "<script>window.pwned=1</script>",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "mystery",
+     "_key": "m"
+    }
+   ]
+  }
+ ]
+}

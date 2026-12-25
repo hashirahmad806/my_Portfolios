@@ -1,0 +1,61 @@
+---
+import Heading from './Heading.astro'
+import { smallerProjects } from '../data/projects'
+import type { Project } from '../lib/types'
+interface Props { projects: Project[] }
+const { projects } = Astro.props
+---
+<section id="work" class="wrap sec">
+  <Heading label="Selected work" lines={['Live, and open', 'to inspect.']} />
+  {projects.map((p) => (
+    <article class="case">
+      <div>
+        <h3>{p.title}</h3>
+        <dl>
+          <dt>Problem</dt><dd>{p.problem}</dd>
+          <dt>What it does</dt><dd>{p.summary}</dd>
+          <dt>Stack</dt><dd>{p.stack.join(', ')}</dd>
+        </dl>
+        <div class="links">
+          {p.liveUrl && <a class="btn" href={p.liveUrl}>Live site ↗<span class="sr"> of {p.title}</span></a>}
+          {p.codeUrl && <a class="btn" href={p.codeUrl}>Code ↗<span class="sr"> of {p.title}</span></a>}
+          {p.decision?.trim() && <a class="btn" href={`/work/${p.slug}/`}>Case study<span class="sr"> of {p.title}</span></a>}
+        </div>
+        <ul class="flow" aria-label="How it flows">
+          {p.flow.map((step, i) => <li class:list={{ gate: i === p.gateStep }}>{step}</li>)}
+        </ul>
+      </div>
+      {p.image && <img class="shot" src={p.image} alt={`Home page of ${p.title}`} width="960" height="600" loading="lazy" decoding="async" />}
+    </article>
+  ))}
+  <ul class="list">
+    {smallerProjects.map((s) => (
+      <li><a class="item" href={s.url}><h3>{s.title}</h3><p>{s.note}</p><small>Code ↗</small></a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .case { position: sticky; top: 92px; background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 40px; margin-top: 52px; min-height: 430px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; transform-origin: 50% 0; }
+  dl { margin-top: 16px; }
+  dt { font: 500 12px var(--mono); color: var(--sig); margin-top: 14px; }
+  dd { color: var(--muted); }
+  .links { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .shot { width: 100%; height: auto; align-self: center; border: 1px solid var(--line); border-radius: 8px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .flow li { list-style: none; display: flex; align-items: center; gap: 7px; font: 500 12px var(--mono); color: var(--muted); }
+  .flow li::before { content: ''; width: 8px; height: 8px; border: 1px solid var(--muted); border-radius: 2px; }
+  .flow li.gate { color: var(--sig); }
+  .flow li.gate::before { background: var(--sig); border-color: var(--sig); }
+  .list { list-style: none; margin-top: 72px; }
+  .list h3 { font-size: 18px; }
+  .list p { color: var(--muted); }
+  .list .item { grid-template-columns: 280px 1fr auto; }
+  :global(.still) .case { position: static; }
+  @media (max-height: 699px) { .case { position: static; } }
+  @media (max-width: 880px) {
+    .case { position: static; padding: 24px; grid-template-columns: 1fr; transform: none !important; filter: none !important; }
+    .shot { order: -1; }
+    .list .item { grid-template-columns: 1fr; }
+  }
+</style>

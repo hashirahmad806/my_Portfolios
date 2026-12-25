@@ -1,0 +1,8 @@
+---
+interface Props { label: string; lines: string[] }
+const { label, lines } = Astro.props
+---
+<div class="rv">
+  <p class="label">{label}</p>
+  <h2>{lines.map((line) => <span class="mask"><span>{line}</span></span>)}</h2>
+</div>

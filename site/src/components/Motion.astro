@@ -1,0 +1,73 @@
+---
+import Inspect from './Inspect.astro'
+import Footer from './Footer.astro'
+---
+<Inspect />
+<div id="bar" aria-hidden="true"></div>
+<Footer />
+<aside id="note" aria-label="Motion setting" hidden>
+  <span>Your computer has animations turned off.</span>
+  <button class="btn p" type="button" id="on">Show motion</button>
+</aside>
+
+<script>
+  import { progress, clamp } from '../lib/scroll'
+
+  const root = document.documentElement
+  const still = root.classList.contains('still')
+  const toggle = document.querySelector<HTMLButtonElement>('#motion')!
+  const note = document.querySelector<HTMLElement>('#note')!
+
+  let stored: string | null = null
+  try { stored = localStorage.getItem('motion') } catch {}
+  const choose = (value: 'on' | 'off') => {
+    try { localStorage.setItem('motion', value) } catch {}
+    location.reload()
+  }
+  toggle.textContent = still ? 'Turn motion on' : 'Turn motion off'
+  toggle.addEventListener('click', () => choose(still ? 'on' : 'off'))
+  note.hidden = !(still && !stored)
+  document.querySelector('#on')!.addEventListener('click', () => choose('on'))
+
+  const seen = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in')),
+    { threshold: 0.2 },
+  )
+  document.querySelectorAll('.rv').forEach((el) => seen.observe(el))
+
+  const bar = document.querySelector<HTMLElement>('#bar')!
+  const cards = [...document.querySelectorAll<HTMLElement>('.case')]
+  const ach = document.querySelector<HTMLElement>('#ach')
+  const track = ach?.querySelector<HTMLElement>('.track')
+  const marks = [...(track?.querySelectorAll('li') ?? [])]
+
+  function update() {
+    bar.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight))})`
+    const roomy = (px: number) => innerWidth > 880 && innerHeight >= px && !still
+    const wide = roomy(640)
+
+    // each card sinks back as the next one slides over it
+    cards.forEach((card, i) => {
+      const next = cards[i + 1]
+      const k = next && roomy(700) ? clamp(1 - (next.getBoundingClientRect().top - 92) / card.offsetHeight) : 0
+      card.style.transform = k ? `scale(${1 - k * 0.07})` : ''
+      card.style.filter = k ? `brightness(${1 - k * 0.55})` : ''
+    })
+
+    if (!ach || !track) return
+    const p = wide ? progress(scrollY, ach.offsetTop, ach.offsetHeight, innerHeight) : 0
+    const travel = Math.max(0, track.scrollWidth - ach.querySelector('.wrap')!.clientWidth + 64)
+    track.style.transform = wide ? `translateX(${-p * travel}px)` : ''
+    const reached = wide && scrollY > ach.offsetTop - innerHeight * 0.5 ? Math.round(p * (marks.length - 1)) : -1
+    marks.forEach((mark, i) => mark.classList.toggle('on', !wide || i <= reached))
+  }
+  addEventListener('scroll', update, { passive: true })
+  addEventListener('resize', update)
+  update()
+</script>
+
+<style>
+  #bar { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--sig); transform-origin: 0 0; transform: scaleX(0); z-index: 11; }
+  #note { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 12; background: var(--surf); border: 1px solid var(--sig); border-radius: 8px; padding: 12px 16px; display: flex; gap: 16px; align-items: center; font-size: 14px; width: max-content; max-width: 94vw; }
+  #note[hidden] { display: none; }
+</style>

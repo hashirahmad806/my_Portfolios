@@ -1,5 +1,7 @@
 # 🚀 Hashir Ahmad — MERN Stack Portfolio
 
+> **Redesign:** the new site is in [`site/`](site/README.md), with its writing studio in [`studio/`](studio/README.md). `frontend/` stays until the new site is live.
+
 A premium, production-ready full-stack portfolio website with an obsidian/gold design,
 smooth Framer Motion animations, custom cursor, and a real contact form saved to MongoDB.
 

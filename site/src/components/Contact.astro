@@ -1,0 +1,126 @@
+---
+import Heading from './Heading.astro'
+import { profile } from '../data/profile'
+const needs = [
+  ['Website', 'Website', 'What is the site for, and who will update it?'],
+  ['AI agent', 'AI agent', 'Which task takes your time, and where does its data come from?'],
+  ['Role', 'A role', 'What is the role, and what would I build first?'],
+]
+---
+<section id="contact" class="wrap">
+  <div class="head">
+    <Heading label="Contact" lines={['Tell me what is', 'taking your time.']} />
+    <p class="lead">A client website, an agent for repetitive office work, or a role on your team.</p>
+    <div class="mailrow">
+      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <button id="copy" class="btn" type="button">Copy<span class="sr"> email address</span></button>
+    </div>
+  </div>
+  <div class="side">
+    <h3>What happens next</h3>
+    <ol class="next">
+      <li><b>01</b><span>You describe the problem or the role.</span></li>
+      <li><b>02</b><span>I reply by email with my questions.</span></li>
+      <li><b>03</b><span>We agree a small first step, then build it.</span></li>
+    </ol>
+    <div class="direct">
+      <a href={profile.github}><span>GitHub</span><span>hashirahmad806 ↗</span></a>
+      <a href={profile.linkedin}><span>LinkedIn</span><span>Hashir Ahmad ↗</span></a>
+      <div><span>Local time, Peshawar</span><span id="clock"></span></div>
+    </div>
+  </div>
+  <form id="form" data-api={import.meta.env.PUBLIC_API_URL || '/api'}>
+    <fieldset>
+      <legend>What do you need?</legend>
+      {needs.map(([value, text, hint], i) => <label><input type="radio" name="need" value={value} data-hint={hint} checked={i === 0} /><span>{text}</span></label>)}
+    </fieldset>
+    <label>Your name<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+    <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+    <label>The problem, in a few lines<textarea name="message" rows="5" required minlength="10" maxlength="1980" placeholder={needs[0][2]} aria-describedby="privacy"></textarea></label>
+    <p class="meta"><span id="count" aria-hidden="true">0 / 1980</span></p>
+    <input class="sr" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn p" type="submit">Send message</button>
+    <p id="result" role="status"></p>
+    <p id="privacy" class="meta">Your name, email, message and IP address are saved so I can reply and block spam.</p>
+  </form>
+</section>
+
+<script>
+  import { sendContact, type Enquiry } from '../lib/contact'
+  import { profile } from '../data/profile'
+
+  const form = document.querySelector<HTMLFormElement>('#form')!
+  const button = form.querySelector('button')!
+  const result = document.querySelector<HTMLElement>('#result')!
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    button.disabled = true
+    result.textContent = 'Sending. The server may take a few seconds to wake up.'
+    const sent = await sendContact(form.dataset.api!, Object.fromEntries(new FormData(form)) as unknown as Enquiry)
+    button.disabled = false
+    if (sent.ok) {
+      form.reset()
+      result.textContent = 'Message sent. I will reply by email.'
+    } else {
+      const link = document.createElement('a')
+      link.href = sent.mailto
+      link.textContent = 'Send it by email instead'
+      result.replaceChildren(`${sent.reason} `, link)
+    }
+  })
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy')!
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      copy.textContent = 'Copied'
+    } catch {
+      // the address is on screen to select by hand
+    }
+  })
+
+  const message = form.querySelector('textarea')!
+  const count = document.querySelector<HTMLElement>('#count')!
+  const recount = () => { count.textContent = `${message.value.length} / ${message.maxLength}` }
+  message.addEventListener('input', recount)
+  form.addEventListener('reset', () => setTimeout(() => { recount(); hint() }))
+  const hint = () => { message.placeholder = form.querySelector<HTMLInputElement>('input[name=need]:checked')!.dataset.hint! }
+  form.querySelectorAll('input[name=need]').forEach((radio) => radio.addEventListener('change', hint))
+
+  const clock = document.querySelector<HTMLElement>('#clock')!
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }) }
+  tick()
+  setInterval(tick, 30_000)
+</script>
+
+<style>
+  #contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px 64px; padding-top: 16vh; padding-bottom: 80px; }
+  #contact > * { min-width: 0; }
+  form { position: relative; background: rgba(18, 21, 26, .93); border: 1px solid var(--line); border-radius: 10px; padding: 28px; display: grid; gap: 14px; align-content: start; }
+  label { font: 500 12px var(--mono); color: var(--muted); display: grid; gap: 6px; }
+  input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: 400 16px var(--sans); padding: 11px 14px; min-width: 0; }
+  input:focus, textarea:focus { border-color: var(--sig); }
+  fieldset { border: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  legend { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 8px; }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset span { display: block; border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; cursor: pointer; font: 500 13px var(--sans); color: var(--text); }
+  fieldset input:checked + span { border-color: var(--sig); color: var(--sig); }
+  fieldset input:focus-visible + span { outline: 2px solid var(--sig); outline-offset: 3px; }
+  #result { font-size: 14px; }
+  #result :global(a) { color: var(--sig); text-decoration: underline; }
+  .head { grid-column: 1 / -1; }
+  .mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 34px; padding: 26px 0; border-block: 1px solid var(--line); }
+  .email { font-size: clamp(20px, 3.6vw, 46px); font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; min-width: 0; }
+  .email:hover { color: var(--sig); }
+  h3 { font: 500 12px var(--mono); color: var(--sig); letter-spacing: 0; margin-bottom: 6px; }
+  .next { list-style: none; }
+  .next li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .next b { font: 500 12px/2 var(--mono); color: var(--muted); }
+  .direct { margin-top: 28px; border-top: 1px solid var(--line); }
+  .direct > * { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .direct span:first-child { color: var(--muted); }
+  .meta { font: 400 12px var(--mono); color: var(--muted); }
+  p.meta:has(#count) { text-align: right; margin-top: -8px; }
+  @media (max-width: 880px) { #contact { grid-template-columns: 1fr; gap: 40px; } }
+</style>

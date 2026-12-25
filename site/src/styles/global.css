@@ -1,0 +1,49 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { color-scheme: dark; scroll-padding-top: 72px; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.65 var(--sans); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--sig); outline-offset: 3px; }
+main { position: relative; z-index: 1; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.sec { padding-top: 16vh; padding-bottom: 6vh; }
+.label { font: 500 12px var(--mono); color: var(--muted); display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.label::before { content: ''; flex: none; width: 28px; height: 1px; background: var(--sig); }
+h1 { font-size: clamp(38px, 5vw, 74px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
+h2 { font-size: clamp(32px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; }
+h3 { font-size: clamp(21px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; overflow-wrap: anywhere; }
+.lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 540px; margin-top: 22px; }
+
+/* headings slide up out of a mask; without JS or motion they are simply there */
+.mask { display: block; overflow: hidden; padding-bottom: .08em; }
+.mask > span { display: block; }
+.js:not(.still) .mask > span { transform: translateY(108%); transition: transform .9s var(--ease); }
+.js:not(.still) .in .mask > span { transform: none; }
+.mask + .mask > span { transition-delay: .09s !important; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 9px 22px; font: 500 15px var(--sans); background: transparent; color: var(--text); cursor: pointer; transition: .2s; }
+.btn:hover { border-color: var(--text); }
+.btn.p { background: var(--sig); border-color: var(--sig); color: #140603; }
+.btn.p:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .3; cursor: default; filter: none; }
+
+.list { margin-top: 44px; border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; padding: 24px 12px; border-bottom: 1px solid var(--line); align-items: baseline; background: rgba(9, 11, 14, .8); transition: padding .25s var(--ease), background .25s; }
+a.item:hover { padding-left: 24px; background: var(--surf); }
+.item small { font: 400 12px var(--mono); color: var(--muted); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 30; }
+.skip:focus { top: 12px; background: var(--surf); }
+
+@media (max-width: 880px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .item { grid-template-columns: 1fr; gap: 4px; }
+}
+.still { scroll-behavior: auto; }
+.still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+
+/* the drawing gives way to the 3D diagram once the first frame is on screen */
+.gl #view svg { opacity: 0; }
+#tags span { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0; font: 500 11px var(--mono); color: var(--text); background: rgba(9, 11, 14, .86); border: 1px solid var(--line); padding: 2px 7px; white-space: nowrap; }
+#tags span.gate { border-color: var(--sig); color: var(--sig); }
+@media (max-width: 880px) { #tags span { font-size: 9px; padding: 1px 4px; } }

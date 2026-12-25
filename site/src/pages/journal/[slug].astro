@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import Motion from '../../components/Motion.astro'
+import { getContent } from '../../lib/content'
+import { renderBody } from '../../lib/body'
+import { monthYear } from '../../lib/format'
+import type { Post } from '../../lib/types'
+
+export async function getStaticPaths() {
+  const { posts } = await getContent()
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
+}
+interface Props { post: Post }
+const { post } = Astro.props
+const html = renderBody(post.body, import.meta.env.PUBLIC_SANITY_PROJECT_ID, import.meta.env.PUBLIC_SANITY_DATASET || 'production')
+---
+<Base title={`${post.title} · Hashir Ahmad`} description={post.summary || post.title}>
+  <Header hasJournal />
+  <main id="main">
+    <article class="wrap">
+      <p class="label">{post.kind === 'entry' ? 'Daily' : 'Post'} · {monthYear(post.date)}</p>
+      <h1>{post.title}</h1>
+      {post.summary && <p class="lead">{post.summary}</p>}
+      <div class="body" set:html={html} />
+      {post.tags?.length ? <p class="tags">{post.tags.join(' · ')}</p> : null}
+      <p><a class="btn" href="/#journal">← Journal</a></p>
+    </article>
+  </main>
+  <Motion />
+</Base>
+
+<style>
+  article { max-width: 780px; padding-top: 130px; padding-bottom: 80px; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(30px, 4vw, 52px); }
+  .body { margin: 40px 0; }
+  .body :global(:is(p, ul, ol, blockquote, h2, h3, img)) { margin-top: 20px; }
+  .body :global(:is(ul, ol)) { padding-left: 22px; }
+  .body :global(a) { color: var(--sig); text-decoration: underline; }
+  .body :global(img) { display: block; max-width: 100%; height: auto; }
+  .body :global(h2) { font-size: 28px; }
+  .body :global(blockquote) { border-left: 2px solid var(--sig); padding-left: 16px; color: var(--muted); }
+  .tags { font: 400 12px var(--mono); color: var(--muted); margin-bottom: 24px; }
+</style>

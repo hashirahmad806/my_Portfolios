@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import Motion from '../../components/Motion.astro'
+import { caseStudies, getContent } from '../../lib/content'
+import type { Project } from '../../lib/types'
+
+export async function getStaticPaths() {
+  const { projects } = await getContent()
+  return caseStudies(projects).map((project) => ({ params: { slug: project.slug }, props: { project } }))
+}
+interface Props { project: Project }
+const { project } = Astro.props
+---
+<Base title={`${project.title} · Hashir Ahmad`} description={project.summary}>
+  <Header />
+  <main id="main">
+    <article class="wrap">
+      <p class="label">Case study</p>
+      <h1>{project.title}</h1>
+      <h2>Problem</h2><p>{project.problem}</p>
+      <h2>What it does</h2><p>{project.summary}</p>
+      <h2>The hard decision</h2><p class="decision">{project.decision}</p>
+      <h2>Stack</h2><p>{project.stack.join(', ')}</p>
+      <div class="links">
+        {project.liveUrl && <a class="btn p" href={project.liveUrl}>Live site ↗</a>}
+        {project.codeUrl && <a class="btn" href={project.codeUrl}>Code ↗</a>}
+        <a class="btn" href="/#work">← All work</a>
+      </div>
+    </article>
+  </main>
+  <Motion />
+</Base>
+
+<style>
+  article { max-width: 780px; padding-top: 130px; padding-bottom: 80px; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(30px, 4vw, 52px); }
+  h2 { font: 500 12px var(--mono); color: var(--sig); letter-spacing: 0; margin-top: 32px; }
+  .decision { white-space: pre-line; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 40px; }
+</style>

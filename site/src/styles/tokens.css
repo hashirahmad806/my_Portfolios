@@ -1,0 +1,11 @@
+:root {
+  --bg: #090b0e;
+  --surf: #12151a;
+  --line: #232830;
+  --text: #eeefea;
+  --muted: #9aa1aa;
+  --sig: #ff5a2c;
+  --sans: 'Geist Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}

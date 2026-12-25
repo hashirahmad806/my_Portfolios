@@ -1,0 +1,406 @@
+<!doctype html>
+<!-- THROWAWAY design prototype v2. Not product code. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashir Ahmad · AI and full-stack engineer (prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b0e;--surf:#12151a;--line:#232830;--text:#eeefea;--muted:#9aa1aa;--sig:#ff5a2c;--mono:'Geist Mono',monospace;--ease:cubic-bezier(.2,.7,.1,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Geist,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.label{font:500 12px var(--mono);color:var(--muted);display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.label::before{content:"";width:28px;height:1px;background:var(--sig)}
+h1{font-size:clamp(40px,6.6vw,96px);line-height:1;letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(32px,4.6vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:600}
+h3{font-size:clamp(21px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:540px;margin-top:22px}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block;transform:translateY(108%);transition:transform .9s var(--ease)}
+.in .mask>span{transform:none}
+.mask+.mask>span{transition-delay:.09s}
+header{position:fixed;inset:0 0 auto;z-index:10;border-bottom:1px solid transparent;transition:.25s}
+header.solid{background:rgba(9,11,14,.84);backdrop-filter:blur(12px);border-color:var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+header nav{display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+header nav a:hover{color:var(--text)}
+.brand{font-weight:600;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:11px 22px;font:500 15px Geist,sans-serif;background:transparent;color:var(--text);cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--text)}
+.btn.p{background:var(--sig);border-color:var(--sig);color:#140603}
+.btn.p:hover{filter:brightness(1.1)}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--sig);transform-origin:0 0;transform:scaleX(0);z-index:11}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:30px}
+#hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:7vh}
+.facts div{padding:16px 20px 0 0}.facts b{display:block;font-weight:600}.facts span{font:400 12px var(--mono);color:var(--muted)}
+#hero{position:relative;justify-content:space-between;gap:36px}
+.grid{position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 65% 40%,#000,transparent)}
+.hgrid{width:100%;display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;margin:auto}
+#hero h1{font-size:clamp(38px,5vw,74px);line-height:1.02}
+h1 em{font-style:normal;color:var(--sig)}
+#hero .spec{margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.spec div{padding:14px 18px 0;border-left:1px solid var(--line)}.spec div:first-child{border:0;padding-left:0}
+.spec dt{font:500 11px var(--mono);color:var(--sig)}.spec dd{font-size:14px}
+.fig{position:relative;border:1px solid var(--line);display:flex;flex-direction:column;height:min(520px,64vh);min-height:400px}
+.fig .c{position:absolute;width:11px;height:11px;border:1px solid var(--text)}
+.c.tl{top:-1px;left:-1px;border-width:1px 0 0 1px!important}.c.tr{top:-1px;right:-1px;border-width:1px 1px 0 0!important}.c.bl{bottom:-1px;left:-1px;border-width:0 0 1px 1px!important}.c.br{bottom:-1px;right:-1px;border-width:0 1px 1px 0!important}
+figcaption,.console{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;font:500 12px var(--mono);color:var(--muted)}
+figcaption{border-bottom:1px solid var(--line)}.console{border-top:1px solid var(--line);background:rgba(18,21,26,.7)}
+#view{flex:1}
+.console .btn{padding:7px 16px;font-size:13px}.console .btn:disabled{opacity:.3;cursor:default;filter:none}
+#tags span{position:fixed;top:0;left:0;z-index:2;pointer-events:none;font:500 11px var(--mono);color:var(--text);background:rgba(9,11,14,.86);border:1px solid var(--line);padding:2px 7px;white-space:nowrap}
+#tags span.gate{border-color:var(--sig);color:var(--sig)}
+#trace{height:420vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-top:104px;padding-bottom:40px}
+#approve{align-self:center;margin-top:auto;margin-bottom:24px;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s var(--ease)}
+#approve.show{opacity:1;pointer-events:auto;transform:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.steps div{padding:14px 12px 0 0;color:#5d646e;transition:.25s}
+.steps div.on{color:var(--text);box-shadow:inset 0 2px 0 var(--sig)}
+.steps b{display:block;font:500 13px var(--mono)}.steps span{font-size:13px;color:var(--muted);display:block;line-height:1.4;margin-top:4px}
+.sec{padding-top:16vh;padding-bottom:6vh}
+.case{position:sticky;top:92px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:40px;margin-top:52px;min-height:430px;display:grid;grid-template-columns:1.3fr 1fr;gap:44px;transform-origin:50% 0}
+.case dl{margin-top:16px}.case dt{font:500 12px var(--mono);color:var(--sig);margin-top:14px}.case dd{color:var(--muted)}
+.case .links{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.flow{border-left:1px solid var(--line);padding-left:36px;display:flex;flex-direction:column;justify-content:center}
+.flow li{list-style:none;font:500 13px var(--mono);padding:10px 0 10px 24px;position:relative;color:var(--muted)}
+.flow li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border:1px solid var(--muted);border-radius:2px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:4px;top:24px;height:calc(100% - 9px);width:1px;background:var(--line)}
+.flow li.gate{color:var(--sig)}.flow li.gate::before{background:var(--sig);border-color:var(--sig)}
+#ach{height:320vh}
+.achstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.track{display:flex;gap:24px;margin-top:52px;width:max-content;will-change:transform}
+.track article{width:min(360px,76vw);min-height:220px;border-top:1px solid var(--line);padding-top:22px;transition:border-color .3s}
+.track article.on{border-color:var(--sig)}
+.track b{display:block;font-weight:800;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em;margin-bottom:12px}
+.track p{color:var(--muted);margin-top:8px}
+.list{margin-top:44px;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:180px 1fr auto;gap:24px;padding:24px 12px;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s var(--ease),background .25s;background:rgba(9,11,14,.8)}
+.item:hover{padding-left:24px;background:var(--surf)}
+.item small{font:400 12px var(--mono);color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.cols>div{background:var(--bg);padding:26px}.cols h4{font:500 12px var(--mono);color:var(--sig);margin-bottom:6px}.cols p{padding:12px 0;border-bottom:1px solid var(--line)}
+#contact{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-content:center;padding-top:100px;padding-bottom:50px}
+form{background:rgba(18,21,26,.93);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;gap:14px}
+label{font:500 12px var(--mono);color:var(--muted);display:grid;gap:6px}
+input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font:400 15px Geist,sans-serif;padding:11px 14px}
+input:focus,textarea:focus{border-color:var(--sig);outline:0}
+fieldset{border:0;display:flex;gap:8px;flex-wrap:wrap}legend{font:500 12px var(--mono);color:var(--muted);margin-bottom:8px}
+fieldset input{position:absolute;opacity:0}fieldset span{display:block;border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer;font:500 13px Geist,sans-serif;color:var(--text)}
+fieldset input:checked+span{border-color:var(--sig);color:var(--sig)}fieldset input:focus-visible+span{outline:2px solid var(--sig)}
+.direct{margin-top:34px;border-top:1px solid var(--line)}
+.direct>*{display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:400 15px Geist,sans-serif;cursor:pointer}
+.direct span:first-child{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0;font:400 12px var(--mono);color:var(--muted)}
+#note{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:12;background:var(--surf);border:1px solid var(--sig);border-radius:8px;padding:12px 16px;display:flex;gap:16px;align-items:center;font-size:14px;width:max-content;max-width:94vw}
+#note[hidden]{display:none}
+@media(max-width:880px){.hgrid{grid-template-columns:1fr}#hero .spec{grid-template-columns:1fr 1fr;row-gap:14px}.fig{height:360px;min-height:0}#tags span{font-size:9px;padding:1px 4px}
+.wrap{padding-left:20px;padding-right:20px}header nav a:not(.btn){display:none}.facts,.cols,#contact,.case{grid-template-columns:1fr}
+.case{position:static;padding:24px;transform:none!important;filter:none!important}.flow{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+.steps span{display:none}.steps b{font-size:10px}.item{grid-template-columns:1fr;gap:4px}
+#ach{height:auto}.achstick{position:static;height:auto;padding-top:12vh}.track{flex-direction:column;width:auto;transform:none!important}}
+.still *{transition:none!important}.still .mask>span{transform:none}.still .case{position:static}
+.still #ach{height:auto}.still .achstick{position:static;height:auto;padding-top:12vh}.still .track{flex-direction:column;width:auto;transform:none!important}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<header><div class="wrap">
+  <a href="#hero" class="brand">Hashir Ahmad</a>
+  <nav><a href="#work">Work</a><a href="#ach">Achievements</a><a href="#journal">Journal</a><a href="#certs">Credentials</a><a class="btn" href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section id="hero" class="rv">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="label">Hashir Ahmad · AI and full-stack engineer</div>
+      <h1><span class="mask"><span>I engineer AI</span></span><span class="mask"><span>agents that ask</span></span><span class="mask"><span>before they <em>act.</em></span></span></h1>
+      <p class="lead">Office agents with a person in the loop, and websites that clients can run themselves.</p>
+      <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Start a conversation</a></div>
+    </div>
+    <figure class="fig">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <figcaption><span>fig. 01 · approval-gated agent</span><span>demo</span></figcaption>
+      <div id="view"></div>
+      <div class="console"><span id="state" aria-live="polite">run 01 · reading input</span><button id="hok" class="btn p" disabled>Approve</button></div>
+    </figure>
+  </div>
+  <div class="wrap"><dl class="spec">
+    <div><dt>Now</dt><dd>Global Avenir Corporation</dd></div>
+    <div><dt>Agents</dt><dd>Python · LangChain · LangGraph</dd></div>
+    <div><dt>Web</dt><dd>TypeScript · React · Astro</dd></div>
+    <div><dt>Study</dt><dd>BS Computer Science, UET Peshawar</dd></div>
+  </dl></div>
+  <div id="tags" aria-hidden="true"></div>
+</section>
+
+<section id="trace">
+  <div class="stick wrap">
+    <div class="rv"><div class="label">How an agent runs</div><h2><span class="mask"><span>Five stages.</span></span><span class="mask"><span>One of them is you.</span></span></h2></div>
+    <button id="approve" class="btn p">Approve the draft</button>
+    <div class="steps">
+      <div><b>01 validate</b><span>Bad rows are flagged first.</span></div>
+      <div><b>02 draft</b><span>The model prepares the message.</span></div>
+      <div><b>03 approve</b><span>A person reads it and decides.</span></div>
+      <div><b>04 act</b><span>The message goes out.</span></div>
+      <div><b>05 record</b><span>The decision is logged.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="wrap sec">
+  <div class="rv"><div class="label">Selected work</div><h2><span class="mask"><span>Live, and open</span></span><span class="mask"><span>to inspect.</span></span></h2></div>
+  <article class="case">
+    <div><h3>PayPulse: payment reminder agent</h3>
+      <dl><dt>Problem</dt><dd>Chasing unpaid invoices by hand is slow and easy to get wrong.</dd><dt>What it does</dt><dd>Reads invoices from Excel, drafts WhatsApp reminders and waits for approval. Companies can switch on automatic reminders, off by default.</dd><dt>Stack</dt><dd>Python, LangChain, FastAPI, SQLAlchemy, React</dd></dl>
+      <div class="links"><a class="btn" href="https://paypulse-omega.vercel.app">Live app ↗</a><a class="btn" href="https://github.com/hashirahmad806/ai-payment-reminder-agent">Code ↗</a></div></div>
+    <ul class="flow"><li>Excel import</li><li>data checks</li><li>agent draft</li><li class="gate">human approval</li><li>WhatsApp</li><li>log</li></ul>
+  </article>
+  <article class="case">
+    <div><h3>Dr. Hassan Dental Clinic</h3>
+      <dl><dt>Problem</dt><dd>A clinic needs to update its own site without calling a developer.</dd><dt>What it does</dt><dd>Staff edit treatments, cases and articles. I did the whole project, from design to deployment.</dd><dt>Stack</dt><dd>React, TypeScript, Three.js, Sanity, Express</dd></dl>
+      <div class="links"><a class="btn" href="https://hassanbds.info">Live site ↗</a><a class="btn" href="https://github.com/hashirahmad806/Hassan_Web">Code ↗</a></div></div>
+    <ul class="flow"><li>staff edit in Sanity</li><li>push to GitHub</li><li>lint and tests</li><li>production build</li><li>live site</li></ul>
+  </article>
+  <article class="case">
+    <div><h3>Triostep Heritage Footwear</h3>
+      <dl><dt>Problem</dt><dd>Shoppers need to find the right pair and keep their cart.</dd><dt>What it does</dt><dd>Search, filters, wishlist and a lasting cart. I wrote most of the storefront, working with one teammate.</dd><dt>Stack</dt><dd>Astro, React, Tailwind CSS, GSAP</dd></dl>
+      <div class="links"><a class="btn" href="https://triostepdkhyber.vercel.app">Live site ↗</a><a class="btn" href="https://github.com/hashirahmad806/triostepdkhyber">Code ↗</a></div></div>
+    <ul class="flow"><li>product search</li><li>category, colour, price filters</li><li>wishlist</li><li>saved cart</li></ul>
+  </article>
+</section>
+
+<section id="ach"><div class="achstick wrap">
+  <div class="rv"><div class="label">Achievements</div><h2><span class="mask"><span>Milestones so far</span></span></h2></div>
+  <div class="track">
+    <article><b>2024</b><h3>Computer Science</h3><p>Started the BS at UET Peshawar.</p></article>
+    <article><b>2025</b><h3>GDGoC core team</h3><p>Google Developer Group on Campus, session 2025 to 2026.</p></article>
+    <article><b>Nov 2025</b><h3>First internship</h3><p>Full-stack development at Wrapify Solutions.</p></article>
+    <article><b>Jun 2026</b><h3>A+ in ML and DL</h3><p>NAVTTC course at UET Peshawar.</p></article>
+    <article><b>Jun 2026</b><h3>Azure certified</h3><p>Microsoft Azure AI Fundamentals.</p></article>
+    <article><b>Dec 2026</b><h3>AI engineer</h3><p>Joined Global Avenir Corporation.</p></article>
+  </div>
+</div></section>
+
+<section id="journal" class="wrap sec">
+  <div class="rv"><div class="label">Journal · sample entries until Sanity is connected</div><h2><span class="mask"><span>Notes from the work</span></span></h2></div>
+  <div class="list">
+    <div class="item"><small>Sample · Engineering</small><h3>Why my agent waits before it sends</h3><small>Read →</small></div>
+    <div class="item"><small>Sample · Learning</small><h3>LangGraph checkpoints in plain words</h3><small>Read →</small></div>
+    <div class="item"><small>Sample · Daily</small><h3>What I finished this week</h3><small>Read →</small></div>
+  </div>
+  <div class="cols">
+    <div><h4>Doing</h4><p>LangChain Academy course</p><p>Company website at Global Avenir</p></div>
+    <div><h4>Next</h4><p>A corrected accuracy test for the plant disease classifier</p></div>
+    <div><h4>Done</h4><p>LangGraph concept notebooks</p><p>NAVTTC ML and DL course</p></div>
+  </div>
+</section>
+
+<section id="certs" class="wrap sec">
+  <div class="rv"><div class="label">Credentials</div><h2><span class="mask"><span>Check them yourself</span></span></h2></div>
+  <div class="list">
+    <a class="item" href="https://learn.microsoft.com/api/credentials/share/en-us/6B28946001D96051"><small>Microsoft · Jun 2026</small><h3>Azure AI Fundamentals</h3><small>Verify ↗</small></a>
+    <a class="item" href="https://coursera.org/verify/B25GXIRWQBZV"><small>DeepLearning.AI · Aug 2026</small><h3>Neural Networks and Deep Learning</h3><small>Verify ↗</small></a>
+    <a class="item" href="https://www.credly.com/badges/d44aa2d4-8df2-49e6-8d2c-cb4707ed7e2f"><small>MongoDB · Nov 2026</small><h3>Building RAG Apps Using MongoDB</h3><small>Verify ↗</small></a>
+    <a class="item" href="https://www.credly.com/badges/a15958df-fc64-4068-934a-8ab8ff25c00b"><small>MongoDB · Dec 2026</small><h3>Building AI Agents with MongoDB</h3><small>Verify ↗</small></a>
+    <a class="item" href="https://www.credly.com/go/s1VfeIFA"><small>IBM · Jul 2026</small><h3>Computer Vision and Image Processing</h3><small>Verify ↗</small></a>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="rv"><div class="label">Contact</div><h2><span class="mask"><span>Tell me what is</span></span><span class="mask"><span>taking your time.</span></span></h2>
+    <p class="lead">A client website, an agent for repetitive office work, or a role on your team.</p>
+    <div class="direct">
+      <button id="copy" type="button"><span>Email</span><span id="mail">hashirahmad809@gmail.com · copy</span></button>
+      <a href="https://github.com/hashirahmad806"><span>GitHub</span><span>hashirahmad806 ↗</span></a>
+      <a href="https://www.linkedin.com/in/hashir-ahmad-25639031b"><span>LinkedIn</span><span>Hashir Ahmad ↗</span></a>
+      <div><span>Local time, Peshawar</span><span id="clock"></span></div>
+    </div>
+  </div>
+  <form id="form">
+    <fieldset><legend>What do you need?</legend>
+      <label><input type="radio" name="need" value="Website" checked><span>Website</span></label>
+      <label><input type="radio" name="need" value="AI agent"><span>AI agent</span></label>
+      <label><input type="radio" name="need" value="Role"><span>A role</span></label></fieldset>
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+    <label>The problem, in a few lines<textarea name="msg" rows="4" required></textarea></label>
+    <button class="btn p" type="submit">Open as an email</button>
+  </form>
+</section>
+<footer><div class="wrap">Designed and built by Hashir Ahmad · prototype</div></footer>
+</main>
+<div id="note" hidden><span>Your computer has animations turned off.</span><button class="btn p" id="on">Show motion</button></div>
+
+<script>
+/* page behaviour works even if the 3D library cannot load */
+const q=s=>document.querySelector(s)
+let pick=null; try{pick=localStorage.getItem('motion')}catch(e){}
+const system=matchMedia('(prefers-reduced-motion: reduce)').matches
+window.still=pick?pick==='off':system
+document.documentElement.classList.toggle('still',still)
+q('#note').hidden=!(system&&!pick)
+q('#on').onclick=()=>{try{localStorage.setItem('motion','on')}catch(e){}location.reload()}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2})
+document.querySelectorAll('.rv').forEach(e=>io.observe(e))
+q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('hashirahmad809@gmail.com');q('#mail').textContent='Copied'}catch(e){q('#mail').textContent='hashirahmad809@gmail.com'}}
+q('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:hashirahmad809@gmail.com?subject='+encodeURIComponent(f.get('need')+' enquiry from '+f.get('name'))+'&body='+encodeURIComponent(f.get('msg')+'\n\nReply to: '+f.get('email'))}
+const tick=()=>q('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,30000)
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], still=window.still
+const clamp=v=>Math.min(1,Math.max(0,v)), ease=v=>v*v*(3-2*v), lerp=(a,b,t)=>a+(b-a)*t
+const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true})
+renderer.toneMapping=THREE.ACESFilmicToneMapping
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,.1,100)
+scene.fog=new THREE.Fog(0x090b0e,18,40)
+scene.add(new THREE.HemisphereLight(0xdfe6f0,0x0b0d10,1.3))
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(5,7,8);scene.add(key)
+const rim=new THREE.DirectionalLight(0x8fa8ff,1.4);rim.position.set(-8,2,-4);scene.add(rim)
+const warm=new THREE.PointLight(0xff5a2c,40,14);scene.add(warm)
+const metal=(color,o={})=>new THREE.MeshStandardMaterial({color,metalness:.55,roughness:.32,transparent:true,...o})
+const hot=()=>metal(0xff5a2c,{metalness:.25,emissive:0xff5a2c,emissiveIntensity:.45})
+
+/* hero: a system diagram you can operate */
+const graph=new THREE.Group();scene.add(graph)
+const NODE={input:[-4,.0],validate:[-2,0],agent:[0,0],approve:[2.2,0],act:[4.4,0],memory:[0,-2.5],log:[2.2,2.5]}
+const LABEL={input:'input · Excel',validate:'validate',agent:'agent · draft',approve:'human approval',act:'send',memory:'memory',log:'record'}
+const V=(n,y=.34)=>new THREE.Vector3(NODE[n][0],y,NODE[n][1])
+const nodes=Object.keys(NODE).map(n=>{const gateNode=n==='approve', big=n==='agent'
+  const g=new THREE.BoxGeometry(big?1.5:1.15,big?.75:.42,big?1.5:1.15)
+  const m=new THREE.Mesh(g,gateNode?hot():metal(big?0x3b4554:0x252c36))
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:gateNode?0xffb29c:0x8b95a3,transparent:true})))
+  m.position.copy(V(n,0));graph.add(m)
+  const tag=document.createElement('span');tag.textContent=LABEL[n];if(gateNode)tag.className='gate';$('#tags').append(tag)
+  return {n,m,tag,h:big?.75:.42}})
+const link=(a,b,c)=>graph.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(a,0),V(b,0)]),new THREE.LineBasicMaterial({color:c,transparent:true})))
+;[['input','validate'],['validate','agent'],['agent','approve'],['approve','act'],['agent','memory'],['approve','log']].forEach(e=>link(...e,0x56606d))
+const plane=new THREE.GridHelper(9,18,0x2c333d,0x1b2027);plane.position.y=-.45;plane.material.transparent=true;graph.add(plane)
+const dot=r=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,20),hot());graph.add(m);return m}
+const job=dot(.19), side=[dot(.09),dot(.09)]
+const halo=new THREE.Mesh(new THREE.TorusGeometry(1.05,.02,8,80),hot());halo.rotation.x=Math.PI/2;halo.position.copy(V('approve',-.2));graph.add(halo)
+
+/* one run: travel, wait for a person, send */
+let run=1, phase='go', u=0, waited=0, last=0
+const path=['input','validate','agent','approve','act'], say=x=>{if($('#state').textContent!==x)$('#state').textContent=x}
+const release=who=>{if(phase!=='wait')return;phase='send';say('run 0'+run+' · approved '+who)}
+$('#hok').onclick=()=>release('by you')
+function step(dt,t){
+  if(phase==='go'){u+=dt*.75;if(u>=3){u=3;phase='wait';waited=0}else say('run 0'+run+' · '+['reading input','validating','drafting'][Math.floor(u)])}
+  else if(phase==='wait'){say('run 0'+run+' · draft ready, waiting for you');waited+=dt;if(waited>7)release('(demo)')}
+  else{u+=dt*.75;if(u>=4.8){u=0;run=run%9+1;phase='go'}}
+  $('#hok').disabled=phase!=='wait'
+  const i=Math.min(3,Math.floor(u));job.position.lerpVectors(V(path[i]),V(path[i+1]),Math.min(1,u-i));job.position.y=phase==='wait'?.6+Math.sin(t*4)*.07:.45
+  side[0].position.lerpVectors(V('agent'),V('memory'),(Math.sin(t*1.4)+1)/2)
+  side[1].visible=phase==='send';side[1].position.lerpVectors(V('approve'),V('log'),clamp(u-3))
+  halo.scale.setScalar(phase==='wait'?1+Math.sin(t*4)*.08:.85)
+}
+
+/* five stations, each with its own shape */
+const X=[-6,-3,0,3,6], line=new THREE.Group();scene.add(line)
+const shape=[
+  ()=>new THREE.TorusGeometry(.55,.17,20,48),
+  ()=>new THREE.BoxGeometry(.85,1.1,.16),
+  ()=>new THREE.OctahedronGeometry(.7),
+  ()=>new THREE.ConeGeometry(.55,1.05,4),
+  ()=>new THREE.CylinderGeometry(.6,.6,.75,40)]
+const stations=X.map((x,i)=>{const g=new THREE.Group();g.position.x=x
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.22,.24,56),metal(0x222832));base.position.y=-1.15
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.13,.022,8,90),metal(0x59616c,{emissive:0xff5a2c,emissiveIntensity:0}));halo.rotation.x=Math.PI/2;halo.position.y=-1.01
+  const obj=new THREE.Mesh(shape[i](),metal(0x525c6a,{flatShading:i===2||i===3}))
+  if(i===3)obj.rotation.z=-Math.PI/2
+  g.add(base,halo,obj);g.userData={obj,halo};line.add(g);return g})
+const rail=new THREE.Mesh(new THREE.BoxGeometry(12,.04,.04),metal(0x59616c));rail.position.y=-1.01;line.add(rail)
+const gate=new THREE.Group();gate.position.set(1.5,0,0);line.add(gate)
+;[-.55,0,.55].forEach(y=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.11,.18,2.1),hot());b.position.y=y;gate.add(b)})
+const token=new THREE.Mesh(new THREE.SphereGeometry(.21,28,28),hot());line.add(token)
+
+/* a quiet wave floor */
+const C=innerWidth<880?36:70, fp=new Float32Array(C*C*3), fg=new THREE.BufferGeometry()
+for(let i=0;i<C*C;i++)fp.set([(i%C-C/2)*.6,-3.4,(Math.floor(i/C)-C/2)*.6],i*3)
+fg.setAttribute('position',new THREE.BufferAttribute(fp,3))
+const floor=new THREE.Points(fg,new THREE.PointsMaterial({color:0x6c7682,size:.04,transparent:true,opacity:.2}));scene.add(floor)
+
+const fade=(g,a)=>{g.visible=a>.01;g.traverse(o=>{if(o.material)o.material.opacity=a})}
+let approved=false,lift=0,sy=scrollY,mx=0,my=0
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true})
+const size=()=>{renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size()
+$('#approve').onclick=()=>{approved=true;const t=$('#trace');scrollTo({top:t.offsetTop+(t.offsetHeight-innerHeight)*.86,behavior:still?'auto':'smooth'})}
+
+function frame(ms){
+  const t=still?0:ms*.001, h=innerHeight, wide=cam.aspect>1.1
+  sy=still?scrollY:sy+(scrollY-sy)*.09
+  $('#bar').style.transform=`scaleX(${clamp(sy/(document.body.scrollHeight-h))})`
+  $('header').classList.toggle('solid',sy>40)
+  const tr=$('#trace'), ct=$('#contact')
+  const split=ease(clamp((sy-Math.max(h*.35,$('#hero').offsetHeight-h*.75))/(h*.6)))
+  const p=clamp((sy-tr.offsetTop)/(tr.offsetHeight-h))
+  const leave=ease(clamp((sy-(tr.offsetTop+tr.offsetHeight-h))/(h*.7)))
+  const back=ease(clamp((sy-(ct.offsetTop-h))/h))
+  const show=split*(1-leave)
+  const far=Math.max(14,19/cam.aspect), halfH=Math.tan(19*Math.PI/180)*far
+
+  // hero diagram sits inside its frame and scrolls with it
+  const r=$('#view').getBoundingClientRect(), unit=2*halfH/h
+  const A=1-split, dt=Math.min(.05,(ms-last)/1000)||0; last=ms
+  fade(graph,A)
+  graph.position.set((r.left+r.width/2-innerWidth/2)*unit, -(r.top+r.height/2-h/2)*unit, 0)
+  graph.scale.setScalar(Math.min(r.width*unit/9.6, r.height*unit/4.9))
+  graph.rotation.set(.7+(still?0:my*.12), -.3+(still?0:mx*.22), 0)
+  if(!still&&A>.01)step(dt,t); else if(still){job.position.copy(V('approve',.6));say('motion off · draft waits for approval')}
+  fade(line,show)
+  if(p>.8)approved=true; if(p<.05)approved=false
+  token.position.set(-6+12*clamp(((approved?p:Math.min(p,.5))-.05)/.85),-.78,0)
+  const stage=Math.round((token.position.x+6)/3)
+  lift=lerp(lift,approved?1:0,still?1:.08)
+  gate.position.y=lift*3; gate.children.forEach(b=>b.material.opacity=show*(1-lift*.8))
+  stations.forEach((s,i)=>{const on=i<=stage, here=i===stage
+    s.position.y=(1-split)*(2+i*.7)
+    s.userData.halo.material.emissiveIntensity=here?1.6:on?.6:0
+    const o=s.userData.obj;o.material.color.set(here?0xff5a2c:on?0xd9ddd6:0x525c6a)
+    o.position.y=here?.2+Math.sin(t*2)*.08:0; o.rotation.y=here?t*1.1:t*.15+i*.5})
+  $$('.steps div').forEach((d,i)=>d.classList.toggle('on',i<=stage&&show>.5))
+  $('#approve').classList.toggle('show',!approved&&p>=.45&&show>.5)
+
+  if(!still){const a=fg.attributes.position.array
+    for(let i=0;i<C*C;i++)a[i*3+1]=-3.4+Math.sin(a[i*3]*.45+t*.8+sy*.002)*.3+Math.cos(a[i*3+2]*.4+t*.6)*.3
+    fg.attributes.position.needsUpdate=true}
+  floor.material.opacity=.18+.2*leave*(1-back)
+
+  warm.position.set(show>.3?token.position.x:5,1.2,2.5)
+  scene.fog.near=far+4; scene.fog.far=far+26   // keep fog behind the subject on narrow screens
+  const orbit=(p-.5)*.5*show
+  cam.position.set(Math.sin(orbit)*far+(still?0:mx*1.2),2.4*show+(still?0:-my*.8),Math.cos(orbit)*far)
+  cam.lookAt(0,-.2*show,0)
+
+  const cases=$$('.case')
+  cases.forEach((c,i)=>{const n=cases[i+1];if(!n||still||innerWidth<880){c.style.transform=c.style.filter='';return}
+    const k=clamp(1-(n.getBoundingClientRect().top-92)/c.offsetHeight)
+    c.style.transform=`scale(${1-k*.07})`;c.style.filter=`brightness(${1-k*.55})`})
+  const ach=$('#ach'), ap=clamp((sy-ach.offsetTop)/(ach.offsetHeight-h)), tk=$('.track')
+  tk.style.transform=`translateX(${-ap*Math.max(0,tk.scrollWidth-ach.querySelector('.wrap').clientWidth+64)}px)`
+  $$('.track article').forEach((c,i)=>c.classList.toggle('on',i<=Math.round(ap*5)&&sy>ach.offsetTop-h*.5))
+  cam.updateMatrixWorld();graph.updateMatrixWorld()
+  nodes.forEach(o=>{const v=V(o.n,o.h/2+.5).applyMatrix4(graph.matrixWorld).project(cam)
+    o.tag.style.opacity=A>.6&&r.bottom>90?A:0
+    o.tag.style.transform=`translate(-50%,-50%) translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*h}px)`})
+  renderer.render(scene,cam)
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>
