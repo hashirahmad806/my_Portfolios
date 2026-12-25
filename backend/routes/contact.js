@@ -68,8 +68,5 @@ const checkValidation = (req, res, next) => {
 }
 
 router.post('/',         limiter, handleUpload, validate, checkValidation, ctrl.createMessage)
-router.get('/',          ctrl.getMessages)
-router.patch('/:id/read', ctrl.markRead)
-router.delete('/:id',    ctrl.deleteMessage)
 
 module.exports = router
