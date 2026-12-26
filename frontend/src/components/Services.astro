@@ -1,0 +1,31 @@
+---
+import Heading from './Heading.astro'
+import { whatsappLink } from '../lib/whatsapp'
+const offers = [
+  { title: 'A business website', text: 'Pages your own staff can change, put online and handed over to you.', slug: 'dr-hassan-clinic', example: 'the clinic site' },
+  { title: 'An online shop', text: 'Products people can search and filter, with a wishlist and a cart.', slug: 'triostep', example: 'the shoe shop' },
+  { title: 'An AI agent for office work', text: 'It prepares the repetitive work, such as reminders, and waits for your approval.', slug: 'paypulse', example: 'PayPulse' },
+]
+---
+<section id="services" class="wrap sec">
+  <Heading label="Services" lines={['What you can', 'hire me for.']} />
+  <ul>
+    {offers.map((o) => (
+      <li class="item">
+        <h3>{o.title}</h3>
+        <p>{o.text}</p>
+        <a class="example" href={`/work/${o.slug}/`}>Example: {o.example} →</a>
+        <a class="btn" href={whatsappLink(`Hi Hashir, I'd like to ask about ${o.title.toLowerCase()}.\n\nWhat I need: `)}>Ask about this<span class="sr"> ({o.title}, on WhatsApp)</span></a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  li.item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  h3 { font-size: 20px; }
+  p { color: var(--muted); font-size: 15px; }
+  .example { font: 500 13px var(--mono); color: var(--sig); padding-block: 10px; margin-top: auto; }
+  @media (max-width: 880px) { ul { grid-template-columns: 1fr; } }
+</style>

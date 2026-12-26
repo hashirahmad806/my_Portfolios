@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test'
 
 test('the first screen introduces Hashir and asks what is needed, and the agent comes after', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText(/Hashir\s+Ahmad/)
+  await expect(page.locator('h1')).toContainText('Hashir Ahmad')
+  await expect(page.locator('h1')).toContainText('AI agents that do your office’s repetitive work')
+  await expect(page.locator('#hero').getByRole('link', { name: 'Book a call' })).toHaveAttribute('href', '#book')
   await expect(page.locator('#hero')).toContainText('AI engineer and full-stack developer')
   await expect(page.locator('#hero [data-brief]')).toHaveCount(3)
   await expect(page.locator('#hero ~ #agent #view')).toHaveCount(1)

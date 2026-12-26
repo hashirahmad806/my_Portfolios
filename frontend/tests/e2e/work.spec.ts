@@ -12,12 +12,11 @@ test('each main project shows a picture of the live site', async ({ page }) => {
   }
 })
 
-test('each project is a picture, one line and its links', async ({ page }) => {
+test('each project tells the problem, what was built and the result', async ({ page }) => {
   await page.goto('/#work')
   const cases = page.locator('#work .case')
-  await expect(cases.first()).not.toContainText('What it does')
+  for (const one of await cases.all()) await expect(one.locator('dt')).toHaveText(['Problem', 'Built', 'Result'])
   for (const one of await cases.all()) await expect(one.getByRole('link', { name: /^Details of / })).toBeVisible()
-  await expect(page.locator('#work .tile')).toHaveCount(4)
 })
 
 test('the PayPulse illustration sends nothing until the visitor approves', async ({ page }) => {

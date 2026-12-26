@@ -12,12 +12,13 @@ const needs = [
 <section id="contact" class="wrap">
   <div class="head">
     <Heading label="Contact" lines={['Tell me what is', 'taking your time.']} />
-    <p class="lead">A client website, an agent for repetitive office work, or a role on your team.</p>
-    <div class="mailrow">
-      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-      <button id="copy" class="btn" type="button">Copy<span class="sr"> email address</span></button>
-      <a class="btn p" href={projectChat}>Message me on WhatsApp</a>
-    </div>
+    <p class="lead">Book a short call, or send a message. A client website, an AI agent, or a role on your team.</p>
+  </div>
+  <Booking />
+  <div class="mailrow">
+    <a class="btn p" href={projectChat}>Message me on WhatsApp</a>
+    <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <button id="copy" class="btn" type="button">Copy<span class="sr"> email address</span></button>
   </div>
   <div class="side">
     <h3>What happens next</h3>
@@ -30,7 +31,6 @@ const needs = [
       <a href={projectChat}><span>WhatsApp</span><span>{profile.phone} ↗</span></a>
       <a href={profile.github}><span>GitHub</span><span>hashirahmad806 ↗</span></a>
       <a href={profile.linkedin}><span>LinkedIn</span><span>Hashir Ahmad ↗</span></a>
-      <div><span>Local time, Peshawar</span><span id="clock"></span></div>
     </div>
   </div>
   <form id="form" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'}>
@@ -43,12 +43,11 @@ const needs = [
     <label>The problem, in a few lines<textarea name="message" rows="5" required minlength="10" maxlength="1980" placeholder={needs[0][2]} aria-describedby="privacy"></textarea></label>
     <p class="meta"><span id="count" aria-hidden="true">0 / 1980</span></p>
     <input class="sr" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn p" type="submit">Send message</button>
+    <button class="btn" type="submit">Send message</button>
     <a id="wa" class="btn" href={projectChat}>Send on WhatsApp instead</a>
     <p id="result" role="status"></p>
     <p id="privacy" class="meta">Your name, email, message and IP address are saved so I can reply and block spam.</p>
   </form>
-  <Booking />
 </section>
 
 <script>
@@ -104,11 +103,6 @@ const needs = [
   }
   form.addEventListener('input', compose)
   form.addEventListener('reset', () => setTimeout(compose))
-
-  const clock = document.querySelector<HTMLElement>('#clock')!
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }) }
-  tick()
-  setInterval(tick, 30_000)
 </script>
 
 <style>
@@ -127,8 +121,8 @@ const needs = [
   #result { font-size: 14px; }
   #result :global(a) { color: var(--sig); text-decoration: underline; }
   .head { grid-column: 1 / -1; }
-  .mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 34px; padding: 26px 0; border-block: 1px solid var(--line); }
-  .email { font-size: clamp(20px, 3.6vw, 46px); font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; min-width: 0; }
+  .mailrow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 22px 0; border-block: 1px solid var(--line); }
+  .email { font-size: clamp(18px, 2vw, 26px); font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; min-width: 0; }
   .email:hover { color: var(--sig); }
   h3 { font: 500 12px var(--mono); color: var(--sig); letter-spacing: 0; margin-bottom: 6px; }
   .next { list-style: none; }

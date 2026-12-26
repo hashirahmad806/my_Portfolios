@@ -52,7 +52,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   /* through a variable on purpose: written out, the minifier folds the timeline into the `animation`
      shorthand, which browsers then reject */
   :root { --tl: view(); }
-  .js:not(.still) :is(main h2, footer .cols > *, .item, .fig, .out, #contact form, #contact .side, #goals .cols > *, #journey li, #book) {
+  .js:not(.still) :is(main h2, footer .cols > *, .item, .fig, .out, #contact form, #contact .side, #journey li, #book) {
     animation: rise linear both;
     animation-timeline: var(--tl);
     animation-range: entry 0% entry 70%;

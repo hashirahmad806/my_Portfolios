@@ -9,12 +9,12 @@ import Contact from '../components/Contact.astro'
 import Work from '../components/Work.astro'
 import Journey from '../components/Journey.astro'
 import Journal from '../components/Journal.astro'
-import Goals from '../components/Goals.astro'
+import Services from '../components/Services.astro'
 import Background from '../components/Background.astro'
 import Credentials from '../components/Credentials.astro'
 import { getContent } from '../lib/content'
 
-const { profile, projects, posts, milestones, goals, certificates } = await getContent()
+const { profile, projects, posts, milestones, certificates } = await getContent()
 ---
 <Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad builds AI agents that keep a person in the loop, and websites that clients can run themselves.">
   <Header home hasJournal={posts.length > 0} />
@@ -22,10 +22,10 @@ const { profile, projects, posts, milestones, goals, certificates } = await getC
   <main id="main">
     <Hero photo={profile.photo} cv={profile.cv} projects={projects} />
     <Work projects={projects} />
+    <Services />
     <Agent projects={projects} />
     <Journey milestones={milestones} />
     <Journal posts={posts} />
-    <Goals goals={goals} />
     <Background />
     <Credentials certificates={certificates} />
     <Contact />

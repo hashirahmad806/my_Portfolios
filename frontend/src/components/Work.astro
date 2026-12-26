@@ -3,19 +3,21 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import Heading from './Heading.astro'
 import PayDemo from './PayDemo.astro'
-import { catalog } from '../data/catalog'
 import type { Project } from '../lib/types'
 interface Props { projects: Project[] }
 const { projects } = Astro.props
 
-const all = catalog(projects)
+// only what is true of each project today: no invented numbers
+const STORIES: Record<string, [string, string, string]> = {
+  paypulse: ['Chasing late payments by hand takes time.', 'An agent that reads invoices from Excel and drafts WhatsApp reminders.', 'Live. By default, a person approves every reminder.'],
+  'dr-hassan-clinic': ['A clinic needs to change its site without calling a developer.', 'The whole site, design to deployment, with an editor for the staff.', 'Live. Staff publish treatments, cases and articles.'],
+  triostep: ['Shoppers need to find the right pair and keep their cart.', 'Most of the storefront with one teammate: search, filters, wishlist, cart.', 'Live, with a 39-pair catalogue.'],
+}
 const shown = projects.map((p) => {
   // a whole-page picture, when one has been taken, can be looked through on hover
   const tall = existsSync(join(process.cwd(), 'public', 'work', `${p.slug}-full.jpg`)) ? `/work/${p.slug}-full.jpg` : undefined
-  return { ...p, line: all.find((c) => c.slug === p.slug)?.line ?? p.summary, picture: tall ?? p.image, tall: Boolean(tall) }
+  return { ...p, story: STORIES[p.slug] ?? [p.problem, p.summary, p.liveUrl ? 'Live.' : 'Code on GitHub.'], picture: tall ?? p.image, tall: Boolean(tall) }
 })
-const rest = ['codebase-memory', 'langgraph-practice', 'quick-blogs', 'plant-disease']
-const tiles = rest.flatMap((slug) => all.filter((p) => p.slug === slug))
 ---
 <section id="work" class="wrap sec">
   <Heading label="Selected work" lines={['Live, and open', 'to inspect.']} />
@@ -32,7 +34,9 @@ const tiles = rest.flatMap((slug) => all.filter((p) => p.slug === slug))
       <div class="text">
         {p.liveUrl && <p class="live">Live</p>}
         <h3>{p.title}</h3>
-        <p class="line">{p.line}</p>
+        <dl class="story">
+          {['Problem', 'Built', 'Result'].map((name, i) => <div><dt>{name}</dt><dd>{p.story[i]}</dd></div>)}
+        </dl>
         <ul class="stack" aria-label="Built with">{p.stack.map((s) => <li>{s}</li>)}</ul>
         {p.slug === 'paypulse' && <PayDemo />}
         <div class="links">
@@ -43,19 +47,6 @@ const tiles = rest.flatMap((slug) => all.filter((p) => p.slug === slug))
       </div>
     </article>
   ))}
-  <ul class="tiles">
-    {tiles.map((t) => (
-      <li class="tile item">
-        <a href={`/work/${t.slug}/`}>
-          <span class="path" aria-hidden="true">{t.flow.map((_, i) => <i class:list={{ end: i === (t.gateStep ?? t.flow.length - 1) }}></i>)}</span>
-          <span class="ends" aria-hidden="true"><span>{t.flow[0]}</span><span>{t.flow[t.flow.length - 1]}</span></span>
-          <h3>{t.title}</h3>
-          <p>{t.problem}</p>
-          <small>See how it works →</small>
-        </a>
-      </li>
-    ))}
-  </ul>
   <p class="all"><a class="btn p" href="/projects/">All projects</a></p>
 </section>
 
@@ -74,25 +65,14 @@ const tiles = rest.flatMap((slug) => all.filter((p) => p.slug === slug))
   .live { display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--sig); }
   .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sig); }
   h3 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; margin-top: 8px; }
-  .line { font-size: 17px; line-height: 1.55; color: var(--muted); margin-top: 12px; }
+  .story { margin-top: 14px; display: grid; gap: 8px; }
+  .story div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; }
+  .story dt { font: 500 11px/2.1 var(--mono); color: var(--sig); }
+  .story dd { font-size: 15px; line-height: 1.5; color: var(--muted); }
   .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .stack li { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
   .links { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
-  .tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 72px; }
-  .tile { display: block; padding: 0; border: 0; min-width: 0; }
-  .tile a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: border-color .25s, translate .35s var(--ease); }
-  .tile a:hover { border-color: var(--sig); }
-  :global(.js:not(.still)) .tile a:hover { translate: 0 -5px; }
-  .path { display: flex; align-items: center; }
-  .path i { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 5px; flex: none; }
-  .path i + i { margin-left: 22px; position: relative; }
-  .path i + i::before { content: ''; position: absolute; right: 100%; top: 6px; width: 22px; height: 1px; background: var(--muted); }
-  .path i.end { border-color: var(--sig); background: var(--sig); }
-  .ends { display: flex; justify-content: space-between; gap: 10px; font: 400 11px var(--mono); color: var(--muted); margin-bottom: 8px; }
-  .tile h3 { font-size: 18px; margin-top: 0; }
-  .tile p { font-size: 14px; color: var(--muted); }
-  .tile small { margin-top: auto; font: 500 12px var(--mono); color: var(--sig); }
   .all { margin-top: 32px; }
 
   :global(.still) .case { position: static; }

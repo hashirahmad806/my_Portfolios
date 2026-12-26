@@ -14,11 +14,14 @@ const live = projects.filter((p) => p.liveUrl)
   <div class="grid" aria-hidden="true"></div>
   <div class="wrap intro">
     <div class="words">
-    <p class="label">Peshawar, Pakistan</p>
-    <h1><span class="mask"><span>Hashir </span></span><span class="mask"><span>Ahmad<em>.</em></span></span></h1>
-    <p class="role">AI engineer and full-stack developer</p>
-    <p class="lead">I build web apps, and AI agents that take repetitive work off an office’s plate.</p>
-    <div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Start a conversation</a></div>
+    <h1>
+      <span class="who">Hashir Ahmad · AI and full-stack developer</span>
+      <span class="mask"><span>Websites, and AI agents </span></span>
+      <span class="mask"><span>that do your office’s </span></span>
+      <span class="mask"><span>repetitive work<em>.</em></span></span>
+    </h1>
+    <p class="lead">I’m an AI engineer and full-stack developer in Peshawar. I build it, put it online and hand it over.</p>
+    <div class="cta"><a class="btn p" href="#book">Book a call</a><a class="btn" href="#work">See the work</a></div>
     <ul class="social">
       <li><a href={profile.github}>GitHub</a></li>
       <li><a href={profile.linkedin}>LinkedIn</a></li>
@@ -83,10 +86,10 @@ const live = projects.filter((p) => p.liveUrl)
   .live ul { gap: 4px 24px; }
   .live a { display: inline-block; padding: 6px 0; font-size: 15px; }
   .social a:hover, .live a:hover { color: var(--sig); }
-  h1 { font-size: clamp(52px, 8vw, 112px); line-height: .98; }
+  h1 { font-size: clamp(32px, 4.8vw, 66px); line-height: 1.08; }
+  .who { display: block; font: 500 13px var(--mono); letter-spacing: 0; color: var(--sig); margin-bottom: 18px; }
   em { font-style: normal; color: var(--sig); }
-  .role { font-size: clamp(21px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-top: 24px; }
-  .lead { margin-top: 12px; }
+  .lead { margin-top: 20px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
   .spec { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .spec div { padding: 14px 18px 0; border-left: 1px solid var(--line); }
@@ -96,13 +99,14 @@ const live = projects.filter((p) => p.liveUrl)
   /* laptops: tighten so the whole introduction fits one screen */
   @media (min-width: 881px) and (max-height: 860px) {
     #hero { gap: 18px; padding-top: 78px; padding-bottom: 18px; }
-    h1 { font-size: clamp(52px, min(8vw, 11vh), 112px); }
-    .role { margin-top: 14px; font-size: 26px; }
-    .lead { margin-top: 6px; }
+    h1 { font-size: clamp(32px, min(4.8vw, 8vh), 66px); }
+    .lead { margin-top: 12px; }
     .cta { margin-top: 20px; }
     .social { margin-top: 8px; }
     .live { margin-top: 12px; padding-top: 10px; }
   }
+  /* small enough that each line of the headline stays one line */
+  @media (max-width: 420px) { h1 { font-size: clamp(23px, 7.4vw, 30px); } }
   @media (max-width: 880px) {
     .intro { grid-template-columns: 1fr; gap: 20px; }
     /* on a phone: photo, then the introduction, then the choices */
