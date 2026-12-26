@@ -40,6 +40,40 @@
     {
      "_type": "mystery",
      "_key": "m"
+    },
+    {
+     "_type": "block",
+     "_key": "h1",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "s",
+       "text": "What happened",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "h2",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "s",
+       "text": "What comes next",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "code",
+     "_key": "c",
+     "language": "python",
+     "code": "approve(draft)"
     }
    ]
   }

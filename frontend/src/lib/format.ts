@@ -5,3 +5,9 @@ export function monthYear(date: string): string {
   const [year, month] = date.split('-')
   return month ? `${MONTHS[Number(month) - 1]} ${year}` : year
 }
+
+/** "2026-06-18" -> "18 Jun 2026". */
+export function fullDate(date: string): string {
+  const day = Number(date.slice(8, 10))
+  return day ? `${day} ${monthYear(date.slice(0, 10))}` : monthYear(date)
+}

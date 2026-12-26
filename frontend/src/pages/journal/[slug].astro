@@ -3,42 +3,124 @@ import Base from '../../layouts/Base.astro'
 import Header from '../../components/Header.astro'
 import Motion from '../../components/Motion.astro'
 import { getContent } from '../../lib/content'
-import { renderBody } from '../../lib/body'
-import { monthYear } from '../../lib/format'
+import { renderArticle } from '../../lib/body'
+import { SANITY } from '../../lib/sanity'
+import { fullDate } from '../../lib/format'
 import type { Post } from '../../lib/types'
 
 export async function getStaticPaths() {
-  const { posts } = await getContent()
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
+  const { posts, profile } = await getContent()
+  // newest first, so the one before in the list is the newer one
+  return posts.map((post, i) => ({ params: { slug: post.slug }, props: { post, photo: profile.photo, newer: posts[i - 1], older: posts[i + 1] } }))
 }
-interface Props { post: Post }
-const { post } = Astro.props
-const html = renderBody(post.body, import.meta.env.PUBLIC_SANITY_PROJECT_ID, import.meta.env.PUBLIC_SANITY_DATASET || 'production')
+interface Props { post: Post; photo: string; newer?: Post; older?: Post }
+const { post, photo, newer, older } = Astro.props
+const { html, headings, minutes } = renderArticle(post.body, SANITY.projectId, SANITY.dataset)
+const contents = headings.length > 1
 ---
 <Base title={`${post.title} · Hashir Ahmad`} description={post.summary || post.title}>
   <Header hasJournal />
   <main id="main">
     <article class="wrap">
-      <p class="label">{post.kind === 'entry' ? 'Daily' : 'Post'} · {monthYear(post.date)}</p>
-      <h1>{post.title}</h1>
-      {post.summary && <p class="lead">{post.summary}</p>}
-      <div class="body" set:html={html} />
-      {post.tags?.length ? <p class="tags">{post.tags.join(' · ')}</p> : null}
-      <p><a class="btn" href="/#journal">← Journal</a></p>
+      <header>
+        <a class="back" href="/#journal">← Journal</a>
+        <p class="label">{post.kind === 'entry' ? 'Daily note' : 'Article'}</p>
+        <h1>{post.title}</h1>
+        {post.summary && <p class="lead">{post.summary}</p>}
+        <div class="by">
+          <img src={photo} alt="" width="44" height="44" />
+          <p><strong>Hashir Ahmad</strong><span><time datetime={post.date}>{fullDate(post.date)}</time> · {minutes} min read</span></p>
+          <button id="share" class="btn" type="button">Copy link</button>
+        </div>
+      </header>
+
+      <div class:list={['grid', { contents }]}>
+        {contents && (
+          <nav class="toc" aria-label="On this page">
+            <p>On this page</p>
+            <ol>{headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="body" set:html={html} />
+      </div>
+
+      <footer class="end">
+        {post.tags?.length ? <ul class="tags" aria-label="Topics">{post.tags.map((tag) => <li>{tag}</li>)}</ul> : null}
+        {(newer || older) && (
+          <nav class="more" aria-label="More from the journal">
+            {older && <a href={`/journal/${older.slug}/`}><small>← Older</small>{older.title}</a>}
+            {newer && <a class="next" href={`/journal/${newer.slug}/`}><small>Newer →</small>{newer.title}</a>}
+          </nav>
+        )}
+      </footer>
     </article>
   </main>
   <Motion />
 </Base>
 
+<script>
+  const share = document.querySelector<HTMLButtonElement>('#share')!
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href)
+      share.textContent = 'Link copied'
+    } catch {
+      // the address bar still has the link
+    }
+  })
+</script>
+
 <style>
-  article { max-width: 780px; padding-top: 130px; padding-bottom: 80px; overflow-wrap: anywhere; }
-  h1 { font-size: clamp(30px, 4vw, 52px); }
-  .body { margin: 40px 0; }
-  .body :global(:is(p, ul, ol, blockquote, h2, h3, img)) { margin-top: 20px; }
-  .body :global(:is(ul, ol)) { padding-left: 22px; }
-  .body :global(a) { color: var(--sig); text-decoration: underline; }
-  .body :global(img) { display: block; max-width: 100%; height: auto; }
-  .body :global(h2) { font-size: 28px; }
-  .body :global(blockquote) { border-left: 2px solid var(--sig); padding-left: 16px; color: var(--muted); }
-  .tags { font: 400 12px var(--mono); color: var(--muted); margin-bottom: 24px; }
+  article { max-width: 1040px; padding-top: 120px; padding-bottom: 80px; overflow-wrap: anywhere; }
+  header { max-width: 800px; }
+  .back { display: inline-block; font: 500 13px var(--mono); color: var(--muted); padding: 6px 0; margin-bottom: 28px; }
+  .back:hover { color: var(--sig); }
+  h1 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.08; }
+  .by { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; padding-block: 18px; border-block: 1px solid var(--line); }
+  .by img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--surf); }
+  .by p { display: grid; line-height: 1.35; margin-right: auto; }
+  .by span { font: 400 12px var(--mono); color: var(--muted); }
+
+  .grid { margin-top: 40px; }
+  .grid.contents { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: start; }
+  .toc { grid-column: 2; grid-row: 1; position: sticky; top: 96px; border-left: 1px solid var(--line); padding-left: 18px; }
+  .toc p { font: 500 11px var(--mono); color: var(--sig); margin-bottom: 8px; }
+  .toc ol { list-style: none; }
+  .toc a { display: block; padding: 6px 0; font-size: 14px; color: var(--muted); }
+  .toc a:hover { color: var(--text); }
+
+  .body { grid-column: 1; grid-row: 1; min-width: 0; max-width: 720px; font-size: 18px; line-height: 1.75; }
+  .body :global(> * + *) { margin-top: 20px; }
+  .body :global(h2) { font-size: 26px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+  .body :global(h3) { font-size: 21px; margin-top: 32px; }
+  .body :global(> :first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .body :global(ul) { list-style: none; }
+  .body :global(ol) { padding-left: 22px; }
+  .body :global(li + li) { margin-top: 12px; }
+  .body :global(ul > li) { position: relative; padding-left: 26px; }
+  .body :global(ul > li)::before { content: ''; position: absolute; left: 2px; top: .75em; width: 8px; height: 8px; border: 1.5px solid var(--sig); border-radius: 2px; }
+  .body :global(a) { color: var(--sig); text-decoration: underline; text-underline-offset: 3px; }
+  .body :global(blockquote) { border-left: 3px solid var(--sig); background: var(--panel); border-radius: 0 8px 8px 0; padding: 16px 20px; }
+  .body :global(figure) { margin-top: 32px; }
+  .body :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .body :global(figcaption) { font: 400 12px var(--mono); color: var(--muted); margin-top: 10px; text-align: center; }
+  .body :global(pre) { overflow: auto; background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font: 400 13px/1.7 var(--mono); }
+  .body :global(code) { font-family: var(--mono); font-size: .92em; }
+
+  .end { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px; max-width: 800px; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font: 500 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .more a { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); font-weight: 600; line-height: 1.35; }
+  .more a:hover { border-color: var(--sig); }
+  .more small { font: 400 12px var(--mono); color: var(--muted); }
+  .more .next { grid-column: 2; text-align: right; }
+
+  @media (max-width: 880px) {
+    .grid.contents { display: block; }
+    .toc { position: static; margin-bottom: 32px; }
+    .body { font-size: 17px; }
+    .more { grid-template-columns: 1fr; }
+    .more .next { grid-column: 1; }
+  }
 </style>

@@ -29,6 +29,7 @@ for (const path of ['/', '/journal/long-title/']) {
 }
 
 test('nothing scrolls sideways at common widths', async ({ page }) => {
+  test.slow() // scrolls the whole page at four widths
   for (const width of [375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')

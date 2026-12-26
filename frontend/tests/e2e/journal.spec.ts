@@ -16,3 +16,13 @@ test('a post renders its text safely', async ({ page }) => {
   await expect(page.locator('article')).toContainText('<script>window.pwned=1</script>')
   expect(await page.evaluate(() => (window as any).pwned)).toBeUndefined()
 })
+
+test('an article shows who, when and how long, with a contents list and code', async ({ page }) => {
+  await page.goto('/journal/long-title/')
+  const article = page.locator('article')
+  await expect(article).toContainText('20 Dec 2026')
+  await expect(article).toContainText('1 min read')
+  await expect(article.locator('pre')).toContainText('approve(draft)')
+  await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'What comes next' }).click()
+  await expect(page).toHaveURL(/#what-comes-next$/)
+})

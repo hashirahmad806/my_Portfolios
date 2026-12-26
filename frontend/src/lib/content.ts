@@ -3,6 +3,7 @@ import { projects } from '../data/projects'
 import { milestones } from '../data/milestones'
 import { goals } from '../data/goals'
 import { certificates } from '../data/certificates'
+import { SANITY } from './sanity'
 import type { Certificate, Goal, Milestone, Post, Project } from './types'
 
 export type Fetcher = (groq: string) => Promise<unknown[]>
@@ -32,11 +33,8 @@ const sanity: Fetcher = async (groq) => {
     const docs = JSON.parse(await readFile(fixture, 'utf8')) as Record<string, unknown[]>
     return docs[/_type == "(\w+)"/.exec(groq)![1]] ?? []
   }
-  // a public id, not a secret: the host needs no setting, and one it has still wins
-  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '3lvb508e'
   const client = createClient({
-    projectId,
-    dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
+    ...SANITY,
     apiVersion: '2026-12-01',
     useCdn: false,
     perspective: 'published',

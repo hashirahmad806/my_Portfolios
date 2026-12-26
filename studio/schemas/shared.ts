@@ -9,14 +9,22 @@ export const writing = [
   title,
   slug,
   date,
-  defineField({ name: 'summary', type: 'text', rows: 2 }),
+  defineField({ name: 'summary', type: 'text', rows: 2, description: 'One or two sentences. Shown on the card, under the title and in link previews.', validation: (rule) => rule.max(220).warning('Keep it under 220 characters') }),
   strings('tags'),
   defineField({
     name: 'body',
     type: 'array',
+    description: 'Use Heading 2 for each section (two or more give the page a contents list). The first picture is the card cover.',
     of: [
       defineArrayMember({ type: 'block' }),
-      defineArrayMember({ type: 'image', fields: [defineField({ name: 'alt', title: 'What the picture shows', type: 'string', validation: (rule) => rule.required() })] }),
+      defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [
+        defineField({ name: 'alt', title: 'What the picture shows', type: 'string', validation: (rule) => rule.required() }),
+        defineField({ name: 'caption', title: 'Caption under the picture', type: 'string' }),
+      ] }),
+      defineArrayMember({ name: 'code', title: 'Code block', type: 'object', fields: [
+        defineField({ name: 'language', type: 'string', options: { list: ['python', 'typescript', 'javascript', 'bash', 'json'] } }),
+        defineField({ name: 'code', type: 'text', rows: 10, validation: (rule) => rule.required() }),
+      ], preview: { select: { title: 'language', subtitle: 'code' } } }),
     ],
   }),
 ]

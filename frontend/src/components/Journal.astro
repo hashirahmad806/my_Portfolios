@@ -1,20 +1,27 @@
 ---
 import Heading from './Heading.astro'
-import { monthYear } from '../lib/format'
+import { fullDate } from '../lib/format'
+import { renderArticle } from '../lib/body'
+import { SANITY } from '../lib/sanity'
 import type { Post } from '../lib/types'
 interface Props { posts: Post[] }
 const { posts } = Astro.props
+const shown = posts.slice(0, 6).map((post) => ({ ...post, ...renderArticle(post.body, SANITY.projectId, SANITY.dataset) }))
 ---
 {posts.length > 0 && (
   <section id="journal" class="wrap sec">
     <Heading label="Journal" lines={['Notes from the work']} />
-    <ul class="list">
-      {posts.slice(0, 6).map((post) => (
+    <ul class="cards">
+      {shown.map((post) => (
         <li>
-          <a class="item" href={`/journal/${post.slug}/`}>
-            <small>{post.kind === 'entry' ? 'Daily' : 'Post'} · {monthYear(post.date)}</small>
-            <h3>{post.title}</h3>
-            <small>Read →</small>
+          <a href={`/journal/${post.slug}/`}>
+            {post.cover && <img src={`${post.cover}?auto=format&w=720&h=405&fit=crop`} alt="" width="720" height="405" loading="lazy" />}
+            <div>
+              <small>{post.kind === 'entry' ? 'Daily note' : 'Article'} · {fullDate(post.date)} · {post.minutes} min</small>
+              <h3>{post.title}</h3>
+              {post.summary && <p>{post.summary}</p>}
+              <span>Read →</span>
+            </div>
           </a>
         </li>
       ))}
@@ -23,5 +30,13 @@ const { posts } = Astro.props
 )}
 
 <style>
-  .list { list-style: none; }
+  .cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 44px; }
+  a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); transition: border-color .2s; overflow-wrap: anywhere; }
+  a:hover { border-color: var(--sig); }
+  img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  div { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; flex: 1; }
+  small { font: 400 12px var(--mono); color: var(--muted); }
+  h3 { font-size: 21px; }
+  p { font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  span { margin-top: auto; font: 500 13px var(--mono); color: var(--sig); }
 </style>

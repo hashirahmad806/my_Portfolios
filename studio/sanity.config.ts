@@ -5,7 +5,7 @@ import { schemaTypes } from './schemas'
 export default defineConfig({
   name: 'portfolio',
   title: 'Hashir Ahmad · portfolio',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'missing',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || '3lvb508e',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   // there is one photo and CV, so it opens straight to that document instead of a list
   plugins: [structureTool({
