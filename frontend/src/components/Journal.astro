@@ -1,5 +1,7 @@
 ---
 import Heading from './Heading.astro'
+import Cover from './Cover.astro'
+import { coverSteps } from '../lib/cover'
 import { fullDate } from '../lib/format'
 import { renderArticle } from '../lib/body'
 import { SANITY } from '../lib/sanity'
@@ -15,7 +17,9 @@ const shown = posts.slice(0, 6).map((post) => ({ ...post, ...renderArticle(post.
       {shown.map((post) => (
         <li>
           <a href={`/journal/${post.slug}/`}>
-            {post.cover && <img src={`${post.cover}?auto=format&w=720&h=405&fit=crop`} alt="" width="720" height="405" loading="lazy" />}
+            {post.cover
+              ? <img src={`${post.cover}?auto=format&w=720&h=405&fit=crop`} alt="" width="720" height="405" loading="lazy" />
+              : <Cover steps={coverSteps(post.headings, post.tags, post.title)} topics={post.tags} />}
             <div>
               <small>{post.kind === 'entry' ? 'Daily note' : 'Article'} · {fullDate(post.date)} · {post.minutes} min</small>
               <h3>{post.title}</h3>

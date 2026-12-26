@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro'
 import Header from '../../components/Header.astro'
 import Motion from '../../components/Motion.astro'
+import Cover from '../../components/Cover.astro'
+import { coverSteps } from '../../lib/cover'
 import { getContent } from '../../lib/content'
 import { renderArticle } from '../../lib/body'
 import { SANITY } from '../../lib/sanity'
@@ -15,7 +17,7 @@ export async function getStaticPaths() {
 }
 interface Props { post: Post; photo: string; newer?: Post; older?: Post }
 const { post, photo, newer, older } = Astro.props
-const { html, headings, minutes } = renderArticle(post.body, SANITY.projectId, SANITY.dataset)
+const { html, headings, minutes, cover } = renderArticle(post.body, SANITY.projectId, SANITY.dataset)
 const contents = headings.length > 1
 ---
 <Base title={`${post.title} · Hashir Ahmad`} description={post.summary || post.title}>
@@ -33,6 +35,8 @@ const contents = headings.length > 1
           <button id="share" class="btn" type="button">Copy link</button>
         </div>
       </header>
+
+      {!cover && <figure class="drawn"><Cover steps={coverSteps(headings, post.tags, post.title)} topics={post.tags} /></figure>}
 
       <div class:list={['grid', { contents }]}>
         {contents && (
@@ -80,6 +84,8 @@ const contents = headings.length > 1
   .by img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--surf); }
   .by p { display: grid; line-height: 1.35; margin-right: auto; }
   .by span { font: 400 12px var(--mono); color: var(--muted); }
+
+  .drawn { max-width: 720px; margin-top: 32px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 
   .grid { margin-top: 40px; }
   .grid.contents { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: start; }

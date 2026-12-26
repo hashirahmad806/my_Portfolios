@@ -1,0 +1,32 @@
+---
+// The picture of a post that has none: drawn from its own words, in the site's colours.
+interface Props { steps: string[]; topics?: string[] }
+const { steps, topics = [] } = Astro.props
+const label = topics.slice(0, 2).join(' · ').replace(/-/g, ' ').toUpperCase() || 'JOURNAL'
+const top = 150 + (5 - steps.length) * 50
+const at = steps.map((text, i) => ({ text, x: 80 + i * 80, y: top + i * 100, end: i === steps.length - 1 }))
+---
+<svg class="cover" viewBox="0 0 1200 675" role="img" aria-label={`Outline: ${steps.join(', ')}`}>
+  <rect class="bg" width="1200" height="675" />
+  <text class="topic" x="80" y="92">{label}</text>
+  {at.map((node, i) => (
+    <g>
+      {i > 0 && <path class="link" d={`M${node.x - 48} ${node.y - 28}V${node.y + 36}H${node.x}`} />}
+      <rect class:list={['node', { end: node.end }]} x={node.x} y={node.y} width="720" height="72" rx="14" />
+      <circle class:list={['dot', { end: node.end }]} cx={node.x + 36} cy={node.y + 36} r="9" />
+      <text class="step" x={node.x + 66} y={node.y + 48}>{node.text}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .cover { display: block; width: 100%; height: auto; }
+  .bg { fill: var(--surf); }
+  .topic { font: 600 30px var(--mono); letter-spacing: 3px; fill: var(--sig); }
+  .node { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+  .node.end { stroke: var(--sig); stroke-width: 3; }
+  .link { fill: none; stroke: var(--muted); stroke-width: 3; }
+  .dot { fill: var(--muted); }
+  .dot.end { fill: var(--sig); }
+  .step { font: 600 34px var(--sans, inherit); fill: var(--text); }
+</style>

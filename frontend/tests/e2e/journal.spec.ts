@@ -26,3 +26,10 @@ test('an article shows who, when and how long, with a contents list and code', a
   await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'What comes next' }).click()
   await expect(page).toHaveURL(/#what-comes-next$/)
 })
+
+test('a post with no picture gets one drawn from its sections', async ({ page }) => {
+  await page.goto('/journal/long-title/')
+  await expect(page.getByRole('img', { name: 'Outline: What happened, What comes next' })).toBeVisible()
+  await page.goto('/')
+  await expect(page.locator('#journal').getByRole('img', { name: /Outline: What happened/ })).toBeAttached()
+})

@@ -1,0 +1,39 @@
+---
+// Header lockup. Master files and usage notes are in /brand.
+const letters: [number, string][] = [
+  [0, 'M0 48V8L8 0V20H20V0H28V48H20V28H8V48Z'],
+  [35, 'M0 48V8L8 0H20L28 8V48H20V30H8V48ZM8 22H20V11.5L16.5 8H11.5L8 11.5Z'],
+  [70, 'M8 0H28V8H11.5L8 11.5V18.5L9.5 20H20L28 28V40L20 48H0V40H16.5L20 36.5V29.5L18.5 28H8L0 20V8Z'],
+  [105, 'M0 48V8L8 0V20H20V0H28V48H20V28H8V48Z'],
+  [140, 'M0 48V0H8V48Z'],
+  [155, 'M0 48V0H20L28 8V22L22 28L28 38V48H20V40L13 30H8V48ZM8 8V22H16.5L20 18.5V11.5L16.5 8Z'],
+  [203, 'M0 48V8L8 0H20L28 8V48H20V30H8V48ZM8 22H20V11.5L16.5 8H11.5L8 11.5Z'],
+  [238, 'M0 48V8L8 0V20H20V0H28V48H20V28H8V48Z'],
+  [273, 'M0 48V0H9L18 11L27 0H36V48H28V13L18 25L8 13V48Z'],
+  [316, 'M0 48V8L8 0H20L28 8V48H20V30H8V48ZM8 22H20V11.5L16.5 8H11.5L8 11.5Z'],
+  [351, 'M0 0H20L28 8V40L20 48H0ZM8 8V40H16.5L20 36.5V11.5L16.5 8Z'],
+]
+---
+<svg class="logo" viewBox="0 0 273.29166666666663 48" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Hashir Ahmad">
+  <svg width="48" height="48" viewBox="8 8 48 48">
+    <path fill="currentColor" d="M8 56V16L16 8V56ZM28 56V16L36 8H48L56 16V56H48V19.5L44.5 16H39.5L36 19.5V56Z" />
+    <path class="link" d="M16 30H48V38H16Z" />
+  </svg>
+  <svg x="68" y="11" width="205.29166666666666" height="26" viewBox="0 0 379 48" fill="currentColor" fill-rule="evenodd">
+    {letters.map(([x, d]) => <path transform={`translate(${x})`} d={d} />)}
+  </svg>
+</svg>
+
+<style>
+  .logo { display: block; height: 28px; width: auto; aspect-ratio: 273.29166666666663 / 48; color: var(--text); }
+  .link { fill: #ff5a2c; transform-box: fill-box; transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .link { animation: connect .7s .3s cubic-bezier(.7, 0, .15, 1) both; }
+    :global(a:hover) .link { animation-name: reconnect; animation-delay: 0s; }
+  }
+  @keyframes connect { from { transform: scaleX(0); } }
+  @keyframes reconnect { from { transform: scaleX(0); } }
+  :global(.still) .link { animation: none; }
+  /* small phones: monogram only */
+  @media (max-width: 420px) { .logo { aspect-ratio: 1; width: 28px; } }
+</style>
