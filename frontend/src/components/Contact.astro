@@ -1,6 +1,7 @@
 ---
 import Heading from './Heading.astro'
 import { profile } from '../data/profile'
+import { projectChat } from '../lib/whatsapp'
 const needs = [
   ['Website', 'Website', 'What is the site for, and who will update it?'],
   ['AI agent', 'AI agent', 'Which task takes your time, and where does its data come from?'],
@@ -14,16 +15,18 @@ const needs = [
     <div class="mailrow">
       <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
       <button id="copy" class="btn" type="button">Copy<span class="sr"> email address</span></button>
+      <a class="btn p" href={projectChat}>Message me on WhatsApp</a>
     </div>
   </div>
   <div class="side">
     <h3>What happens next</h3>
     <ol class="next">
       <li><b>01</b><span>You describe the problem or the role.</span></li>
-      <li><b>02</b><span>I reply by email with my questions.</span></li>
+      <li><b>02</b><span>I reply with my questions, on WhatsApp or by email.</span></li>
       <li><b>03</b><span>We agree a small first step, then build it.</span></li>
     </ol>
     <div class="direct">
+      <a href={projectChat}><span>WhatsApp</span><span>{profile.phone} ↗</span></a>
       <a href={profile.github}><span>GitHub</span><span>hashirahmad806 ↗</span></a>
       <a href={profile.linkedin}><span>LinkedIn</span><span>Hashir Ahmad ↗</span></a>
       <div><span>Local time, Peshawar</span><span id="clock"></span></div>
@@ -40,6 +43,7 @@ const needs = [
     <p class="meta"><span id="count" aria-hidden="true">0 / 1980</span></p>
     <input class="sr" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="btn p" type="submit">Send message</button>
+    <a id="wa" class="btn" href={projectChat}>Send on WhatsApp instead</a>
     <p id="result" role="status"></p>
     <p id="privacy" class="meta">Your name, email, message and IP address are saved so I can reply and block spam.</p>
   </form>
@@ -48,6 +52,7 @@ const needs = [
 <script>
   import { sendContact, type Enquiry } from '../lib/contact'
   import { profile } from '../data/profile'
+  import { projectChat, whatsappLink } from '../lib/whatsapp'
 
   const form = document.querySelector<HTMLFormElement>('#form')!
   const button = form.querySelector('button')!
@@ -87,6 +92,16 @@ const needs = [
   form.addEventListener('reset', () => setTimeout(() => { recount(); hint() }))
   const hint = () => { message.placeholder = form.querySelector<HTMLInputElement>('input[name=need]:checked')!.dataset.hint! }
   form.querySelectorAll('input[name=need]').forEach((radio) => radio.addEventListener('change', hint))
+
+  // what is already typed goes along, so nobody writes it twice
+  const whatsapp = document.querySelector<HTMLAnchorElement>('#wa')!
+  const compose = () => {
+    const data = new FormData(form)
+    const [need, name, text] = ['need', 'name', 'message'].map((key) => String(data.get(key) ?? '').trim())
+    whatsapp.href = name || text ? whatsappLink(`Hi Hashir, ${name ? `I'm ${name}. ` : ''}I need: ${need}.\n\n${text}`) : projectChat
+  }
+  form.addEventListener('input', compose)
+  form.addEventListener('reset', () => setTimeout(compose))
 
   const clock = document.querySelector<HTMLElement>('#clock')!
   const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }) }

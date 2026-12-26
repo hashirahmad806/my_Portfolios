@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { profile } from '../data/profile'
+import { projectChat } from '../lib/whatsapp'
 import { NEEDS } from '../lib/agent'
 import type { Project } from '../lib/types'
 interface Props { photo: string; cv?: string; projects: Project[] }
@@ -21,6 +22,7 @@ const live = projects.filter((p) => p.liveUrl)
     <ul class="social">
       <li><a href={profile.github}>GitHub</a></li>
       <li><a href={profile.linkedin}>LinkedIn</a></li>
+      <li><a href={projectChat}>WhatsApp</a></li>
       {cv && <li><a href={cv}>CV</a></li>}
     </ul>
     {live.length > 0 && (

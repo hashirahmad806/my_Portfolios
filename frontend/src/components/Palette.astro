@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { profile } from '../data/profile'
+import { projectChat } from '../lib/whatsapp'
 
 interface Props { hasJournal?: boolean; home?: boolean }
 const { hasJournal = false, home = false } = Astro.props
@@ -19,6 +20,7 @@ const sections = [
   <ul>
     {sections.map(([id, text]) => <li><a href={`${base}#${id}`}>{text}</a></li>)}
     <li><button type="button" data-copy={profile.email}>Copy email</button></li>
+    <li><a href={projectChat}>WhatsApp ↗</a></li>
     <li><a href={profile.github}>GitHub ↗</a></li>
     {hasCv && <li><a href="/cv.pdf">Open CV</a></li>}
   </ul>
