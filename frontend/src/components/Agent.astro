@@ -1,0 +1,267 @@
+---
+import { NEEDS, STEPS } from '../lib/agent'
+import type { Project } from '../lib/types'
+interface Props { projects: Project[] }
+const { projects } = Astro.props
+const data = JSON.stringify(projects).replace(/</g, '\\u003c')
+---
+<section id="agent" class="rv">
+  <div class="wrap">
+    <p class="label">What I build</p>
+    <h2>
+      <span class="mask"><span>I engineer AI agents </span></span>
+      <span class="mask"><span>that ask before they <em>act.</em></span></span>
+    </h2>
+    <p class="lead">Run one yourself, then look inside it. It follows fixed rules, not a live AI model, and nothing is sent until you approve it.</p>
+
+    <div class="agrid">
+      <figure class="fig">
+        <figcaption>
+          <span>fig. 01 · glass-box agent</span>
+          <button id="xray" type="button" aria-pressed="false">X-ray</button>
+        </figcaption>
+        <div class="needs" role="group" aria-label="What do you need?">
+          {Object.entries(NEEDS).map(([id, need]) => <button type="button" data-need={id} aria-pressed="false">{need.label}</button>)}
+        </div>
+        <div id="view" aria-hidden="true"></div>
+        <ol class="steps">
+          {STEPS.map((name, i) => <li><button type="button" data-step={i}><b>0{i + 1}</b> {name}</button></li>)}
+        </ol>
+        <p id="state" class="console" role="status">Choose what you need to start a run.</p>
+        <div id="inside" hidden>
+          <dl>
+            <div><dt>Step</dt><dd data-name></dd></div>
+            <div><dt>Rule</dt><dd data-rule></dd></div>
+            <div><dt>Data</dt><dd data-data></dd></div>
+            <div><dt>Time</dt><dd data-time></dd></div>
+          </dl>
+          <pre tabindex="0" aria-label="Source code of this step"><code></code></pre>
+        </div>
+      </figure>
+
+      <div class="out">
+        <p id="idle">The project that fits your need, and a message you can edit, appear here as the agent works.</p>
+        <article id="proof" hidden>
+          <p class="tag">Proof found</p>
+          <h3></h3>
+          <p class="sum"></p>
+          <p class="stack"></p>
+          <p class="links"></p>
+        </article>
+        <form id="send" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'} hidden>
+          <label>Draft message to Hashir<textarea name="message" rows="4" required minlength="10" maxlength="1980"></textarea></label>
+          <div class="who">
+            <label>Name for the reply<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+            <label>Email for the reply<input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <input class="sr" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button id="ok" class="btn p" type="submit" disabled>Approve and send</button>
+          <p id="sent" role="status"></p>
+          <p class="meta">Sending saves your name, email, message and IP address so I can reply and block spam.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="agent-projects" set:html={data}></script>
+</section>
+
+<script>
+  import { NEEDS, STEPS, start, tick, approve, settle, stage, findProof, draft, sourceOf, type NeedId, type Run } from '../lib/agent'
+  import { board } from '../lib/board'
+  import { sendContact } from '../lib/contact'
+  import agentSource from '../lib/agent.ts?raw'
+  import contactSource from '../lib/contact.ts?raw'
+  import type { Project } from '../lib/types'
+
+  const $ = <T extends HTMLElement = HTMLElement>(q: string) => document.querySelector<T>(q)!
+  const section = $('#agent')
+  const projects: Project[] = JSON.parse($('#agent-projects').textContent!)
+  const still = document.documentElement.classList.contains('still')
+  const form = $<HTMLFormElement>('#send')
+  const message = form.querySelector('textarea')!
+  const ok = $<HTMLButtonElement>('#ok')
+  const state = $('#state')
+  const card = $('#proof')
+  const inside = $('#inside')
+  const xray = $<HTMLButtonElement>('#xray')
+  const needs = [...section.querySelectorAll<HTMLButtonElement>('[data-need]')]
+  const steps = [...section.querySelectorAll<HTMLButtonElement>('[data-step]')]
+
+  let proof: Project | undefined
+  let looking: number | undefined
+  let waitedFrom = 0
+  const times: string[] = []
+
+  const link = (text: string, href: string) => Object.assign(document.createElement('a'), { textContent: text, href })
+
+  function timed<T>(step: number, work: () => T): T {
+    const from = performance.now()
+    const result = work()
+    const ms = performance.now() - from
+    // browsers blur very short timings, so anything tiny is reported as such
+    times[step] = ms < 0.1 ? 'under 0.1 ms' : `${ms.toFixed(1)} ms`
+    return result
+  }
+
+  function choose(need: NeedId) {
+    if (board.run?.phase === 'sending') return
+    times.length = 0
+    const run = start(need)
+    board.run = still ? { ...run, u: 3, phase: 'wait' } : run
+    timed(0, () => Object.values(NEEDS[need].keywords))
+    proof = timed(1, () => findProof(need, projects))
+    message.value = timed(2, () => draft(need, proof))
+    looking = undefined
+    $('#sent').textContent = ''
+    waitedFrom = performance.now()
+    if (proof) {
+      card.querySelector('h3')!.textContent = proof.title
+      card.querySelector('.sum')!.textContent = proof.summary
+      card.querySelector('.stack')!.textContent = proof.stack.join(' · ')
+      card.querySelector('.links')!.replaceChildren(
+        ...[proof.liveUrl && link('Live site ↗', proof.liveUrl), proof.codeUrl && link('Code ↗', proof.codeUrl)].filter((a): a is HTMLAnchorElement => !!a),
+      )
+    }
+    needs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.need === need)))
+    show()
+  }
+
+  function status(run: Run): string {
+    if (run.phase === 'wait') return 'Draft ready. Waiting for your approval.'
+    if (run.phase === 'sending') return 'Approved by you. Sending; the server may take a few seconds to wake up.'
+    if (run.phase === 'sent') return 'Sent. Hashir will reply by email.'
+    return ['Planning the run…', 'Looking for proof…', 'Drafting your message…'][Math.min(2, Math.floor(run.u))]
+  }
+
+  function details(step: number, need: NeedId) {
+    const words = NEEDS[need].keywords.join(', ')
+    return [
+      { rule: 'Your choice sets the words to search for.', data: words, code: sourceOf(agentSource, 'start') },
+      { rule: 'The project that mentions most of those words wins.', data: proof ? `${proof.title} (searched ${projects.length} projects)` : 'no project found', code: sourceOf(agentSource, 'findProof') },
+      { rule: 'A fixed template, so it cannot invent anything.', data: `${message.value.length} characters, yours to edit`, code: sourceOf(agentSource, 'draft') },
+      { rule: 'Only your press moves past this step. There is no timer.', data: board.run!.phase === 'wait' || board.run!.phase === 'go' ? 'not approved' : 'approved by you', code: sourceOf(agentSource, 'approve') },
+      { rule: 'Posts to the site’s contact service; on failure it offers email.', data: `POST ${form.dataset.api}/contact`, code: sourceOf(contactSource, 'sendContact') },
+    ][step]
+  }
+
+  function show() {
+    const run = board.run
+    board.xray = !inside.hidden
+    dispatchEvent(new Event('board-change'))
+    if (!run) return
+    const now = stage(run)
+    const text = status(run)
+    if (state.textContent !== text) state.textContent = text
+    steps.forEach((b, i) => {
+      b.parentElement!.classList.toggle('on', i <= now)
+      b.setAttribute('aria-current', i === now ? 'step' : 'false')
+    })
+    card.hidden = !proof || now < 1
+    form.hidden = now < 2
+    $('#idle').hidden = !card.hidden || !form.hidden
+    ok.disabled = run.phase !== 'wait'
+    message.readOnly = run.phase === 'sending' || run.phase === 'sent'
+    if (inside.hidden) return
+    const step = looking ?? now
+    const info = details(step, run.need)
+    const put = (name: string, value: string) => {
+      const el = inside.querySelector(`[data-${name}]`)!
+      if (el.textContent !== value) el.textContent = value
+    }
+    put('name', `0${step + 1} ${STEPS[step]}`)
+    put('rule', info.rule)
+    put('data', info.data)
+    put('time', times[step] ?? (step === 3 ? 'waiting for you' : 'not run yet'))
+    const code = inside.querySelector('code')!
+    if (code.textContent !== info.code) code.textContent = info.code
+  }
+
+  function setXray(on: boolean) {
+    inside.hidden = !on
+    xray.setAttribute('aria-pressed', String(on))
+    // with nothing chosen there is still something to look inside
+    if (on && !board.run) choose('reminders')
+    show()
+  }
+
+  needs.forEach((b) => b.addEventListener('click', () => choose(b.dataset.need as NeedId)))
+  steps.forEach((b) => b.addEventListener('click', () => {
+    looking = Number(b.dataset.step)
+    setXray(true)
+  }))
+  xray.addEventListener('click', () => {
+    looking = undefined
+    setXray(inside.hidden)
+  })
+  addEventListener('agent:brief', (e) => choose((e as CustomEvent<NeedId>).detail))
+
+  setInterval(() => {
+    if (document.hidden || board.run?.phase !== 'go') return
+    board.run = tick(board.run, 0.05)
+    if (board.run.phase === 'wait') waitedFrom = performance.now()
+    show()
+  }, 50)
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (board.run?.phase !== 'wait') return
+    const fields = Object.fromEntries(new FormData(form)) as Record<string, string>
+    times[3] = `you took ${((performance.now() - waitedFrom) / 1000).toFixed(1)} s`
+    board.run = approve(board.run)
+    $('#sent').textContent = ''
+    show()
+    const from = performance.now()
+    const sent = await sendContact(form.dataset.api!, { need: NEEDS[board.run.need].contact, name: fields.name, email: fields.email, message: fields.message, honey: fields.honey })
+    times[4] = `${Math.round(performance.now() - from)} ms`
+    board.run = settle(board.run!, sent.ok)
+    if (!sent.ok) $('#sent').replaceChildren(`${sent.reason} `, link('Send it by email instead', sent.mailto))
+    show()
+  })
+</script>
+
+<style>
+  #agent { min-height: 100vh; padding-top: 14vh; padding-bottom: 40px; }
+  h2 { font-size: clamp(30px, 3.6vw, 52px); }
+  em { font-style: normal; color: var(--sig); }
+  .agrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; margin-top: 36px; align-items: start; }
+  .fig { border: 1px solid var(--line); min-width: 0; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--muted); }
+  #xray, .needs button { background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: 500 13px var(--sans); min-height: 40px; padding: 0 14px; cursor: pointer; }
+  #xray[aria-pressed='true'], .needs button[aria-pressed='true'] { border-color: var(--sig); color: var(--sig); }
+  .needs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
+  #view { display: none; height: 280px; }
+  :global(.gl) #view { display: block; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+  .steps button { width: 100%; min-height: 56px; background: none; border: 0; color: var(--idle); font: 500 12px var(--mono); cursor: pointer; padding: 8px 4px; }
+  .steps b { display: block; }
+  .steps li.on button { color: var(--text); box-shadow: inset 0 2px 0 var(--sig); }
+  .steps button[aria-current='step'] { color: var(--sig); }
+  .console { border-top: 1px solid var(--line); background: var(--panel); padding: 12px 14px; font: 500 12px var(--mono); color: var(--muted); }
+  #inside { border-top: 1px solid var(--sig); background: var(--veil); padding: 14px; }
+  #inside[hidden], article[hidden], form[hidden], #idle[hidden] { display: none; }
+  dl div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 3px 0; font-size: 13px; }
+  dt { font: 500 11px/2 var(--mono); color: var(--sig); }
+  pre { margin-top: 10px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 400 12px/1.6 var(--mono); }
+  .out { display: grid; gap: 18px; min-width: 0; }
+  #idle { color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 28px; }
+  article, form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .tag { font: 500 11px var(--mono); color: var(--sig); }
+  .sum { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .stack { font: 400 12px var(--mono); margin-top: 10px; }
+  .links { display: flex; gap: 20px; margin-top: 10px; font-size: 14px; }
+  .links :global(a), #sent :global(a) { color: var(--sig); text-decoration: underline; text-underline-offset: 4px; }
+  form { position: relative; display: grid; gap: 12px; }
+  label { font: 500 12px var(--mono); color: var(--muted); display: grid; gap: 6px; }
+  input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: 400 16px var(--sans); padding: 10px 12px; min-width: 0; width: 100%; }
+  input:focus, textarea:focus { border-color: var(--sig); }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #sent:empty { display: none; }
+  #sent { font-size: 14px; }
+  .meta { font: 400 12px var(--mono); color: var(--muted); }
+  @media (max-width: 880px) {
+    .agrid { grid-template-columns: minmax(0, 1fr); }
+    #view { height: 200px; }
+    .steps button { font-size: 10px; }
+    .who { grid-template-columns: 1fr; }
+  }
+</style>

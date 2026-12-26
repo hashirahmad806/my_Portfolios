@@ -45,13 +45,14 @@ import Footer from './Footer.astro'
     bar.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight))})`
     const roomy = (px: number) => innerWidth > 880 && innerHeight >= px && !still
     const wide = roomy(640)
+    const dim = Number(getComputedStyle(root).getPropertyValue('--dim'))
 
     // each card sinks back as the next one slides over it
     cards.forEach((card, i) => {
       const next = cards[i + 1]
       const k = next && roomy(700) ? clamp(1 - (next.getBoundingClientRect().top - 92) / card.offsetHeight) : 0
       card.style.transform = k ? `scale(${1 - k * 0.07})` : ''
-      card.style.filter = k ? `brightness(${1 - k * 0.55})` : ''
+      card.style.filter = k ? `brightness(${1 - k * dim})` : ''
     })
 
     if (!ach || !track) return
@@ -63,6 +64,7 @@ import Footer from './Footer.astro'
   }
   addEventListener('scroll', update, { passive: true })
   addEventListener('resize', update)
+  addEventListener('theme-change', update)
   update()
 </script>
 

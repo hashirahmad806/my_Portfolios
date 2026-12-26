@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { profile } from '../data/profile'
+import { NEEDS } from '../lib/agent'
 import type { Project } from '../lib/types'
 interface Props { photo: string; cv?: string; projects: Project[] }
 const { photo, projects } = Astro.props
@@ -11,7 +12,6 @@ const live = projects.filter((p) => p.liveUrl)
 <section id="hero" class="rv">
   <div class="grid" aria-hidden="true"></div>
   <div class="wrap intro">
-    <img class="portrait" src={photo} alt="Portrait of Hashir Ahmad" width="720" height="900" fetchpriority="high" />
     <div class="words">
     <p class="label">Peshawar, Pakistan</p>
     <h1><span class="mask"><span>Hashir </span></span><span class="mask"><span>Ahmad<em>.</em></span></span></h1>
@@ -30,8 +30,16 @@ const live = projects.filter((p) => p.liveUrl)
       </div>
     )}
     </div>
+    <div class="desk">
+      <p class="bar"><span>agent console</span><span>ready</span></p>
+      <img class="portrait" src={photo} alt="Portrait of Hashir Ahmad" width="720" height="900" fetchpriority="high" />
+      <div class="ask">
+        <p>What do you need?</p>
+        <ul>{Object.entries(NEEDS).map(([id, need]) => <li><a href="#agent" data-brief={id}>{need.label}</a></li>)}</ul>
+      </div>
+    </div>
   </div>
-  <div class="wrap">
+  <div class="wrap strip">
     <dl class="spec">
       <div><dt>Now</dt><dd>Global Avenir Corporation</dd></div>
       <div><dt>Agents</dt><dd>Python · LangChain · LangGraph</dd></div>
@@ -41,16 +49,30 @@ const live = projects.filter((p) => p.liveUrl)
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-brief]').forEach((a) =>
+    a.addEventListener('click', () => dispatchEvent(new CustomEvent('agent:brief', { detail: a.dataset.brief }))))
+</script>
+
 <style>
   #hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding-top: 90px; padding-bottom: 30px; }
-  .grid { position: absolute; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000, transparent); }
+  .grid { position: absolute; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000, transparent); }
+  .strip { width: 100%; }
   .intro { width: 100%; margin-top: auto; margin-bottom: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 56px; align-items: center; }
   .words { grid-column: 1; grid-row: 1; min-width: 0; }
-  .portrait { grid-column: 2; grid-row: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px;
+  .desk { grid-column: 2; grid-row: 1; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+  .bar { display: flex; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid var(--line); font: 500 11px var(--mono); color: var(--muted); }
+  .bar span:last-child { color: var(--sig); }
+  .ask { border-top: 1px solid var(--line); padding: 14px; }
+  .ask p { font-weight: 600; margin-bottom: 8px; }
+  .ask ul { list-style: none; display: grid; gap: 8px; }
+  .ask a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+  .ask a::before { content: '›'; color: var(--sig); margin-right: 10px; }
+  .ask a:hover { border-color: var(--sig); color: var(--sig); }
+  .portrait { display: block; width: 100%; height: min(330px, 36vh); object-fit: cover; object-position: 50% 12%;
     /* a cut-out portrait: a soft light behind it, fading out at the shoulders' base */
-    background: radial-gradient(ellipse 60% 55% at 50% 52%, #ffffff12, transparent 70%);
-    filter: grayscale(1) brightness(0.72) contrast(1.12);
-    mask-image: linear-gradient(#000 70%, transparent); }
+    background: radial-gradient(ellipse 60% 55% at 50% 52%, var(--glow), transparent 70%);
+  }
   .social, .live ul { list-style: none; display: flex; flex-wrap: wrap; }
   .social { gap: 22px; margin-top: 18px; font: 500 13px var(--mono); }
   .social a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); }
@@ -81,8 +103,12 @@ const live = projects.filter((p) => p.liveUrl)
   }
   @media (max-width: 880px) {
     .intro { grid-template-columns: 1fr; gap: 20px; }
-    .words, .portrait { grid-column: 1; grid-row: auto; }
-    .portrait { width: 104px; }
+    /* on a phone: photo, then the introduction, then the choices */
+    .intro { display: flex; flex-direction: column; align-items: stretch; }
+    .desk { display: contents; }
+    .bar { display: none; }
+    .portrait { order: -1; width: 128px; height: 160px; }
+    .ask { order: 1; border: 0; padding: 0; }
     .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; }
   }
 </style>
