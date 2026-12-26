@@ -2,11 +2,9 @@ import {
   ACESFilmicToneMapping, BufferAttribute, BufferGeometry, DirectionalLight, Fog, HemisphereLight, type Material, type Mesh,
   PerspectiveCamera, PointLight, Points, PointsMaterial, Scene, WebGLRenderer,
 } from 'three'
-import { hero as heroStore } from '../lib/hero-run'
-import { trace as traceStore } from '../lib/trace-state'
-import { SIGNAL, clamp, ease } from './kit'
-import * as heroPart from './hero'
-import * as tracePart from './trace'
+import { board as boardStore } from '../lib/board'
+import { SIGNAL, TONES, clamp } from './kit'
+import * as boardPart from './board'
 
 /** Draws the page's one scene behind the content. Returns a function that removes it. */
 export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { still: boolean; small: boolean }): Promise<() => void> {
@@ -29,8 +27,7 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
   scene.add(key, rim, warm)
 
   await breathe()
-  const diagram = heroPart.create(scene, document.querySelector<HTMLElement>('#tags')!)
-  const line = tracePart.create(scene)
+  const board = boardPart.create(scene)
 
   // a quiet wave floor
   const side = small ? 36 : 70
@@ -41,7 +38,7 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
   scene.add(new Points(floorGeometry, floorMaterial))
 
   const view = document.querySelector<HTMLElement>('#view')!
-  const traceSection = document.querySelector<HTMLElement>('#trace')!
+  const agent = document.querySelector<HTMLElement>('#agent')!
   const contact = document.querySelector<HTMLElement>('#contact')!
 
   let mx = 0, my = 0, smooth = scrollY, frameId = 0, reported = 0, drawn = 0
@@ -62,24 +59,23 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     drawn = ms
     const t = still ? 0 : ms * 0.001
     const h = innerHeight
+    const tone = TONES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']
+    fog.color.set(tone.fog)
+    floorMaterial.color.set(tone.floor)
     smooth = still ? scrollY : smooth + (scrollY - smooth) * 0.09
 
-    const split = ease(clamp((smooth - (traceSection.offsetTop - h * 0.6)) / (h * 0.5)))
-    const leave = ease(clamp((smooth - (traceSection.offsetTop + traceSection.offsetHeight - h)) / (h * 0.7)))
-    const back = ease(clamp((smooth - (contact.offsetTop - h)) / h))
-    // an unpinned trace is ordinary page text, so no stations are drawn behind it
-    const show = !traceStore.pinned ? 0 : split * (1 - leave)
+    // past the agent the floor brightens again, until the contact form
+    const leave = clamp((smooth - (agent.offsetTop + h)) / h)
+    const back = clamp((smooth - (contact.offsetTop - h)) / h)
 
     const far = Math.max(14, 22 / camera.aspect)
     const unit = (2 * Math.tan((19 * Math.PI) / 180) * far) / h
     fog.near = far + 4 // keep fog behind the subject on narrow screens
     fog.far = far + 26
-    const orbit = (traceStore.p - 0.5) * 0.5 * show
-    camera.position.set(Math.sin(orbit) * far + mx * 1.2, 2.4 * show - my * 0.8, Math.cos(orbit) * far)
-    camera.lookAt(0, -0.2 * show, 0)
+    camera.position.set(mx * 1.2, -my * 0.8, far)
+    camera.lookAt(0, 0, 0)
 
-    diagram.update({ run: heroStore.run, t, alpha: 1 - split, mx, my, rect: view.getBoundingClientRect(), unit, camera })
-    line.update({ show, split, t, light: warm, token: traceStore.token, stage: traceStore.stage, approved: traceStore.approved })
+    board.update({ run: boardStore.run, xray: boardStore.xray, t, mx, my, rect: view.getBoundingClientRect(), unit, light: warm, tone })
 
     if (!still) {
       for (let i = 0; i < side * side; i++) {
@@ -89,7 +85,10 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     }
     // brighter behind the introduction, which has no other 3D
     floorMaterial.opacity = 0.18 + 0.3 * (1 - clamp(smooth / h)) + 0.2 * leave * (1 - back)
+    // on a phone the wave would cross the introduction's text, so it fades in only after it
+    if (small) floorMaterial.opacity *= clamp(smooth / h)
 
+    floorMaterial.opacity *= tone.floorAlpha
     renderer.render(scene, camera)
     document.documentElement.classList.add('gl')
     if (ms - reported > 500) {
@@ -106,6 +105,8 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
 
   addEventListener('resize', resize)
   addEventListener('scroll', request, { passive: true })
+  addEventListener('board-change', request)
+  addEventListener('theme-change', request)
   document.addEventListener('visibilitychange', request)
   if (still) document.addEventListener('click', request)
   else addEventListener('pointermove', point, { passive: true })
@@ -120,13 +121,13 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     cancelAnimationFrame(frameId)
     removeEventListener('resize', resize)
     removeEventListener('scroll', request)
+    removeEventListener('board-change', request)
+    removeEventListener('theme-change', request)
     removeEventListener('pointermove', point)
     document.removeEventListener('visibilitychange', request)
     document.removeEventListener('click', request)
     canvas.removeEventListener('webglcontextlost', lost)
     canvas.removeEventListener('webglcontextrestored', request)
-    diagram.dispose()
-    line.dispose()
     scene.traverse((o) => {
       const mesh = o as Mesh
       mesh.geometry?.dispose()

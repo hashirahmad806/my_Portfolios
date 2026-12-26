@@ -32,8 +32,8 @@ const sanity: Fetcher = async (groq) => {
     const docs = JSON.parse(await readFile(fixture, 'utf8')) as Record<string, unknown[]>
     return docs[/_type == "(\w+)"/.exec(groq)![1]] ?? []
   }
-  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID
-  if (!projectId) return []
+  // a public id, not a secret: the host needs no setting, and one it has still wins
+  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '3lvb508e'
   const client = createClient({
     projectId,
     dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',

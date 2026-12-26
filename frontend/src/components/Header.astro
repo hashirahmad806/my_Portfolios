@@ -16,6 +16,9 @@ const links = [
     <nav aria-label="Main">
       {links.map(([id, text]) => <a class="nav-link" href={`${base}#${id}`}>{text}</a>)}
       <button class="quick" type="button" data-palette><span class="sr">Open quick menu </span><span class="wide">Ctrl K</span><span class="narrow">Menu</span></button>
+      <button id="theme" class="quick" type="button" aria-label="Switch to light theme">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" /></svg>
+      </button>
       <a class="btn" href={`${base}#contact`}>Contact</a>
     </nav>
   </div>
@@ -24,7 +27,7 @@ const links = [
 
 <style>
   header { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: .25s; }
-  header.solid { background: rgba(9, 11, 14, .84); backdrop-filter: blur(12px); border-color: var(--line); }
+  header.solid { background: var(--veil); backdrop-filter: blur(12px); border-color: var(--line); }
   .wrap { display: flex; justify-content: space-between; align-items: center; height: 66px; }
   nav { display: flex; gap: 28px; align-items: center; font-size: 14px; color: var(--muted); }
   nav a:hover { color: var(--text); }
@@ -33,14 +36,30 @@ const links = [
   .quick { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: 500 12px var(--mono); min-height: 40px; padding: 0 12px; cursor: pointer; }
   .quick:hover { color: var(--text); border-color: var(--text); }
   .narrow { display: none; }
+  #theme { display: grid; place-items: center; min-width: 40px; }
   @media (max-width: 880px) {
-    nav { gap: 10px; }
+    nav { gap: 8px; }
+    nav .btn { padding-inline: 14px; }
     .nav-link, .wide { display: none; }
     .narrow { display: inline; }
   }
 </style>
 <script>
   const header = document.querySelector('header')!
+  const root = document.documentElement
+  const theme = document.querySelector<HTMLButtonElement>('#theme')!
+  function paint(name: string) {
+    root.dataset.theme = name
+    theme.setAttribute('aria-label', `Switch to ${name === 'light' ? 'dark' : 'light'} theme`)
+    document.querySelector('meta[name=theme-color]')!.setAttribute('content', name === 'light' ? '#f3f5f9' : '#090b0e')
+    dispatchEvent(new Event('theme-change'))
+  }
+  theme.addEventListener('click', () => {
+    const name = root.dataset.theme === 'light' ? 'dark' : 'light'
+    try { localStorage.setItem('theme', name) } catch {}
+    paint(name)
+  })
+  paint(root.dataset.theme!)
   const update = () => header.classList.toggle('solid', scrollY > 40)
   addEventListener('scroll', update, { passive: true })
   update()

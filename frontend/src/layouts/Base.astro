@@ -4,6 +4,7 @@ import '@fontsource-variable/geist-mono'
 import '../styles/tokens.css'
 import '../styles/global.css'
 import { motionOn } from '../lib/motion'
+import { themeOf } from '../lib/theme'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
@@ -11,10 +12,12 @@ const url = new URL(Astro.url.pathname, Astro.site)
 // runs before the first paint, so nothing flashes
 const setMotion = `(function(){var s=null;try{s=localStorage.getItem('motion')}catch(e){}
 var c=document.documentElement.classList;c.add('js');
-if(!(${motionOn})(s,matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('still')})()`
+if(!(${motionOn})(s,matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('still')
+var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+document.documentElement.dataset.theme=(${themeOf})(t)})()`
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <script is:inline set:html={setMotion} />

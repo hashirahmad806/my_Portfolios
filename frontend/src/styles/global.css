@@ -22,12 +22,12 @@ h3 { font-size: clamp(21px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.0
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 9px 22px; font: 500 15px var(--sans); background: transparent; color: var(--text); cursor: pointer; transition: .2s; }
 .btn:hover { border-color: var(--text); }
-.btn.p { background: var(--sig); border-color: var(--sig); color: #140603; }
+.btn.p { background: var(--sig); border-color: var(--sig); color: var(--on-sig); }
 .btn.p:hover { filter: brightness(1.1); }
 .btn:disabled { opacity: .3; cursor: default; filter: none; }
 
 .list { margin-top: 44px; border-top: 1px solid var(--line); }
-.item { display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; padding: 24px 12px; border-bottom: 1px solid var(--line); align-items: baseline; background: rgba(9, 11, 14, .8); transition: padding .25s var(--ease), background .25s; }
+.item { display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; padding: 24px 12px; border-bottom: 1px solid var(--line); align-items: baseline; background: var(--veil); transition: padding .25s var(--ease), background .25s; }
 a.item:hover { padding-left: 24px; background: var(--surf); }
 .item small { font: 400 12px var(--mono); color: var(--muted); }
 
@@ -42,8 +42,28 @@ a.item:hover { padding-left: 24px; background: var(--surf); }
 .still { scroll-behavior: auto; }
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
 
-/* the drawing gives way to the 3D diagram once the first frame is on screen */
-.gl #view svg { opacity: 0; }
-#tags span { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0; font: 500 11px var(--mono); color: var(--text); background: rgba(9, 11, 14, .86); border: 1px solid var(--line); padding: 2px 7px; white-space: nowrap; }
-#tags span.gate { border-color: var(--sig); color: var(--sig); }
-@media (max-width: 880px) { #tags span { font-size: 9px; padding: 1px 4px; } }
+/* soft colour light behind the whole page */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--aura); }
+.desk, .fig, #proof, #send, #form, .case { box-shadow: var(--shadow); }
+
+/* motion tied to the scroll position itself; browsers without scroll timelines show the page at rest.
+   Only position and shape change, never opacity, so text is readable at every point. */
+@supports (animation-timeline: view()) {
+  /* through a variable on purpose: written out, the minifier folds the timeline into the `animation`
+     shorthand, which browsers then reject */
+  :root { --tl: view(); }
+  .js:not(.still) :is(main h2, footer .cols > *, .item, .fig, .out, #contact form, #contact .side, #goals .cols > *) {
+    animation: rise linear both;
+    animation-timeline: var(--tl);
+    animation-range: entry 0% entry 70%;
+  }
+  .js:not(.still) .case img { animation: unveil linear both; animation-timeline: var(--tl); animation-range: entry 0% cover 40%; }
+  .js:not(.still) footer .mark { animation: rise linear both; animation-timeline: var(--tl); animation-range: entry; }
+  /* leaving the first screen: the words and the console part at different speeds */
+  .js:not(.still) #hero :is(.words, .desk) { animation: lift linear both; animation-timeline: var(--tl); animation-range: exit; }
+  .js:not(.still) #hero .desk { animation-name: sink; }
+}
+@keyframes rise { from { translate: 0 90px; } to { translate: 0 0; } }
+@keyframes unveil { from { clip-path: inset(22% 14% round 16px); } to { clip-path: inset(0 round 8px); } }
+@keyframes lift { to { translate: 0 -120px; } }
+@keyframes sink { to { translate: 0 110px; } }

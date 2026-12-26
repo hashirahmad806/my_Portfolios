@@ -5,7 +5,41 @@
   --text: #eeefea;
   --muted: #9aa1aa;
   --sig: #ff5a2c;
+  --on-sig: #140603;
+  --panel: rgba(18, 21, 26, .93);
+  --veil: rgba(9, 11, 14, .86);
+  --grid: #ffffff0a;
+  --glow: #ffffff12;
+  --idle: #7b838e;
+  --mark: #161b22;
+  /* how far a covered project card sinks back */
+  --dim: .55;
+  --shadow: none;
+  --aura: radial-gradient(60vw 55vh at 85% 5%, rgba(255, 90, 44, .07), transparent 70%), radial-gradient(55vw 60vh at 0% 45%, rgba(91, 116, 255, .06), transparent 70%);
   --sans: 'Geist Variable', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
   --ease: cubic-bezier(.2, .7, .1, 1);
+}
+/* cool studio paper, ink text, and soft colour light behind it (signal stays above 4.5:1) */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --surf: #ffffff;
+  --line: #dce1ec;
+  --text: #0f1424;
+  --muted: #4b5368;
+  --sig: #c2400f;
+  --on-sig: #ffffff;
+  --panel: rgba(255, 255, 255, .94);
+  --veil: rgba(255, 255, 255, .78);
+  --grid: #2b3a6714;
+  --glow: #5b74ff1f;
+  --idle: #5b6378;
+  --mark: #e4e8f1;
+  --dim: .08;
+  --shadow: 0 1px 2px rgba(15, 20, 36, .05), 0 18px 44px -12px rgba(30, 42, 90, .16);
+  --aura:
+    radial-gradient(60vw 55vh at 88% 8%, rgba(255, 122, 66, .20), transparent 70%),
+    radial-gradient(55vw 60vh at 2% 38%, rgba(91, 116, 255, .17), transparent 70%),
+    radial-gradient(65vw 55vh at 70% 98%, rgba(30, 190, 170, .13), transparent 70%);
 }
