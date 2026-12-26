@@ -20,8 +20,7 @@ test('the first screen shows the portrait, live work and profile links', async (
   await expect(hero.locator('.live a').first()).toBeInViewport()
   await expect(hero.getByRole('link', { name: 'GitHub' })).toBeInViewport()
   await expect(hero.getByRole('link', { name: 'LinkedIn' })).toBeInViewport()
-  // no CV has been added, so none is offered
-  await expect(hero.getByRole('link', { name: 'CV' })).toHaveCount(0)
+  await expect(hero.getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', '/cv.pdf')
 })
 
 test('the portrait and live work fit a phone', async ({ page }) => {

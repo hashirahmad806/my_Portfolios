@@ -26,7 +26,7 @@ const live = projects.filter((p) => p.liveUrl)
       <li><a href={profile.github}>GitHub</a></li>
       <li><a href={profile.linkedin}>LinkedIn</a></li>
       <li><a href={projectChat}>WhatsApp</a></li>
-      {cv && <li><a href={cv}>CV</a></li>}
+      {cv && <li><a href={cv} download="Hashir_Ahmad_CV.pdf">Download CV</a></li>}
     </ul>
     {live.length > 0 && (
       <div class="live">

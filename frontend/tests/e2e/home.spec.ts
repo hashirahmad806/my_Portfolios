@@ -31,3 +31,12 @@ test('booking comes first in the contact area, then WhatsApp, then the form', as
   expect(await top('#book')).toBeLessThan(await top('#contact .mailrow'))
   expect(await top('#contact .mailrow')).toBeLessThan(await top('#form'))
 })
+
+test('a hiring manager can download the CV, and the old files are gone', async ({ page, request }) => {
+  await page.goto('/')
+  await expect(page.locator('#journey').getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', '/cv.pdf')
+  const cv = await request.get('/cv.pdf')
+  expect(cv.status()).toBe(200)
+  expect(cv.headers()['content-type']).toContain('pdf')
+  for (const old of ['/My_cv.pdf', '/certificates/My_cv.pdf']) expect((await request.get(old)).status()).toBe(404)
+})

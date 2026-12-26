@@ -1,0 +1,91 @@
+% Hashir Ahmad, curriculum vitae. Compiles on Overleaf with the default pdfLaTeX compiler.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage{xcolor,titlesec,enumitem}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{C2410C}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\setlist[itemize]{leftmargin=4mm,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\entry}[3]{\textbf{#1}\ifx&#2&\else\ \textbar\ #2\fi\hfill{\small #3}\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Hashir Ahmad}\par\vspace{3pt}
+  {\large AI Engineer and Full-Stack Developer}\par\vspace{4pt}
+  {\small Peshawar, Pakistan \textbar\ +92 329 4222504 \textbar\ \href{mailto:hashirahmad809@gmail.com}{hashirahmad809@gmail.com}\par
+  \href{https://my-portfolios-sandy.vercel.app}{my-portfolios-sandy.vercel.app} \textbar\
+  \href{https://github.com/hashirahmad806}{github.com/hashirahmad806} \textbar\
+  \href{https://www.linkedin.com/in/hashir-ahmad-25639031b}{linkedin.com/in/hashir-ahmad-25639031b}}
+\end{center}
+
+\section{Summary}
+AI engineer and full-stack developer. I build websites that clients can manage themselves, and AI agents
+that prepare repetitive office work and wait for a person's approval. Studying BS Computer Science at UET Peshawar.
+
+\section{Experience}
+\entry{AI Engineer and Full-Stack Developer}{Global Avenir Corporation}{Dec 2026 -- present}
+\begin{itemize}
+  \item Building the company website.
+\end{itemize}
+\entry{Full-Stack Development Intern}{Wrapify Solutions}{Nov 2025 -- Jan 2026}
+\begin{itemize}
+  \item Built component-based interfaces and server-side logic for web applications that went to production.
+  \item Added features to an existing codebase and debugged application logic with senior engineers.
+\end{itemize}
+
+\section{Selected projects}
+\entry{PayPulse, payment reminder agent}{Python, LangChain, FastAPI, React}{\href{https://paypulse-omega.vercel.app}{Live site}}
+\begin{itemize}
+  \item Reads invoices from Excel and drafts WhatsApp reminders; by default a person approves each one before it is sent.
+\end{itemize}
+\entry{Dr. Hassan Dental Clinic}{React, TypeScript, Three.js, Sanity, Express}{\href{https://hassanbds.info}{Live site}}
+\begin{itemize}
+  \item Built the whole site, from design to deployment; staff publish treatments, cases and articles themselves.
+\end{itemize}
+\entry{Triostep Heritage Footwear, online shop}{Astro, React, Tailwind CSS, GSAP}{\href{https://triostepdkhyber.vercel.app}{Live site}}
+\begin{itemize}
+  \item Storefront with search, filters, wishlist and a lasting cart, built with one teammate.
+\end{itemize}
+\entry{Quick-Blogs, blogging platform}{React, Node.js, Express, MongoDB, Gemini}{\href{https://github.com/hashirahmad806/Quick-Blogs}{Code}}
+\begin{itemize}
+  \item Admin-controlled publishing and comment moderation, AI help with writing, and image uploads.
+\end{itemize}
+\entry{AI Student Assistant}{React, Node.js, Express, MongoDB, Groq}{\href{https://github.com/hashirahmad806/Web_Projectect_Ai_Assistant}{Code}}
+\begin{itemize}
+  \item Study app that answers questions, solves problems from uploaded photos and keeps the history.
+\end{itemize}
+\entry{Machine learning work}{Python, TensorFlow, Keras}{\href{https://github.com/hashirahmad806/Plant_Village_Deep_Learing_Project}{Code}}
+\begin{itemize}
+  \item Plant disease classifier that reads a leaf photo, served through an API; laptop price regression model.
+\end{itemize}
+
+\section{Skills}
+\textbf{AI:} LangChain, LangGraph, retrieval (ChromaDB), TensorFlow, Keras, PyTorch, computer vision\par
+\textbf{Web:} JavaScript, TypeScript, React, Astro, Node.js, Express, FastAPI, Tailwind CSS\par
+\textbf{Data and tools:} MongoDB, SQL, SQLite, Sanity, Git, GitHub, Vercel\par
+\textbf{Also:} Python, Java, C++
+
+\section{Education}
+\entry{BS Computer Science}{University of Engineering and Technology, Peshawar}{2024 -- 2028}
+CGPA 3.45 / 4.0
+
+\section{Certifications}
+\begin{itemize}
+  \item Microsoft Azure AI Fundamentals (2026); Neural Networks and Deep Learning, DeepLearning.AI (2026)
+  \item Building AI Agents with MongoDB; Building RAG Apps Using MongoDB (2026)
+  \item Computer Vision and Image Processing Essentials; Introduction to Cybersecurity Essentials, IBM (2026)
+  \item AI Fundamentals, Google; Human Factors in AI, Duke University; Managing Data Analysis, Johns Hopkins (2026)
+  \item Frontend Development using React, Board Infinity; Machine Learning and Deep Learning, NAVTTC, grade A+ (2026)
+\end{itemize}
+
+\section{Community}
+Core team member, Google Developer Group on Campus, UET Peshawar (2025 -- 2026)
+
+\end{document}

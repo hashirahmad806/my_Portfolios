@@ -1,10 +1,14 @@
 ---
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import Heading from './Heading.astro'
 import { monthYear } from '../lib/format'
 import type { Milestone } from '../lib/types'
 interface Props { milestones: Milestone[] }
 const { milestones } = Astro.props
 const newest = [...milestones].sort((a, b) => b.date.localeCompare(a.date))
+// offered only when a CV is in public/
+const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'))
 const learning = ['Machine learning', 'Deep learning', 'LangChain', 'LangGraph', 'Agentic systems']
 ---
 <section id="journey" class="wrap sec">
@@ -18,9 +22,11 @@ const learning = ['Machine learning', 'Deep learning', 'LangChain', 'LangGraph',
     <p><span class="label">Degree</span>BS Computer Science, UET Peshawar, 2024 to 2028, CGPA 3.45</p>
     <p><span class="label">Learning path</span>{learning.join(' → ')}</p>
   </div>
+  {hasCv && <p class="cv"><a class="btn" href="/cv.pdf" download="Hashir_Ahmad_CV.pdf">Download CV</a></p>}
 </section>
 
 <style>
+  .cv { margin-top: 26px; }
   .line { list-style: none; margin-top: 44px; }
   li { display: grid; grid-template-columns: 150px 28px 1fr; align-items: start; }
   li b { font: 500 13px var(--mono); color: var(--muted); padding-top: 4px; }
