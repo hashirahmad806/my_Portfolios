@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro'
 import Palette from './Palette.astro'
 interface Props { hasJournal?: boolean; home?: boolean }
 const { hasJournal = false, home = false } = Astro.props
@@ -13,7 +12,7 @@ const links = [
 ---
 <header>
   <div class="wrap">
-    <a href={home ? '#hero' : '/'} class="brand"><Logo /></a>
+    <a href={home ? '#hero' : '/'} class="brand">Hashir Ahmad</a>
     <nav aria-label="Main">
       {links.map(([id, text]) => <a class="nav-link" href={`${base}#${id}`}>{text}</a>)}
       <button class="quick" type="button" data-palette><span class="sr">Open quick menu </span><span class="wide">Ctrl K</span><span class="narrow">Menu</span></button>
@@ -33,7 +32,7 @@ const links = [
   nav { display: flex; gap: 28px; align-items: center; font-size: 14px; color: var(--muted); }
   nav a:hover { color: var(--text); }
   nav .btn { color: var(--text); min-height: 40px; }
-  .brand { display: flex; align-items: center; min-height: 40px; }
+  .brand { font-weight: 600; letter-spacing: -.01em; }
   .quick { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: 500 12px var(--mono); min-height: 40px; padding: 0 12px; cursor: pointer; }
   .quick:hover { color: var(--text); border-color: var(--text); }
   .narrow { display: none; }
