@@ -10,7 +10,7 @@ const base = home ? '' : '/'
 // offered only when a CV has actually been added to public/
 const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'))
 const sections = [
-  ['work', 'Work'], ['how', 'How I work'], ['ach', 'Achievements'],
+  ['work', 'Work'], ['journey', 'Journey'], ['how', 'How I work'],
   ...(hasJournal ? [['journal', 'Journal']] : []),
   ['goals', 'Goals'], ['certs', 'Credentials'], ['contact', 'Contact'],
 ]

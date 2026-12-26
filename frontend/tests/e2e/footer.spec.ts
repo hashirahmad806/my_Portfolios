@@ -25,11 +25,11 @@ test('the form asks the right question for each need and counts characters', asy
 test('the footer gets you around the site and back to the top', async ({ page }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
-  for (const name of ['Work', 'Experience', 'Achievements', 'Credentials', 'Contact', 'GitHub', 'LinkedIn', 'Email', 'Source code']) {
+  for (const name of ['Work', 'Journey', 'Credentials', 'Contact', 'GitHub', 'LinkedIn', 'Email', 'Source code']) {
     await expect(footer.getByRole('link', { name })).toHaveCount(1)
   }
-  await footer.getByRole('link', { name: 'Experience' }).click()
-  await expect(page.locator('#experience')).toBeInViewport()
+  await footer.getByRole('link', { name: 'Journey' }).click()
+  await expect(page.locator('#journey h2')).toBeInViewport()
   await footer.getByRole('link', { name: 'Back to top' }).click()
   await expect(page.locator('h1')).toBeInViewport()
 })

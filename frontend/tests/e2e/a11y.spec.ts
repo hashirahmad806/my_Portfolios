@@ -37,7 +37,7 @@ test('nothing scrolls sideways at common widths', async ({ page }) => {
     // also catches anything poking out of the page that a clipped body would hide
     const wide = await page.evaluate(() => {
       const limit = document.documentElement.clientWidth
-      const clipped = (el: Element) => !!el.closest('#ach, .sr, #tags, dialog')
+      const clipped = (el: Element) => !!el.closest('.sr, #tags, dialog')
       return [...document.querySelectorAll('body *')]
         .filter((el) => !clipped(el) && el.getBoundingClientRect().right > limit + 1)
         .map((el) => `${el.tagName}.${el.className}`).slice(0, 5)

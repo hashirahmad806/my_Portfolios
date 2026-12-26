@@ -9,6 +9,5 @@ for (const [width, height] of [[812, 375], [1280, 600]]) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await expect(page.locator('.case').first()).toHaveCSS('position', 'static')
-    await expect(page.locator('#ach .achstick')).toHaveCSS('position', 'static')
   })
 }

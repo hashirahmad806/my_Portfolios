@@ -13,7 +13,7 @@ import Footer from './Footer.astro'
 <script>
   import Lenis from 'lenis'
   import 'lenis/dist/lenis.css'
-  import { progress, clamp } from '../lib/scroll'
+  import { clamp } from '../lib/scroll'
 
   const root = document.documentElement
   const still = root.classList.contains('still')
@@ -49,14 +49,9 @@ import Footer from './Footer.astro'
 
   const bar = document.querySelector<HTMLElement>('#bar')!
   const cards = [...document.querySelectorAll<HTMLElement>('.case')]
-  const ach = document.querySelector<HTMLElement>('#ach')
-  const track = ach?.querySelector<HTMLElement>('.track')
-  const marks = [...(track?.querySelectorAll('li') ?? [])]
-
   function update() {
     bar.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight))})`
     const roomy = (px: number) => innerWidth > 880 && innerHeight >= px && !still
-    const wide = roomy(640)
     const dim = Number(getComputedStyle(root).getPropertyValue('--dim'))
 
     // each card sinks back as the next one slides over it
@@ -67,12 +62,6 @@ import Footer from './Footer.astro'
       card.style.filter = k ? `brightness(${1 - k * dim})` : ''
     })
 
-    if (!ach || !track) return
-    const p = wide ? progress(scrollY, ach.offsetTop, ach.offsetHeight, innerHeight) : 0
-    const travel = Math.max(0, track.scrollWidth - ach.querySelector('.wrap')!.clientWidth + 64)
-    track.style.transform = wide ? `translateX(${-p * travel}px)` : ''
-    const reached = wide && scrollY > ach.offsetTop - innerHeight * 0.5 ? Math.round(p * (marks.length - 1)) : -1
-    marks.forEach((mark, i) => mark.classList.toggle('on', !wide || i <= reached))
   }
   addEventListener('scroll', update, { passive: true })
   addEventListener('resize', update)

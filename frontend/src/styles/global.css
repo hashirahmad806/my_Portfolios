@@ -52,18 +52,16 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   /* through a variable on purpose: written out, the minifier folds the timeline into the `animation`
      shorthand, which browsers then reject */
   :root { --tl: view(); }
-  .js:not(.still) :is(main h2, footer .cols > *, .item, .fig, .out, #contact form, #contact .side, #goals .cols > *) {
+  .js:not(.still) :is(main h2, footer .cols > *, .item, .fig, .out, #contact form, #contact .side, #goals .cols > *, #journey li, #book) {
     animation: rise linear both;
     animation-timeline: var(--tl);
     animation-range: entry 0% entry 70%;
   }
-  .js:not(.still) .case img { animation: unveil linear both; animation-timeline: var(--tl); animation-range: entry 0% cover 40%; }
   .js:not(.still) footer .mark { animation: rise linear both; animation-timeline: var(--tl); animation-range: entry; }
   /* leaving the first screen: the words and the console part at different speeds */
   .js:not(.still) #hero :is(.words, .desk) { animation: lift linear both; animation-timeline: var(--tl); animation-range: exit; }
   .js:not(.still) #hero .desk { animation-name: sink; }
 }
-@keyframes rise { from { translate: 0 90px; } to { translate: 0 0; } }
-@keyframes unveil { from { clip-path: inset(22% 14% round 16px); } to { clip-path: inset(0 round 8px); } }
-@keyframes lift { to { translate: 0 -120px; } }
-@keyframes sink { to { translate: 0 110px; } }
+@keyframes rise { from { translate: 0 32px; } to { translate: 0 0; } }
+@keyframes lift { to { translate: 0 -48px; } }
+@keyframes sink { to { translate: 0 40px; } }

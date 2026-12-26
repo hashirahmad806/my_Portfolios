@@ -42,7 +42,7 @@ test('choosing "Show motion" smooths scrolling even when the computer asks for l
 
 test('nothing jumps when the 3D drawing arrives', async ({ page }) => {
   await page.goto('/')
-  const where = () => page.locator('#work').evaluate((el) => Math.round((el as HTMLElement).offsetTop))
+  const where = () => page.locator('#journey').evaluate((el) => Math.round((el as HTMLElement).offsetTop))
   const atLoad = await where()
   await expect(page.locator('html')).toHaveClass(/(^| )gl( |$)/, { timeout: 15000 })
   expect(await where()).toBe(atLoad)
