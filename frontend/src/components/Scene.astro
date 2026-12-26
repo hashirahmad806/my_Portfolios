@@ -5,6 +5,9 @@
 <script>
   // the 3D library is fetched only after the page has painted, and never when data is being saved
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  // the drawing has its own box further down; it is held open from the start so nothing jumps later
+  const room = document.documentElement.classList
+  if (!saving && 'WebGL2RenderingContext' in window) room.add('room3d')
   async function start() {
     try {
       const { mountScene } = await import('../scene/scene')
@@ -13,6 +16,7 @@
         small: innerWidth < 880,
       })
     } catch (error) {
+      room.remove('room3d')
       console.warn('3D is unavailable, keeping the drawing:', (error as Error).message)
     }
   }

@@ -11,10 +11,22 @@ import Footer from './Footer.astro'
 </aside>
 
 <script>
+  import Lenis from 'lenis'
+  import 'lenis/dist/lenis.css'
   import { progress, clamp } from '../lib/scroll'
 
   const root = document.documentElement
   const still = root.classList.contains('still')
+  // the wheel glides; touch screens already do this themselves. ".still" holds the visitor's choice,
+  // including "Show motion" on a computer that asks for less, so Lenis must not decide that again
+  if (!still) new Lenis({
+    autoRaf: true,
+    anchors: true,
+    lerp: 0.1,
+    respectReducedMotion: false,
+    // boxes that scroll by themselves keep their own scrolling
+    prevent: (node) => node.matches('dialog, pre'),
+  })
   const toggle = document.querySelector<HTMLButtonElement>('#motion')!
   const note = document.querySelector<HTMLElement>('#note')!
 

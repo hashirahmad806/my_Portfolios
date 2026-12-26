@@ -2,30 +2,46 @@
 import Base from '../../layouts/Base.astro'
 import Header from '../../components/Header.astro'
 import Motion from '../../components/Motion.astro'
-import { caseStudies, getContent } from '../../lib/content'
-import type { Project } from '../../lib/types'
+import { getContent } from '../../lib/content'
+import { catalog, type CatalogProject } from '../../data/catalog'
+import { whatsappLink } from '../../lib/whatsapp'
 
 export async function getStaticPaths() {
   const { projects } = await getContent()
-  return caseStudies(projects).map((project) => ({ params: { slug: project.slug }, props: { project } }))
+  return catalog(projects).map((project) => ({ params: { slug: project.slug }, props: { project } }))
 }
-interface Props { project: Project }
+interface Props { project: CatalogProject }
 const { project } = Astro.props
+const { layers } = project
 ---
 <Base title={`${project.title} · Hashir Ahmad`} description={project.summary}>
   <Header />
   <main id="main">
     <article class="wrap">
-      <p class="label">Case study</p>
+      <p class="label">{project.decision?.trim() ? 'Case study' : 'Project'}</p>
       <h1>{project.title}</h1>
       <h2>Problem</h2><p>{project.problem}</p>
       <h2>What it does</h2><p>{project.summary}</p>
-      <h2>The hard decision</h2><p class="decision">{project.decision}</p>
+      <h2>How it works</h2>
+      <ol class="steps">{project.flow.map((step, i) => <li class:list={{ gate: i === project.gateStep }}>{step}{i === project.gateStep && ' (a person approves)'}</li>)}</ol>
+      {layers && (
+        <>
+          <h2>Full stack</h2>
+          <dl>
+            <dt>Screen</dt><dd>{layers.screen}</dd>
+            {layers.server && <><dt>Server</dt><dd>{layers.server}</dd></>}
+            {layers.data && <><dt>Data</dt><dd>{layers.data}</dd></>}
+          </dl>
+        </>
+      )}
+      {project.role && <><h2>My part</h2><p>{project.role}</p></>}
+      {project.decision?.trim() && <><h2>The hard decision</h2><p class="decision">{project.decision}</p></>}
       <h2>Stack</h2><p>{project.stack.join(', ')}</p>
       <div class="links">
         {project.liveUrl && <a class="btn p" href={project.liveUrl}>Live site ↗</a>}
         {project.codeUrl && <a class="btn" href={project.codeUrl}>Code ↗</a>}
-        <a class="btn" href="/#work">← All work</a>
+        <a class="btn" href={whatsappLink(`Hi Hashir, I saw ${project.title} on your portfolio and I need something like this.\n\nWhat I need: `)}>I need something like this</a>
+        <a class="btn" href="/projects/">← All projects</a>
       </div>
     </article>
   </main>
@@ -37,5 +53,10 @@ const { project } = Astro.props
   h1 { font-size: clamp(30px, 4vw, 52px); }
   h2 { font: 500 12px var(--mono); color: var(--sig); letter-spacing: 0; margin-top: 32px; }
   .decision { white-space: pre-line; }
+  .steps { padding-left: 20px; }
+  .steps li { padding-block: 4px; }
+  .steps .gate { color: var(--sig); }
+  dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px 16px; }
+  dt { color: var(--muted); }
   .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 40px; }
 </style>

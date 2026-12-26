@@ -1,0 +1,112 @@
+---
+import { HOURS } from '../lib/booking'
+import { whatsappLink } from '../lib/whatsapp'
+---
+<div id="book">
+  <div class="top">
+    <div>
+      <h3>Book a call</h3>
+      <p>{HOURS.minutes} minutes on WhatsApp or Google Meet. Pick a time and I'll confirm it.</p>
+    </div>
+    <p class="now">Peshawar now <b></b></p>
+  </div>
+  <noscript><a class="btn p" href={whatsappLink("Hi Hashir, I'd like to book a call.")}>Ask for a call on WhatsApp</a></noscript>
+  <div class="days" role="group" aria-label="Day"></div>
+  <div class="times" role="group" aria-label="Time, Pakistan"></div>
+  <p class="picked" role="status"></p>
+  <div class="send" hidden>
+    <a class="btn p chat">Request on WhatsApp</a>
+    <a class="btn mail">Request by email</a>
+  </div>
+</div>
+
+<script>
+  import { HOME_ZONE, nextDays, requestText, showTime, showWeekday, type Day } from '../lib/booking'
+  import { whatsappLink } from '../lib/whatsapp'
+  import { profile } from '../data/profile'
+
+  const box = document.querySelector<HTMLElement>('#book')!
+  const days = box.querySelector<HTMLElement>('.days')!
+  const times = box.querySelector<HTMLElement>('.times')!
+  const picked = box.querySelector<HTMLElement>('.picked')!
+  const send = box.querySelector<HTMLElement>('.send')!
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || HOME_ZONE
+  const list = nextDays(new Date())
+
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => Object.assign(document.createElement(tag), { textContent: text })
+  const press = (group: HTMLElement, on: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === on)))
+
+  function choose(slot: Date, button: HTMLButtonElement) {
+    press(times, button)
+    const text = requestText(slot, zone)
+    picked.textContent = `Chosen: ${showWeekday(slot, HOME_ZONE)}, ${showTime(slot, HOME_ZONE)} Pakistan time`
+    box.querySelector<HTMLAnchorElement>('.chat')!.href = whatsappLink(text)
+    box.querySelector<HTMLAnchorElement>('.mail')!.href = `mailto:${profile.email}?subject=${encodeURIComponent('Call request')}&body=${encodeURIComponent(text)}`
+    send.hidden = false
+  }
+
+  function open(day: Day, button: HTMLButtonElement) {
+    press(days, button)
+    send.hidden = true
+    picked.textContent = zone === HOME_ZONE ? 'Times are Pakistan time.' : `Times are Pakistan time, with yours underneath (${zone}).`
+    times.replaceChildren(...day.slots.map((slot) => {
+      const b = make('button')
+      b.type = 'button'
+      b.setAttribute('aria-pressed', 'false')
+      b.append(make('span', showTime(slot, HOME_ZONE)))
+      if (zone !== HOME_ZONE) {
+        // the day is named only when it is a different one where the visitor is
+        const other = showWeekday(slot, zone) === day.weekday ? '' : `${showWeekday(slot, zone).slice(0, 3)} `
+        b.append(make('small', `${other}${showTime(slot, zone)} your time`))
+      }
+      b.addEventListener('click', () => choose(slot, b))
+      return b
+    }))
+  }
+
+  const buttons = list.map((day) => {
+    const b = make('button')
+    b.type = 'button'
+    b.disabled = !day.slots.length
+    b.setAttribute('aria-pressed', 'false')
+    const seen = [day.weekday.slice(0, 3), String(day.day), day.slots.length ? 'open' : 'off']
+    // the spoken name begins with what is on screen, then says the day in full
+    b.setAttribute('aria-label', `${seen.join(' ')}, ${day.weekday} ${day.day}`)
+    b.append(make('span', seen[0]), ' ', make('b', seen[1]), ' ', make('small', seen[2]))
+    b.addEventListener('click', () => open(day, b))
+    return b
+  })
+  days.append(...buttons)
+  const first = list.findIndex((day) => day.slots.length)
+  if (first >= 0) open(list[first], buttons[first])
+
+  const now = box.querySelector<HTMLElement>('.now b')!
+  const tick = () => { now.textContent = showTime(new Date(), HOME_ZONE) }
+  tick()
+  setInterval(tick, 30_000)
+</script>
+
+<style>
+  #book { grid-column: 1 / -1; display: grid; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  h3 { font: 600 22px var(--sans); color: var(--text); margin: 0; }
+  .top p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .top .now { font: 400 12px var(--mono); margin: 0; }
+  .now b { color: var(--text); font-weight: 500; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+  /* the buttons are made by the script, so their rules are not scoped */
+  .days :global(button), .times :global(button) { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 48px; padding: 8px 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font: 500 13px var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+  .days :global(button:hover:enabled), .times :global(button:hover) { border-color: var(--sig); }
+  .days :global(button[aria-pressed='true']), .times :global(button[aria-pressed='true']) { border-color: var(--sig); color: var(--sig); box-shadow: 0 0 0 1px var(--sig); }
+  .days :global(button:disabled) { cursor: default; color: var(--muted); background: transparent; border-style: dashed; }
+  .days :global(b) { font-size: 17px; }
+  .days :global(small), .times :global(small) { font: 400 11px var(--mono); color: var(--muted); }
+  .picked { font: 500 12px var(--mono); color: var(--muted); }
+  .send { display: flex; flex-wrap: wrap; gap: 10px; }
+  .send[hidden] { display: none; }
+  @media (max-width: 520px) {
+    #book { padding: 18px 12px; }
+    .days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

@@ -11,3 +11,22 @@ test('each main project shows a picture of the live site', async ({ page }) => {
     await expect.poll(() => shot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(960)
   }
 })
+
+test('each project is a picture, one line and its links', async ({ page }) => {
+  await page.goto('/#work')
+  const cases = page.locator('#work .case')
+  await expect(cases.first()).not.toContainText('What it does')
+  for (const one of await cases.all()) await expect(one.getByRole('link', { name: /^Details of / })).toBeVisible()
+  await expect(page.locator('#work .tile')).toHaveCount(4)
+})
+
+test('the PayPulse illustration sends nothing until the visitor approves', async ({ page }) => {
+  await page.goto('/#work')
+  const demo = page.locator('#work .demo')
+  await expect(demo).toContainText('Sample data')
+  await expect(demo).toContainText('Waiting for approval')
+  await demo.getByRole('button', { name: 'Approve' }).click()
+  await expect(demo).toContainText('Sent (demo)')
+  await demo.getByRole('button', { name: 'Start again' }).click()
+  await expect(demo).toContainText('Waiting for approval')
+})

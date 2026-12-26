@@ -1,5 +1,6 @@
 ---
 import Heading from './Heading.astro'
+import Booking from './Booking.astro'
 import { profile } from '../data/profile'
 import { projectChat } from '../lib/whatsapp'
 const needs = [
@@ -47,6 +48,7 @@ const needs = [
     <p id="result" role="status"></p>
     <p id="privacy" class="meta">Your name, email, message and IP address are saved so I can reply and block spam.</p>
   </form>
+  <Booking />
 </section>
 
 <script>

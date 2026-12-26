@@ -16,7 +16,9 @@ test('a client can open a WhatsApp chat that asks for their project details', as
 
 test('what was typed in the form goes along to WhatsApp', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('radio', { name: 'AI agent' }).check({ force: true })
+  // the visible option, unforced, so the click waits for the form to stop sliding in
+  await page.locator('#contact label', { hasText: 'AI agent' }).click()
+  await expect(page.getByRole('radio', { name: 'AI agent' })).toBeChecked()
   await page.locator('#contact').getByLabel('Your name').fill('Sara')
   await page.getByLabel('The problem, in a few lines').fill('Invoices & reminders take a day.')
   const link = page.getByRole('link', { name: 'Send on WhatsApp instead' })

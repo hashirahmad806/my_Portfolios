@@ -230,7 +230,8 @@ const data = JSON.stringify(projects).replace(/</g, '\\u003c')
   #xray[aria-pressed='true'], .needs button[aria-pressed='true'] { border-color: var(--sig); color: var(--sig); }
   .needs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
   #view { display: none; height: 280px; }
-  :global(.gl) #view { display: block; }
+  :global(.room3d) #view { display: block; visibility: hidden; }
+  :global(.gl) #view { display: block; visibility: visible; }
   .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
   .steps button { width: 100%; min-height: 56px; background: none; border: 0; color: var(--idle); font: 500 12px var(--mono); cursor: pointer; padding: 8px 4px; }
   .steps b { display: block; }

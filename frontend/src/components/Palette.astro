@@ -20,6 +20,7 @@ const sections = [
   <ul>
     {sections.map(([id, text]) => <li><a href={`${base}#${id}`}>{text}</a></li>)}
     <li><button type="button" data-copy={profile.email}>Copy email</button></li>
+    <li><a href="/projects/">All projects</a></li>
     <li><a href={projectChat}>WhatsApp ↗</a></li>
     <li><a href={profile.github}>GitHub ↗</a></li>
     {hasCv && <li><a href="/cv.pdf">Open CV</a></li>}
