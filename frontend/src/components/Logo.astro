@@ -1,0 +1,39 @@
+---
+// Header lockup. It builds itself on load: stems rise, the orange link connects, the name sets in.
+import { letters, NAME_WIDTH } from '../lib/wordmark'
+
+const nameWidth = (NAME_WIDTH * 26) / 48
+const box = 68 + nameWidth
+---
+<svg class="logo" viewBox={`0 0 ${box} 48`} style={`--ratio:${box / 48}`} preserveAspectRatio="xMinYMid slice" role="img" aria-label="Hashir Ahmad">
+  <svg width="48" height="48" viewBox="8 8 48 48">
+    <path class="stem" style="--i:0" d="M8 56V16L16 8V56Z" />
+    <path class="stem" style="--i:1" d="M28 56V16L36 8H48L56 16V56H48V19.5L44.5 16H39.5L36 19.5V56Z" />
+    <path class="link" d="M16 30H48V38H16Z" />
+  </svg>
+  <svg x="68" y="11" width={nameWidth} height="26" viewBox={`0 0 ${NAME_WIDTH} 48`} fill-rule="evenodd">
+    {letters.map(([x, d], i) => <g transform={`translate(${x})`}><path class="letter" style={`--i:${i}`} d={d} /></g>)}
+  </svg>
+</svg>
+
+<style>
+  .logo { display: block; height: 28px; width: auto; aspect-ratio: var(--ratio); fill: var(--text); }
+  .stem { transform-box: fill-box; transform-origin: bottom; }
+  .link { fill: #ff5a2c; transform-box: fill-box; transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stem { animation: build .6s calc(var(--i) * 140ms) var(--ease) both; }
+    .link { animation: connect .55s .65s cubic-bezier(.7, 0, .15, 1) both; }
+    .letter { animation: set-in .5s calc(.85s + var(--i) * 45ms) var(--ease) both; }
+    /* on hover a signal runs from the link through the name */
+    :global(a:hover) .link { animation-name: reconnect; animation-delay: 0s; }
+    :global(a:hover) .letter { animation: signal .5s calc(.2s + var(--i) * 40ms) ease-in-out; }
+  }
+  @keyframes build { from { transform: scaleY(0); } }
+  @keyframes connect { from { transform: scaleX(0); } }
+  @keyframes reconnect { from { transform: scaleX(0); } }
+  @keyframes set-in { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes signal { 50% { fill: #ff5a2c; } }
+  :global(.still) .logo * { animation: none; }
+  /* small phones: monogram only */
+  @media (max-width: 420px) { .logo { aspect-ratio: 1; width: 28px; } }
+</style>

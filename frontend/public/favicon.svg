@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#090b0e"/>
-  <rect x="9" y="9" width="14" height="14" rx="2" fill="#ff5a2c"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Hashir Ahmad"><rect width="64" height="64" rx="14" fill="#090b0e"/><g transform="translate(32 32) scale(.82) translate(-32 -32)"><path fill="#eeefea" d="M8 56V16L16 8V56ZM28 56V16L36 8H48L56 16V56H48V19.5L44.5 16H39.5L36 19.5V56Z"/><path fill="#ff5a2c" d="M16 30H48V38H16Z"/></g></svg>
