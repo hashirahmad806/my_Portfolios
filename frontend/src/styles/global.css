@@ -37,6 +37,7 @@ a.item:hover { padding-left: 24px; background: var(--surf); }
 
 @media (max-width: 880px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
+  .sec { padding-top: 64px; padding-bottom: 8px; }
   .item { grid-template-columns: 1fr; gap: 4px; }
 }
 .still { scroll-behavior: auto; }

@@ -20,10 +20,17 @@
       console.warn('3D is unavailable, keeping the drawing:', (error as Error).message)
     }
   }
-  // after everything else has loaded, at a quiet moment
+  // phones have the least to spare: there the drawing is built only once the page is in use
+  const firstUse = () => {
+    const signs = ['pointerdown', 'keydown', 'scroll'] as const
+    const go = () => { signs.forEach((sign) => removeEventListener(sign, go)); start() }
+    signs.forEach((sign) => addEventListener(sign, go, { passive: true }))
+  }
+  // otherwise after everything else has loaded, at a quiet moment
   const whenQuiet = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200))
   if (!saving) {
-    if (document.readyState === 'complete') whenQuiet()
+    if (innerWidth < 880) firstUse()
+    else if (document.readyState === 'complete') whenQuiet()
     else addEventListener('load', whenQuiet, { once: true })
   }
 </script>

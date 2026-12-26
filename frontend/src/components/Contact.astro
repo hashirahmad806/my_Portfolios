@@ -27,11 +27,6 @@ const needs = [
       <li><b>02</b><span>I reply with my questions, on WhatsApp or by email.</span></li>
       <li><b>03</b><span>We agree a small first step, then build it.</span></li>
     </ol>
-    <div class="direct">
-      <a href={projectChat}><span>WhatsApp</span><span>{profile.phone} ↗</span></a>
-      <a href={profile.github}><span>GitHub</span><span>hashirahmad806 ↗</span></a>
-      <a href={profile.linkedin}><span>LinkedIn</span><span>Hashir Ahmad ↗</span></a>
-    </div>
   </div>
   <form id="form" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'}>
     <fieldset>
@@ -128,10 +123,7 @@ const needs = [
   .next { list-style: none; }
   .next li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .next b { font: 500 12px/2 var(--mono); color: var(--muted); }
-  .direct { margin-top: 28px; border-top: 1px solid var(--line); }
-  .direct > * { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .direct span:first-child { color: var(--muted); }
   .meta { font: 400 12px var(--mono); color: var(--muted); }
   p.meta:has(#count) { text-align: right; margin-top: -8px; }
-  @media (max-width: 880px) { #contact { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 880px) { #contact { grid-template-columns: 1fr; gap: 28px; padding-top: 64px; padding-bottom: 48px; } .next li { padding: 10px 0; } form { padding: 20px 16px; } }
 </style>

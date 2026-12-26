@@ -8,6 +8,8 @@ import type { Project } from '../lib/types'
 interface Props { photo: string; cv?: string; projects: Project[] }
 const { photo, projects } = Astro.props
 const cv = Astro.props.cv ?? (existsSync(join(process.cwd(), 'public', 'cv.pdf')) ? '/cv.pdf' : undefined)
+// a phone shows the portrait small, so it is given a small file
+const small = photo === '/me.webp' ? '/me-384.webp' : photo.replace('w=720&h=900', 'w=384&h=480')
 const live = projects.filter((p) => p.liveUrl)
 ---
 <section id="hero" class="rv">
@@ -37,7 +39,7 @@ const live = projects.filter((p) => p.liveUrl)
     </div>
     <div class="desk">
       <p class="bar"><span>agent console</span><span>ready</span></p>
-      <img class="portrait" src={photo} alt="Portrait of Hashir Ahmad" width="720" height="900" fetchpriority="high" />
+      <img class="portrait" src={photo} srcset={`${small} 384w, ${photo} 720w`} sizes="(max-width: 880px) 128px, 720px" alt="Portrait of Hashir Ahmad" width="720" height="900" fetchpriority="high" />
       <div class="ask">
         <p>What do you need?</p>
         <ul>{Object.entries(NEEDS).map(([id, need]) => <li><a href="#agent" data-brief={id}>{need.label}</a></li>)}</ul>

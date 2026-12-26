@@ -5,10 +5,17 @@ import '../styles/tokens.css'
 import '../styles/global.css'
 import { motionOn } from '../lib/motion'
 import { themeOf } from '../lib/theme'
+import { profile } from '../data/profile'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
 const url = new URL(Astro.url.pathname, Astro.site)
+// who the site is about, in the form search engines read
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: Astro.site,
+  jobTitle: 'AI engineer and full-stack developer', address: { '@type': 'PostalAddress', addressLocality: 'Peshawar', addressCountry: 'PK' },
+  sameAs: [profile.github, profile.linkedin],
+}
 // runs before the first paint, so nothing flashes
 const setMotion = `(function(){var s=null;try{s=localStorage.getItem('motion')}catch(e){}
 var c=document.documentElement.classList;c.add('js');
@@ -25,6 +32,7 @@ document.documentElement.dataset.theme=(${themeOf})(t)})()`
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
     <meta name="theme-color" content="#090b0e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

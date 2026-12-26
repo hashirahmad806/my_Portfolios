@@ -1,7 +1,7 @@
 import type { Certificate } from '../lib/types'
 
 export const certificates: Certificate[] = [
-  { issuer: 'Microsoft', date: '2026-06', title: 'Azure AI Fundamentals', verifyUrl: 'https://learn.microsoft.com/api/credentials/share/en-us/6B28946001D96051' },
+  { issuer: 'Microsoft', date: '2026-06', title: 'Azure AI Fundamentals', verifyUrl: 'https://my-portfolios-sandy.vercel.app/Microsoft_Ai900_certifcate.pdf' },
   { issuer: 'DeepLearning.AI', date: '2026-08', title: 'Neural Networks and Deep Learning', verifyUrl: 'https://coursera.org/verify/B25GXIRWQBZV' },
   { issuer: 'MongoDB', date: '2026-11', title: 'Building RAG Apps Using MongoDB', verifyUrl: 'https://www.credly.com/badges/d44aa2d4-8df2-49e6-8d2c-cb4707ed7e2f' },
   { issuer: 'MongoDB', date: '2026-12', title: 'Building AI Agents with MongoDB', verifyUrl: 'https://www.credly.com/badges/a15958df-fc64-4068-934a-8ab8ff25c00b' },

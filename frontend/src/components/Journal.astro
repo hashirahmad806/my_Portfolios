@@ -43,4 +43,9 @@ const shown = posts.slice(0, 6).map((post) => ({ ...post, ...renderArticle(post.
   h3 { font-size: 21px; }
   p { font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   span { margin-top: auto; font: 500 13px var(--mono); color: var(--sig); }
+  /* phones: one row to swipe, with the next post peeking in */
+  @media (max-width: 640px) {
+    .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-top: 28px; padding-bottom: 12px; }
+    .cards li { flex: 0 0 84%; scroll-snap-align: start; }
+  }
 </style>

@@ -78,6 +78,10 @@ const shown = projects.map((p) => {
   :global(.still) .case { position: static; }
   @media (max-height: 699px) { .case { position: static; } }
   @media (max-width: 880px) {
-    .case { position: static; padding: 18px; grid-template-columns: 1fr; gap: 22px; transform: none !important; filter: none !important; }
+    .case { position: static; padding: 16px; margin-top: 24px; grid-template-columns: 1fr; gap: 16px; transform: none !important; filter: none !important; }
+    /* the full list is on each project's own page */
+    .stack { display: none; }
+    .story { margin-top: 10px; gap: 4px; }
+    .links { margin-top: 16px; }
   }
 </style>
