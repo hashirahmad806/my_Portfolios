@@ -85,7 +85,7 @@ const contents = headings.length > 1
   .by p { display: grid; line-height: 1.35; margin-right: auto; }
   .by span { font: 400 12px var(--mono); color: var(--muted); }
 
-  .drawn { max-width: 720px; margin-top: 32px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .drawn { max-width: 720px; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 
   .grid { margin-top: 40px; }
   .grid.contents { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: start; }
@@ -106,18 +106,18 @@ const contents = headings.length > 1
   .body :global(ul > li) { position: relative; padding-left: 26px; }
   .body :global(ul > li)::before { content: ''; position: absolute; left: 2px; top: .75em; width: 8px; height: 8px; border: 1.5px solid var(--sig); border-radius: 2px; }
   .body :global(a) { color: var(--sig); text-decoration: underline; text-underline-offset: 3px; }
-  .body :global(blockquote) { border-left: 3px solid var(--sig); background: var(--panel); border-radius: 0 8px 8px 0; padding: 16px 20px; }
+  .body :global(blockquote) { border-left: 3px solid var(--sig); background: var(--panel); border-radius: 0 var(--r-s) var(--r-s) 0; padding: 16px 20px; }
   .body :global(figure) { margin-top: 32px; }
-  .body :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .body :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); }
   .body :global(figcaption) { font: 400 12px var(--mono); color: var(--muted); margin-top: 10px; text-align: center; }
-  .body :global(pre) { overflow: auto; background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font: 400 13px/1.7 var(--mono); }
+  .body :global(pre) { overflow: auto; background: var(--surf); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; font: 400 13px/1.7 var(--mono); }
   .body :global(code) { font-family: var(--mono); font-size: .92em; }
 
   .end { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px; max-width: 800px; }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li { font: 500 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
   .more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
-  .more a { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); font-weight: 600; line-height: 1.35; }
+  .more a { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; background: var(--panel); font-weight: 600; line-height: 1.35; }
   .more a:hover { border-color: var(--sig); }
   .more small { font: 400 12px var(--mono); color: var(--muted); }
   .more .next { grid-column: 2; text-align: right; }

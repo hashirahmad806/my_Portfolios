@@ -34,7 +34,7 @@ const learning = ['Machine learning', 'Deep learning', 'LangChain', 'LangGraph',
   /* one line down the side, with a mark at each step */
   li::before { content: ''; grid-column: 2; grid-row: 1; justify-self: start; width: 11px; height: 11px; margin-top: 7px; border: 2px solid var(--muted); border-radius: 50%; }
   li { position: relative; }
-  li:not(:last-child)::after { content: ''; position: absolute; left: 155px; top: 22px; bottom: -5px; width: 1px; background: var(--line); }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 155px; top: 22px; bottom: -5px; width: 1px; background: var(--line); transform: scaleY(var(--draw, 1)); transform-origin: top; }
   li:first-child::before { border-color: var(--sig); background: var(--sig); }
   h3 { font-size: 19px; }
   p { color: var(--muted); font-size: 15px; margin-top: 4px; }

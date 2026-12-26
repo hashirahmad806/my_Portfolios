@@ -13,15 +13,16 @@ test('search engines are told where to look and who this is', async ({ page, req
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
 
-  test('the 3D code waits until the page is touched', async ({ page }) => {
+  test('the 3D code is never fetched, and the drawing still works', async ({ page }) => {
     const asked: string[] = []
     page.on('request', (r) => asked.push(r.url()))
-    const scene = () => asked.some((url) => /\/scene\.[^/]*\.js/.test(url))
     await page.goto('/')
-    await page.waitForTimeout(3000)
-    expect(scene()).toBe(false)
     await page.locator('h1').tap()
-    await expect.poll(scene).toBe(true)
+    await page.locator('#agent').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(3000)
+    expect(asked.filter((url) => /\/scene\.[^/]*\.js/.test(url))).toEqual([])
+    await expect(page.locator('#view')).toBeHidden()
+    await expect(page.locator('html')).not.toHaveClass(/\broom3d\b/)
   })
 
   test('the small portrait is fetched and the journal is swiped, not stacked', async ({ page }) => {
@@ -30,4 +31,11 @@ test.describe('on a phone', () => {
     const tops = await page.locator('#journal .cards li').evaluateAll((all) => all.map((li) => li.offsetTop))
     expect(new Set(tops).size).toBe(1)
   })
+})
+
+test('cards and controls use the two corner sizes', async ({ page }) => {
+  await page.goto('/')
+  const corner = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).borderTopLeftRadius)
+  for (const card of ['#work .case', '#services li', '#journal .cards a', '#book', '#form', '#hero .desk']) expect(await corner(card), card).toBe('12px')
+  for (const control of ['#hero .cta .btn', '#form input[name=name]', '#book .days button']) expect(await corner(control), control).toBe('6px')
 })

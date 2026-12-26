@@ -7,7 +7,7 @@ import { SIGNAL, TONES, clamp } from './kit'
 import * as boardPart from './board'
 
 /** Draws the page's one scene behind the content. Returns a function that removes it. */
-export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { still: boolean; small: boolean }): Promise<() => void> {
+export async function mountScene(canvas: HTMLCanvasElement, { still }: { still: boolean }): Promise<() => void> {
   // set up in slices, so taps and scrolling are answered in between
   const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
   await breathe()
@@ -30,7 +30,7 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
   const board = boardPart.create(scene)
 
   // a quiet wave floor
-  const side = small ? 36 : 70
+  const side = 70
   const positions = new Float32Array(side * side * 3)
   for (let i = 0; i < side * side; i++) positions.set([((i % side) - side / 2) * 0.6, -3.4, (Math.floor(i / side) - side / 2) * 0.6], i * 3)
   const floorGeometry = new BufferGeometry().setAttribute('position', new BufferAttribute(positions, 3))
@@ -41,7 +41,7 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
   const agent = document.querySelector<HTMLElement>('#agent')!
   const contact = document.querySelector<HTMLElement>('#contact')!
 
-  let mx = 0, my = 0, smooth = scrollY, frameId = 0, reported = 0, drawn = 0
+  let mx = 0, my = 0, smooth = scrollY, frameId = 0, reported = 0
   const size = () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
     renderer.setSize(innerWidth, innerHeight, false)
@@ -51,12 +51,6 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
 
   function draw(ms: number) {
     frameId = 0
-    // phones draw at 30 frames a second, to leave time for touch and save battery
-    if (small && !still && ms - drawn < 30) {
-      frameId = requestAnimationFrame(draw)
-      return
-    }
-    drawn = ms
     const t = still ? 0 : ms * 0.001
     const h = innerHeight
     const tone = TONES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']
@@ -85,9 +79,6 @@ export async function mountScene(canvas: HTMLCanvasElement, { still, small }: { 
     }
     // brighter behind the introduction, which has no other 3D
     floorMaterial.opacity = 0.18 + 0.3 * (1 - clamp(smooth / h)) + 0.2 * leave * (1 - back)
-    // on a phone the wave would cross the introduction's text, so it fades in only after it
-    if (small) floorMaterial.opacity *= clamp(smooth / h)
-
     floorMaterial.opacity *= tone.floorAlpha
     renderer.render(scene, camera)
     document.documentElement.classList.add('gl')

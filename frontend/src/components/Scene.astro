@@ -3,34 +3,28 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <script>
-  // the 3D library is fetched only after the page has painted, and never when data is being saved
+  // the 3D library is fetched only after the page has painted; never on phones, where building it
+  // freezes the screen, and never when data is being saved. Both keep the flat drawing
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  const wanted = !saving && innerWidth >= 880
   // the drawing has its own box further down; it is held open from the start so nothing jumps later
   const room = document.documentElement.classList
-  if (!saving && 'WebGL2RenderingContext' in window) room.add('room3d')
+  if (wanted && 'WebGL2RenderingContext' in window) room.add('room3d')
   async function start() {
     try {
       const { mountScene } = await import('../scene/scene')
       await mountScene(document.querySelector<HTMLCanvasElement>('#gl')!, {
         still: document.documentElement.classList.contains('still'),
-        small: innerWidth < 880,
       })
     } catch (error) {
       room.remove('room3d')
       console.warn('3D is unavailable, keeping the drawing:', (error as Error).message)
     }
   }
-  // phones have the least to spare: there the drawing is built only once the page is in use
-  const firstUse = () => {
-    const signs = ['pointerdown', 'keydown', 'scroll'] as const
-    const go = () => { signs.forEach((sign) => removeEventListener(sign, go)); start() }
-    signs.forEach((sign) => addEventListener(sign, go, { passive: true }))
-  }
-  // otherwise after everything else has loaded, at a quiet moment
+  // after everything else has loaded, at a quiet moment
   const whenQuiet = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200))
-  if (!saving) {
-    if (innerWidth < 880) firstUse()
-    else if (document.readyState === 'complete') whenQuiet()
+  if (wanted) {
+    if (document.readyState === 'complete') whenQuiet()
     else addEventListener('load', whenQuiet, { once: true })
   }
 </script>

@@ -34,7 +34,7 @@ const end = p.gateStep ?? p.flow.length - 1
 <style>
   li[data-slug] { grid-column: span 2; list-style: none; min-width: 0; }
   li[hidden] { display: none; }
-  article { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); overflow-wrap: anywhere; transition: translate .35s var(--ease), border-color .25s, box-shadow .35s; }
+  article { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); overflow-wrap: anywhere; transition: translate .35s var(--ease), border-color .25s, box-shadow .35s; }
   article:hover, article:focus-within { border-color: var(--sig); box-shadow: var(--shadow); }
   :global(.js:not(.still)) article:hover { translate: 0 -4px; }
   .media { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -42,7 +42,7 @@ const end = p.gateStep ?? p.flow.length - 1
   :global(.js:not(.still)) article:hover img { scale: 1.04; }
   .text { display: flex; flex-direction: column; gap: 10px; padding: 20px; flex: 1; }
   .path { display: flex; align-items: center; margin-bottom: 6px; }
-  .path i { width: 12px; height: 12px; border: 1.5px solid var(--muted); border-radius: 4px; }
+  .path i { width: 12px; height: 12px; border: 1.5px solid var(--muted); border-radius: var(--r-s); }
   .path i + i { margin-left: 16px; position: relative; }
   .path i + i::before { content: ''; position: absolute; right: 100%; top: 4px; width: 16px; height: 1px; background: var(--muted); }
   .path i.end { border-color: var(--sig); background: var(--sig); }

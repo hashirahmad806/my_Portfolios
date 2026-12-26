@@ -28,7 +28,7 @@ const needs = [
       <li><b>03</b><span>We agree a small first step, then build it.</span></li>
     </ol>
   </div>
-  <form id="form" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'}>
+  <form id="form" class="panel" data-api={import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || '/api'}>
     <fieldset>
       <legend>What do you need?</legend>
       {needs.map(([value, text, hint], i) => <label><input type="radio" name="need" value={value} data-hint={hint} checked={i === 0} /><span>{text}</span></label>)}
@@ -103,14 +103,14 @@ const needs = [
 <style>
   #contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px 64px; padding-top: 16vh; padding-bottom: 80px; }
   #contact > * { min-width: 0; }
-  form { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px; display: grid; gap: 14px; align-content: start; }
+  form { position: relative; padding: 28px; display: grid; gap: 14px; align-content: start; }
   label { font: 500 12px var(--mono); color: var(--muted); display: grid; gap: 6px; }
-  input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: 400 16px var(--sans); padding: 11px 14px; min-width: 0; }
+  input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-s); color: var(--text); font: 400 16px var(--sans); padding: 11px 14px; min-width: 0; }
   input:focus, textarea:focus { border-color: var(--sig); }
   fieldset { border: 0; display: flex; gap: 8px; flex-wrap: wrap; }
   legend { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 8px; }
   fieldset input { position: absolute; opacity: 0; }
-  fieldset span { display: block; border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; cursor: pointer; font: 500 13px var(--sans); color: var(--text); }
+  fieldset span { display: block; border: 1px solid var(--line); border-radius: var(--r-s); padding: 9px 14px; cursor: pointer; font: 500 13px var(--sans); color: var(--text); }
   fieldset input:checked + span { border-color: var(--sig); color: var(--sig); }
   fieldset input:focus-visible + span { outline: 2px solid var(--sig); outline-offset: 3px; }
   #result { font-size: 14px; }

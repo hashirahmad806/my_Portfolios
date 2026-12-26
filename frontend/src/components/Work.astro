@@ -51,9 +51,9 @@ const shown = projects.map((p) => {
 </section>
 
 <style>
-  .case { position: sticky; top: 92px; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin-top: 52px; min-height: 430px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: center; transform-origin: 50% 0; }
+  .case { position: sticky; top: 92px; background: var(--surf); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; margin-top: 52px; min-height: 430px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: center; transform-origin: 50% 0; }
   .case > * { min-width: 0; }
-  .frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+  .frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
   .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
   .bar span { margin-left: 10px; font: 400 11px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

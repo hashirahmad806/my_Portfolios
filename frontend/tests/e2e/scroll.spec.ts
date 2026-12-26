@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/github', (route) => route.fulfill({ json: { success: false } }))
 })
 
-/** The element's computed offset with its top edge at this fraction of the screen. */
+/** How far the element is pushed from its place, with its top edge at this fraction of the screen. */
 async function shift(page: Page, selector: string, at: number) {
   await page.evaluate(([q, f]) => {
     const el = document.querySelector<HTMLElement>(q as string)!
@@ -12,24 +12,54 @@ async function shift(page: Page, selector: string, at: number) {
     for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop
     scrollTo({ top: top - innerHeight * (f as number), behavior: 'instant' })
   }, [selector, at])
-  await page.waitForTimeout(150)
-  return page.locator(selector).first().evaluate((el) => getComputedStyle(el).translate)
+  await page.waitForTimeout(200)
+  return offset(page, selector)
+}
+const offset = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((el) => Math.round(new DOMMatrix(getComputedStyle(el).transform).m42))
+
+/** The animation code arrives after the page has painted. */
+async function ready(page: Page) {
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/(^| )anim( |$)/, { timeout: 10000 })
 }
 
-for (const selector of ['#agent .fig', '#certs .item', '#contact form']) {
+const RISING = ['#services li', '#agent .fig', '#journey .line li', '#journal .cards li', '#how li', '#certs .item', '#book', '#contact form']
+for (const selector of RISING) {
   test(`${selector} rises into place as you scroll`, async ({ page }) => {
-    await page.goto('/')
-    const entering = await shift(page, selector, 0.97)
-    const settled = await shift(page, selector, 0.2)
-    expect(entering).not.toBe(settled)
-    expect(['none', '0px']).toContain(settled)
+    await ready(page)
+    expect(await offset(page, selector)).toBeGreaterThan(0)
+    await shift(page, selector, 0.3)
+    await expect.poll(() => offset(page, selector), { timeout: 5000 }).toBe(0)
   })
 }
 
-test('nothing moves on scroll when motion is reduced', async ({ page }) => {
+test('project pictures are uncovered as they arrive', async ({ page }) => {
+  await ready(page)
+  const clip = () => page.locator('#work .case .frame').first().evaluate((el) => getComputedStyle(el).clipPath)
+  expect(await clip()).toContain('100%')
+  await shift(page, '#work .case', 0.2)
+  await expect.poll(clip, { timeout: 5000 }).toBe('none')
+})
+
+test('the journey line draws itself with the scroll', async ({ page }) => {
+  await ready(page)
+  const drawn = () => page.locator('#journey .line li').first().evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--draw') || 1))
+  await shift(page, '#journey .line li', 0.95)
+  await expect.poll(drawn).toBeLessThan(0.3)
+  await shift(page, '#journey .line li', 0.3)
+  await expect.poll(drawn).toBe(1)
+})
+
+test('with motion reduced the animation code is not even fetched, and nothing is moved', async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (r) => asked.push(r.url()))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  expect(await shift(page, '#agent .fig', 0.97)).toBe('none')
+  await page.waitForTimeout(1500)
+  expect(asked.filter((url) => /anim|ScrollTrigger/.test(url.split('/').pop()!))).toEqual([])
+  expect(await offset(page, '#services li')).toBe(0)
+  await expect(page.locator('#work .case .frame').first()).toHaveCSS('clip-path', 'none')
 })
 
 test('the light theme has a layered background and raised cards', async ({ page }) => {

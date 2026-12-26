@@ -19,6 +19,9 @@
   --sans: 'Geist Variable', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
   --ease: cubic-bezier(.2, .7, .1, 1);
+  /* corners: cards, and the controls inside them */
+  --r: 12px;
+  --r-s: 6px;
 }
 /* cool studio paper, ink text, and soft colour light behind it (signal stays above 4.5:1) */
 :root[data-theme='light'] {
