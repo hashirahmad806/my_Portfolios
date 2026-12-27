@@ -15,7 +15,7 @@ async function walk(page: Page) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
 }
 
-for (const path of ['/', '/journal/long-title/']) {
+for (const path of ['/', '/journal/long-title/', '/work/global-avenir/']) {
   for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     test(`${path} has no accessibility violations (motion: ${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion })

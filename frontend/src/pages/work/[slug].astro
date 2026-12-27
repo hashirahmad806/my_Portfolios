@@ -8,7 +8,8 @@ import { whatsappLink } from '../../lib/whatsapp'
 
 export async function getStaticPaths() {
   const { projects } = await getContent()
-  return catalog(projects).map((project) => ({ params: { slug: project.slug }, props: { project } }))
+  // global-avenir has a page of its own, next to this file
+  return catalog(projects).filter((project) => project.slug !== 'global-avenir').map((project) => ({ params: { slug: project.slug }, props: { project } }))
 }
 interface Props { project: CatalogProject }
 const { project } = Astro.props

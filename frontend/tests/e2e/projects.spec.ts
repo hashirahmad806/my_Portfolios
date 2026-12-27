@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 test('a visitor describes a need and sees the matching project', async ({ page }) => {
   await page.goto('/projects/')
   const cards = page.locator('#cards > li:visible')
-  await expect(cards).toHaveCount(11)
+  await expect(cards).toHaveCount(12)
   await page.getByRole('searchbox').fill('reminders for unpaid bills')
   await expect(cards.first()).toContainText('PayPulse')
   await expect(cards.first()).toContainText('Matched: reminders, unpaid, bills')
@@ -66,7 +66,7 @@ test('a customer sees real work at once, and how to get in touch', async ({ page
   await page.goto('/projects/')
   const first = page.locator('#cards > li').first()
   expect(await first.evaluate((el) => (el as HTMLElement).offsetTop)).toBeLessThan(520)
-  await expect(page.locator('#cards img')).toHaveCount(3)
+  await expect(page.locator('#cards img')).toHaveCount(4)
   await expect(page.locator('#cards > li').first().getByRole('link', { name: /^Visit site/ })).toBeVisible()
   await expect(page.locator('#talk').getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', /wa\.me/)
 })

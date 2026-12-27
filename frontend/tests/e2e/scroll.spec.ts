@@ -51,6 +51,22 @@ test('the journey line draws itself with the scroll', async ({ page }) => {
   await expect.poll(drawn).toBe(1)
 })
 
+test('a heading that is still sliding in does not drag the page with it', async ({ page }) => {
+  await ready(page)
+  const goTo = (at: number) => page.evaluate((f) => {
+    let top = 0
+    for (let node = document.querySelector<HTMLElement>('#journey .line li'); node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop
+    const to = Math.round(top - innerHeight * f)
+    scrollTo({ top: to, behavior: 'instant' })
+    return to
+  }, at)
+  await goTo(0.95)
+  await page.waitForTimeout(200)
+  const asked = await goTo(0.3)
+  await page.waitForTimeout(1500)
+  expect(await page.evaluate(() => Math.round(scrollY))).toBe(asked)
+})
+
 test('with motion reduced the animation code is not even fetched, and nothing is moved', async ({ page }) => {
   const asked: string[] = []
   page.on('request', (r) => asked.push(r.url()))

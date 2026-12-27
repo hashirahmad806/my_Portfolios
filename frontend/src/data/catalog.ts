@@ -42,6 +42,17 @@ const extras: Record<string, Extra> = {
 
 const more: CatalogProject[] = [
   {
+    slug: 'global-avenir', title: 'Guidelight Business Solutions', kinds: ['web'], role: 'Team project at Global Avenir Corporation',
+    image: '/work/global-avenir.webp',
+    problem: 'A company with six engineering services needs one clear place to show all of them.',
+    summary: 'A company website with a 3D walkthrough, still being built. My part: smooth scrolling, scroll animations, a lighter 3D start and richer pages.',
+    line: 'A company website with a 3D walkthrough, in progress.',
+    stack: ['Astro', 'React', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind CSS'],
+    flow: ['six services', '3D walkthrough', 'service pages', 'contact'],
+    keywords: 'company business engineering 3d generator solar elevator security website',
+    liveUrl: 'https://global-avenir-corporation.vercel.app/',
+  },
+  {
     slug: 'quick-blogs', title: 'Quick-Blogs', kinds: ['web'],
     problem: 'Publishing and moderating a blog needs one safe place to work from.',
     summary: 'A blog platform with an admin panel, comments, image uploads and AI help with writing.',

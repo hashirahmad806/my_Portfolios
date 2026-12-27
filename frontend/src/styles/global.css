@@ -14,7 +14,8 @@ h3 { font-size: clamp(21px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.0
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 540px; margin-top: 22px; }
 
 /* headings slide up out of a mask; without JS or motion they are simply there */
-.mask { display: block; overflow: hidden; padding-bottom: .08em; }
+/* the browser must not hold the reader's place by a heading that is sliding, or it drags the page along */
+.mask { display: block; overflow: hidden; padding-bottom: .08em; overflow-anchor: none; }
 .mask > span { display: block; }
 .js:not(.still) .mask > span { transform: translateY(108%); transition: transform .9s var(--ease); }
 .js:not(.still) .in .mask > span { transform: none; }

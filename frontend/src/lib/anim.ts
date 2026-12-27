@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 /** Things that rise into place, one after another when several arrive together. */
 const RISE = [
-  '#services li', '#agent .fig', '#agent .out', '#journey .line li', '#journey .facts', '#journey .cv',
+  '.rise', '#services li', '#agent .fig', '#agent .out', '#journey .line li', '#journey .facts', '#journey .cv',
   '#journal .cards li', '#how li', '#certs .list:not(details .list) .item', '#book', '#contact .mailrow',
   '#contact .side', '#contact form', '#work .all', 'footer .cols > *',
 ].join(',')

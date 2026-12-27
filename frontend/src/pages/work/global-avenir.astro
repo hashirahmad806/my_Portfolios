@@ -1,0 +1,162 @@
+---
+// The project being built at work now, in more detail. Only my own part, taken from my pull requests:
+// no teammates' names, no links into the private repository, nothing about the company that it does not say itself.
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import Motion from '../../components/Motion.astro'
+import { whatsappLink } from '../../lib/whatsapp'
+
+const url = 'https://global-avenir-corporation.vercel.app/'
+const stack = ['Astro', 'React', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind CSS']
+const facts = [
+  ['My part', 'Scrolling, animation, content pages and team rules'],
+  ['When', 'December 2026 to now'],
+  ['Status', 'In progress'],
+]
+const built = [
+  {
+    picture: 'motion', alt: 'A line drawing of a building with its six systems labelled',
+    title: 'Scrolling and animation',
+    points: [
+      'Added smooth wheel scrolling (Lenis) and scroll animations (GSAP): headings rise, figures count up and this building draws itself, one system at a time.',
+      'Left it all out for visitors who ask for less motion or are saving data, on slow connections and on devices with little memory, and loaded it as a separate file.',
+      'Stopped the 3D tour from drawing while its rooms are still being built.',
+    ],
+  },
+  {
+    picture: 'services', alt: 'The Services page, with a button for each of the six services',
+    title: 'A fuller Services page',
+    points: [
+      'One section for each of the six services: what is included, maintenance terms and a way to ask for a quote.',
+      'Buttons at the top that jump straight to the service a visitor wants.',
+    ],
+  },
+  {
+    picture: 'approach', alt: 'The Approach page, listing what to send and what happens after handover',
+    title: 'Approach, About and Home',
+    points: [
+      'Approach: what a customer should send, what happens after handover and common questions.',
+      'About: the company’s journey, its six systems, the sectors it serves and how it works.',
+      'Home: a “How we work” section.',
+    ],
+  },
+]
+const fixes = [
+  ['On slow graphics, animations fell behind and looked unfinished.', 'They now keep to real time.'],
+  ['Fast scrolling could show blank or half-drawn content.', 'Fixed, with a gentler wheel glide that waits for the 3D tour.'],
+  ['Refreshing the page jumped to the wrong place.', 'The visitor now stays where they were.'],
+  ['The building drawing sat half empty if you stopped scrolling.', 'It now plays by itself.'],
+]
+const how = [
+  ['Plan first', 'I wrote a planning document for teammates and AI coding tools: what is done, what is wrong, how to fix it and what comes next.'],
+  ['Pull requests', 'Changes go in through pull requests that say what changed, how it was checked and how to undo it. Automated checks run on each: types, unit tests, size limits, a dependency audit and browser tests.'],
+  ['Look, not only test', 'I recorded slow, fast and reverse scrolling, and page refreshes before and after a fix.'],
+  ['Tests for fixes', 'The refresh and drawing fixes came with two browser tests that failed before the change.'],
+  ['No invented content', 'New page text reuses what the company already states: no new claims, reviews or client names. I also write down what I have not checked.'],
+  ['Tools', 'I work with Claude Code as my coding assistant.'],
+]
+---
+<Base title="Guidelight Business Solutions · Hashir Ahmad" description="My part in a company website: smooth scrolling, scroll animations, content pages and team rules.">
+  <Header />
+  <main id="main">
+    <article class="wrap">
+      <div class="top">
+        <p class="label">Current project · Global Avenir Corporation</p>
+        <h1>Guidelight Business Solutions</h1>
+        <p class="lead">The website of a Peshawar engineering company with six services, shown in a 3D walkthrough. It is a team project and still being built. This page covers only my part.</p>
+        <dl class="facts">
+          {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <ul class="stack" aria-label="Built with">{stack.map((s) => <li>{s}</li>)}</ul>
+        <p class="links"><a class="btn p" href={url}>Visit the site ↗</a><a class="btn" href="/projects/">← All projects</a></p>
+        <img class="hero" src="/work/global-avenir.webp" alt="Home page of Guidelight Business Solutions, with its 3D showroom" width="1200" height="750" decoding="async" />
+      </div>
+
+      <section id="built">
+        <h2>What I built</h2>
+        {built.map((b) => (
+          <div class="row rise">
+            <img src={`/work/global-avenir/${b.picture}.webp`} alt={b.alt} width="960" height="600" loading="lazy" decoding="async" />
+            <div>
+              <h3>{b.title}</h3>
+              <ul>{b.points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Problems I fixed</h2>
+        <ul class="fixes">
+          {fixes.map(([was, now]) => <li class="panel rise"><p class="was">{was}</p><p>{now}</p></li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2>How I work on it</h2>
+        <dl class="how">
+          {how.map(([name, text]) => <div class="rise"><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Right now</h2>
+        <p class="when">As of 28 December 2026</p>
+        <ul class="now">
+          <li class="panel rise"><b>Team plan (open)</b> The site’s priorities and the rules for working on it: one change at a time, every check green and a second reviewer before anything is merged.</li>
+          <li class="panel rise"><b>Shared rules (pull request open)</b> Gives teammates and AI coding tools the same rules automatically. It builds on a teammate’s draft.</li>
+        </ul>
+      </section>
+
+      <p class="end">
+        <a class="btn p" href={url}>Visit the site ↗</a>
+        <a class="btn" href={whatsappLink('Hi Hashir, I saw the Guidelight website on your portfolio and I need something like this.\n\nWhat I need: ')}>I need something like this</a>
+        <a class="btn" href="/projects/">← All projects</a>
+      </p>
+    </article>
+  </main>
+  <Motion />
+</Base>
+
+<style>
+  article { max-width: 1040px; padding-top: 100px; padding-bottom: 80px; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(30px, 5vw, 56px); }
+  .lead { max-width: 620px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .facts dt { font: 500 11px var(--mono); color: var(--sig); }
+  .facts dd { font-size: 15px; margin-top: 4px; }
+  .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .stack li { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hero { display: block; width: 100%; height: auto; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+
+  section { margin-top: 72px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; margin-bottom: 24px; }
+  .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; margin-top: 32px; }
+  .row > * { min-width: 0; }
+  .row img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+  .row h3 { font-size: 21px; }
+  .row ul { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .row li { margin-top: 8px; }
+
+  .fixes, .now { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .fixes li, .now li { padding: 20px 22px; font-size: 15px; }
+  .was { color: var(--muted); }
+  .fixes li p + p { margin-top: 10px; font-weight: 600; }
+  .now b { display: block; margin-bottom: 6px; }
+  .when { font: 500 12px var(--mono); color: var(--muted); margin: -12px 0 18px; }
+
+  .how div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .how dt { font: 500 12px/2 var(--mono); color: var(--sig); }
+  .how dd { font-size: 15px; }
+
+  .end { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 64px; }
+
+  @media (max-width: 760px) {
+    .facts, .row, .fixes, .now, .how div { grid-template-columns: 1fr; }
+    .facts { gap: 14px; }
+    .row { gap: 16px; }
+    .how div { gap: 4px; }
+    section { margin-top: 52px; }
+  }
+</style>

@@ -3,17 +3,21 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import Heading from './Heading.astro'
 import PayDemo from './PayDemo.astro'
+import { catalog } from '../data/catalog'
 import type { Project } from '../lib/types'
 interface Props { projects: Project[] }
 const { projects } = Astro.props
 
 // only what is true of each project today: no invented numbers
 const STORIES: Record<string, [string, string, string]> = {
+  'global-avenir': ['A company with six engineering services needs one clear place to show them.', 'In a team: I added smooth scrolling, scroll animations, a lighter 3D start and richer Services, About and Approach pages.', 'In progress. The site is online and still being built.'],
   paypulse: ['Chasing late payments by hand takes time.', 'An agent that reads invoices from Excel and drafts WhatsApp reminders.', 'Live. By default, a person approves every reminder.'],
   'dr-hassan-clinic': ['A clinic needs to change its site without calling a developer.', 'The whole site, design to deployment, with an editor for the staff.', 'Live. Staff publish treatments, cases and articles.'],
   triostep: ['Shoppers need to find the right pair and keep their cart.', 'Most of the storefront with one teammate: search, filters, wishlist, cart.', 'Live, with a 39-pair catalogue.'],
 }
-const shown = projects.map((p) => {
+// the project being built at work now comes first; its details are kept with the other projects
+const current = catalog(projects).filter((p) => p.slug === 'global-avenir')
+const shown = [...current, ...projects].map((p) => {
   // a whole-page picture, when one has been taken, can be looked through on hover
   const tall = existsSync(join(process.cwd(), 'public', 'work', `${p.slug}-full.jpg`)) ? `/work/${p.slug}-full.jpg` : undefined
   return { ...p, story: STORIES[p.slug] ?? [p.problem, p.summary, p.liveUrl ? 'Live.' : 'Code on GitHub.'], picture: tall ?? p.image, tall: Boolean(tall) }
@@ -25,14 +29,14 @@ const shown = projects.map((p) => {
     <article class="case">
       {p.picture && (
         <div class="frame">
-          <p class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.liveUrl?.replace(/^https:\/\//, '')}</span></p>
+          <p class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.liveUrl?.replace(/^https:\/\/|\/$/g, '')}</span></p>
           <a class="window" href={p.liveUrl ?? `/work/${p.slug}/`} tabindex="-1">
             <img class:list={{ tall: p.tall }} src={p.picture} alt={`Home page of ${p.title}`} width="960" height="600" loading="lazy" decoding="async" />
           </a>
         </div>
       )}
       <div class="text">
-        {p.liveUrl && <p class="live">Live</p>}
+        {p.liveUrl && <p class="live">{p.slug === 'global-avenir' ? 'Now building · Global Avenir Corporation' : 'Live'}</p>}
         <h3>{p.title}</h3>
         <dl class="story">
           {['Problem', 'Built', 'Result'].map((name, i) => <div><dt>{name}</dt><dd>{p.story[i]}</dd></div>)}
