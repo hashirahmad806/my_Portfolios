@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { commitsStory } from './story'
 
 // One set of rules for the whole page. Only position, size and clipping change, never opacity,
 // so text is readable at every moment.
@@ -48,6 +49,8 @@ export function animate() {
     gsap.to('#hero .words', { y: -64, ease: 'none', scrollTrigger: leaving })
     gsap.to('#hero .desk', { y: 56, ease: 'none', scrollTrigger: leaving })
   })
+
+  commitsStory()
 
   // the page grows and shrinks (certificates, the demo, late pictures): measure again when it does
   let again = 0

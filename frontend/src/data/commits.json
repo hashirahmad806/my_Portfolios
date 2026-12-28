@@ -1,0 +1,208 @@
+{
+ "asOf": "2026-12-28",
+ "owner": "hashirahmad806",
+ "repos": [
+  {
+   "name": "my_Portfolios",
+   "kind": "web",
+   "commits": 87,
+   "tag": "This portfolio",
+   "stop": 3
+  },
+  {
+   "name": "Hassan_Web",
+   "kind": "web",
+   "commits": 69,
+   "tag": "Dr. Hassan clinic",
+   "stop": 1
+  },
+  {
+   "name": "ai-payment-reminder-agent",
+   "kind": "agent",
+   "commits": 51,
+   "tag": "PayPulse",
+   "stop": 0
+  },
+  {
+   "name": "MY_own_Portolio",
+   "kind": "web",
+   "commits": 39
+  },
+  {
+   "name": "Machine_Deep_Learning_Tasks",
+   "kind": "ml",
+   "commits": 18,
+   "tag": "Deep learning",
+   "stop": 5
+  },
+  {
+   "name": "Lang_chain_Learning",
+   "kind": "agent",
+   "commits": 17
+  },
+  {
+   "name": "LangChain_Projects",
+   "kind": "agent",
+   "commits": 15
+  },
+  {
+   "name": "AI_Task_Manger_Lang_Chain_Pro",
+   "kind": "agent",
+   "commits": 14,
+   "tag": "AI task manager",
+   "stop": 4
+  },
+  {
+   "name": "LangGraph",
+   "kind": "agent",
+   "commits": 13,
+   "tag": "LangGraph",
+   "stop": 2
+  },
+  {
+   "name": "ReelNova-Movie-Web",
+   "kind": "web",
+   "commits": 11
+  },
+  {
+   "name": "Wrapify-Solutions",
+   "kind": "web",
+   "commits": 11
+  },
+  {
+   "name": "Intelliwrite-ui",
+   "kind": "web",
+   "commits": 10
+  },
+  {
+   "name": "-Doctor-Hub-Web",
+   "kind": "web",
+   "commits": 9
+  },
+  {
+   "name": "Data_Science_final_project",
+   "kind": "ml",
+   "commits": 9
+  },
+  {
+   "name": "Web_Projectect_Ai_Assistant",
+   "kind": "agent",
+   "commits": 8
+  },
+  {
+   "name": "Doctor-Hub-Web",
+   "kind": "web",
+   "commits": 7
+  },
+  {
+   "name": "LABOUR-AI-Copilot-Chrome-Extension",
+   "kind": "agent",
+   "commits": 6
+  },
+  {
+   "name": "Cafe_Management-",
+   "kind": "web",
+   "commits": 5
+  },
+  {
+   "name": "Lang_Chain_Learning-",
+   "kind": "agent",
+   "commits": 5
+  },
+  {
+   "name": "Plant_Village_Deep_Learing_Project",
+   "kind": "ml",
+   "commits": 5
+  },
+  {
+   "name": "Malakand_News",
+   "kind": "web",
+   "commits": 3
+  },
+  {
+   "name": "Hammad_Portfolio",
+   "kind": "web",
+   "commits": 2
+  },
+  {
+   "name": "Interactive_Event_Management_Web_App",
+   "kind": "web",
+   "commits": 2
+  },
+  {
+   "name": "Library-Management-System-",
+   "kind": "web",
+   "commits": 2
+  },
+  {
+   "name": "Machine_Learning_Algorithms_tasks",
+   "kind": "ml",
+   "commits": 2
+  },
+  {
+   "name": "Machine_Learning_And_Deep-Learning",
+   "kind": "ml",
+   "commits": 2
+  },
+  {
+   "name": "Quick-Blogs",
+   "kind": "web",
+   "commits": 2
+  },
+  {
+   "name": "linkedin-automation",
+   "kind": "agent",
+   "commits": 2
+  },
+  {
+   "name": "AI_Codebase_Memory",
+   "kind": "agent",
+   "commits": 1
+  },
+  {
+   "name": "E--Commerce-Website",
+   "kind": "web",
+   "commits": 1
+  },
+  {
+   "name": "HASHIR_ASTRO_PORTOLIO",
+   "kind": "web",
+   "commits": 1
+  },
+  {
+   "name": "LangChain_Academy-",
+   "kind": "agent",
+   "commits": 1
+  },
+  {
+   "name": "Laptop_Price__Predictor",
+   "kind": "ml",
+   "commits": 1
+  },
+  {
+   "name": "Next_Word_Predictor_Using_Lstm_Project",
+   "kind": "ml",
+   "commits": 1
+  },
+  {
+   "name": "Online_Bookstore_Management_API",
+   "kind": "web",
+   "commits": 1
+  },
+  {
+   "name": "ReelNova",
+   "kind": "web",
+   "commits": 1
+  },
+  {
+   "name": "Web_tech_final_project",
+   "kind": "web",
+   "commits": 1
+  },
+  {
+   "name": "finalproject",
+   "kind": "web",
+   "commits": 1
+  }
+ ]
+}

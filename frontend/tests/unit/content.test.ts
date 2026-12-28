@@ -9,7 +9,7 @@ const from = (docs: Record<string, unknown[]>) => async (groq: string) => {
 describe('getContent', () => {
   it('falls back to local data when Sanity throws', async () => {
     const c = await getContent(async () => { throw new Error('offline') })
-    expect(c.projects.map((p) => p.slug)).toEqual(['paypulse', 'dr-hassan-clinic', 'triostep'])
+    expect(c.projects.map((p) => p.slug)).toEqual(['parley', 'paypulse', 'dr-hassan-clinic', 'triostep'])
     expect(c.posts).toEqual([])
     expect(c.milestones.length).toBeGreaterThan(0)
   })
@@ -17,7 +17,7 @@ describe('getContent', () => {
   it('uses Sanity documents for a type that has them, local data for the rest', async () => {
     const c = await getContent(from({ goal: [{ text: 'Ship it', status: 'doing' }] }))
     expect(c.goals).toEqual([{ text: 'Ship it', status: 'doing' }])
-    expect(c.projects).toHaveLength(3)
+    expect(c.projects).toHaveLength(4)
   })
 
   it('sorts milestones oldest first and posts newest first', async () => {
@@ -47,6 +47,6 @@ describe('getContent', () => {
 
   it('never claims PayPulse always waits for approval', async () => {
     const c = await getContent(async () => [])
-    expect(c.projects[0].summary).toMatch(/off by default/)
+    expect(c.projects.find((p) => p.slug === 'paypulse')!.summary).toMatch(/off by default/)
   })
 })

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
+import Commits from '../components/Commits.astro'
 import Agent from '../components/Agent.astro'
 import Motion from '../components/Motion.astro'
 import Scene from '../components/Scene.astro'
@@ -16,12 +17,13 @@ import { getContent } from '../lib/content'
 
 const { profile, projects, posts, milestones, certificates } = await getContent()
 ---
-<Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad builds AI agents that keep a person in the loop, and websites that clients can run themselves.">
+<Base title="Hashir Ahmad · AI and full-stack engineer" description="Hashir Ahmad, AI engineer and full-stack developer: multi-agent systems with LangGraph and Python, web apps with React and TypeScript.">
   <Header home hasJournal={posts.length > 0} />
   <Scene />
   <main id="main">
-    <Hero photo={profile.photo} cv={profile.cv} projects={projects} />
+    <Hero photo={profile.photo} cv={profile.cv} projects={projects} certificates={certificates.length} />
     <Work projects={projects} />
+    <Commits />
     <Services />
     <Agent projects={projects} />
     <Journey milestones={milestones} />

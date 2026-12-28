@@ -35,7 +35,7 @@ describe('agent run', () => {
   })
 
   it('drafts a message naming the proof, and works without one', () => {
-    expect(draft('clinic', projects[1])).toContain('Dr. Hassan Dental Clinic')
+    expect(draft('clinic', projects.find((p) => p.slug === 'dr-hassan-clinic'))).toContain('Dr. Hassan Dental Clinic')
     expect(draft('reminders', undefined).length).toBeGreaterThan(10)
   })
 

@@ -3,6 +3,8 @@ import AxeBuilder from '@axe-core/playwright'
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/github', (route) => route.fulfill({ json: { success: false } }))
+  // Parley's player comes from its own site; a stand-in keeps the check to this site
+  await page.route('https://parley-ai-agents.vercel.app/**', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><title>Parley replay</title><main><h1>Replay</h1></main></html>' }))
 })
 
 /** Scroll through once so every heading has revealed itself. */
@@ -15,7 +17,7 @@ async function walk(page: Page) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
 }
 
-for (const path of ['/', '/journal/long-title/', '/work/global-avenir/']) {
+for (const path of ['/', '/journal/long-title/', '/work/global-avenir/', '/work/parley/']) {
   for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     test(`${path} has no accessibility violations (motion: ${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion })

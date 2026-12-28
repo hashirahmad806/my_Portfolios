@@ -1,0 +1,127 @@
+---
+// Parley in more detail. Everything here is taken from the project's own README, design and decision records.
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import Motion from '../../components/Motion.astro'
+import { whatsappLink } from '../../lib/whatsapp'
+
+const url = 'https://parley-ai-agents.vercel.app'
+const code = 'https://github.com/hashirahmad806/Parley-AI-Agents'
+const stack = ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'Groq', 'Astro', 'React', 'GSAP', 'Three.js']
+const facts = [
+  ['My part', 'All of it: agents, server and website'],
+  ['When', 'December 2026 to now'],
+  ['Status', 'Website live, more to build'],
+]
+const team = [
+  ['Scout', 'Finds what similar things sell for.'],
+  ['Negotiator', 'Picks your next offer and writes it.'],
+  ['Referee', 'Passes or blocks every message before it is shown.'],
+  ['Opponent', 'Plays the other side, with a secret lowest price of its own.'],
+]
+const safe = [
+  ['Code sets the price range', 'Each round, plain code decides the lowest and highest offer. The AI picks inside it and never sees your limit.'],
+  ['Checked before it is shown', 'Nothing appears on screen until the Referee passes it.'],
+  ['Each agent sees only its own data', 'The other side never learns your limit, and you never learn theirs.'],
+  ['You approve every deal', 'The run pauses and waits for your yes.'],
+  ['Go back and try again', 'Every turn is saved, so you can rewind, bargain harder and compare.'],
+]
+const next = [
+  'A hosted server: live bargaining is not hosted yet, so the site plays recorded runs.',
+  'Scores measured across many runs.',
+  'A live run with Claude (tested without the internet so far).',
+  'Limits on requests and spending.',
+]
+---
+<Base title="Parley: agents that negotiate for you · Hashir Ahmad" description="A team of LangGraph agents that researches a fair price, bargains for you and waits for your approval.">
+  <Header />
+  <!-- named, because the player inside has a main area of its own -->
+  <main id="main" aria-label="Parley">
+    <article class="wrap">
+      <div class="top">
+        <p class="label">Current project · My own work</p>
+        <h1>Parley</h1>
+        <p class="lead">A team of AI agents that negotiates for you. It researches a fair price, bargains with the other side, never spends past your limit, and waits for your approval.</p>
+        <dl class="facts">
+          {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <ul class="stack" aria-label="Built with">{stack.map((s) => <li>{s}</li>)}</ul>
+        <p class="links"><a class="btn p" href={url}>Visit the site ↗</a><a class="btn" href={code}>Code ↗</a><a class="btn" href="/projects/">← All projects</a></p>
+        <img class="hero" src="/work/parley-room.webp" alt="A negotiation in Parley: the four agents, their offers, a price chart and a deal waiting for approval" width="960" height="600" decoding="async" />
+      </div>
+
+      <section class="watch">
+        <div>
+          <h2>Watch it negotiate</h2>
+          <p>A recording of the real agents running on a real model, played by Parley’s own site.</p>
+          <p class="links"><a class="btn p" href={`${url}/arena`}>Try to beat the deal ↗</a></p>
+        </div>
+        <iframe src={`${url}/embed/`} title="A recorded negotiation in Parley" width="448" height="420" loading="lazy"></iframe>
+      </section>
+
+      <section>
+        <h2>The team of agents</h2>
+        <dl class="how">
+          {team.map(([name, job]) => <div class="rise"><dt>{name}</dt><dd>{job}</dd></div>)}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Why you can trust it</h2>
+        <ul class="safe">
+          {safe.map(([title, text]) => <li class="panel rise"><b>{title}</b><p>{text}</p></li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Not done yet</h2>
+        <ul class="next">{next.map((item) => <li>{item}</li>)}</ul>
+      </section>
+
+      <p class="end">
+        <a class="btn p" href={url}>Visit the site ↗</a>
+        <a class="btn" href={whatsappLink('Hi Hashir, I saw Parley on your portfolio and I need agents like this.\n\nWhat I need: ')}>I need something like this</a>
+        <a class="btn" href="/projects/">← All projects</a>
+      </p>
+    </article>
+  </main>
+  <Motion />
+</Base>
+
+<style>
+  article { max-width: 1040px; padding-top: 100px; padding-bottom: 80px; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(30px, 5vw, 56px); }
+  .lead { max-width: 620px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .facts dt { font: 500 14px var(--mono); color: var(--sig); }
+  .facts dd { font-size: 15px; margin-top: 4px; }
+  .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .stack li { font: 500 14px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hero { display: block; width: 100%; height: auto; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+
+  section { margin-top: 72px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; margin-bottom: 20px; }
+  .watch { display: grid; grid-template-columns: 1fr minmax(0, 448px); gap: 32px; align-items: center; }
+  .watch p { color: var(--muted); }
+  iframe { display: block; width: 100%; max-width: 448px; border: 1px solid var(--line); border-radius: var(--r); background: #f6f5f0; }
+
+  .how div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .how dt { font: 500 14px/1.7 var(--mono); color: var(--sig); }
+  .how dd { font-size: 16px; }
+  .safe { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .safe li { padding: 20px 22px; }
+  .safe b { display: block; margin-bottom: 6px; }
+  .safe p { font-size: 15px; color: var(--muted); }
+  .next { padding-left: 20px; color: var(--muted); }
+  .next li { margin-top: 8px; }
+
+  .end { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 64px; }
+
+  @media (max-width: 760px) {
+    .facts, .watch, .safe, .how div { grid-template-columns: 1fr; }
+    .facts { gap: 14px; }
+    .how div { gap: 4px; }
+    section { margin-top: 52px; }
+  }
+</style>

@@ -19,6 +19,13 @@ type Extra = Pick<CatalogProject, 'kinds' | 'role' | 'line' | 'layers' | 'keywor
 
 // what the three home page projects add on this page
 const extras: Record<string, Extra> = {
+  parley: {
+    kinds: ['agent', 'web'],
+    role: 'My own project, being built now',
+    line: 'AI agents that bargain for you, and wait for your yes.',
+    layers: { screen: 'Astro, React, GSAP, Three.js', server: 'FastAPI and a LangGraph agent team', data: 'Saved checkpoints, so any turn can be redone' },
+    keywords: 'negotiate negotiation bargain price rent salary deal offer multi-agent langgraph groq claude',
+  },
   paypulse: {
     kinds: ['agent', 'web'],
     line: 'Drafts payment reminders, and a person approves them before they go.',

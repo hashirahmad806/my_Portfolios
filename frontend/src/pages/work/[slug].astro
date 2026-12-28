@@ -8,8 +8,8 @@ import { whatsappLink } from '../../lib/whatsapp'
 
 export async function getStaticPaths() {
   const { projects } = await getContent()
-  // global-avenir has a page of its own, next to this file
-  return catalog(projects).filter((project) => project.slug !== 'global-avenir').map((project) => ({ params: { slug: project.slug }, props: { project } }))
+  // these have pages of their own, next to this file
+  return catalog(projects).filter((project) => !['global-avenir', 'parley'].includes(project.slug)).map((project) => ({ params: { slug: project.slug }, props: { project } }))
 }
 interface Props { project: CatalogProject }
 const { project } = Astro.props
@@ -52,7 +52,7 @@ const { layers } = project
 <style>
   article { max-width: 780px; padding-top: 130px; padding-bottom: 80px; overflow-wrap: anywhere; }
   h1 { font-size: clamp(30px, 4vw, 52px); }
-  h2 { font: 500 12px var(--mono); color: var(--sig); letter-spacing: 0; margin-top: 32px; }
+  h2 { font: 500 14px var(--mono); color: var(--sig); letter-spacing: 0; margin-top: 32px; }
   .decision { white-space: pre-line; }
   .steps { padding-left: 20px; }
   .steps li { padding-block: 4px; }

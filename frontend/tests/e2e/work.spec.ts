@@ -4,7 +4,7 @@ test('each main project shows a picture of the live site', async ({ page }) => {
   await page.route('**/api/github', (route) => route.fulfill({ json: { success: false } }))
   await page.goto('/#work')
   const shots = page.locator('#work .case img')
-  await expect(shots).toHaveCount(4)
+  await expect(shots).toHaveCount(5)
   for (const shot of await shots.all()) {
     await shot.scrollIntoViewIfNeeded()
     await expect(shot).toHaveAttribute('alt', /^Home page of /)
@@ -37,7 +37,7 @@ test('the PayPulse illustration sends nothing until the visitor approves', async
 test('the company project being built now comes first and looks like the others', async ({ page }) => {
   await page.goto('/')
   const cards = page.locator('#work .case')
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
   const now = cards.first()
   await expect(now).toContainText('Now building · Global Avenir Corporation')
   await expect(now.locator('dd').nth(1)).toContainText('In a team')

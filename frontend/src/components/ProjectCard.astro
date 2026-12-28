@@ -46,18 +46,18 @@ const end = p.gateStep ?? p.flow.length - 1
   .path i + i { margin-left: 16px; position: relative; }
   .path i + i::before { content: ''; position: absolute; right: 100%; top: 4px; width: 16px; height: 1px; background: var(--muted); }
   .path i.end { border-color: var(--sig); background: var(--sig); }
-  .meta { font: 400 11px var(--mono); color: var(--muted); }
+  .meta { font: 400 14px var(--mono); color: var(--muted); }
   .meta b { color: var(--sig); font-weight: 500; }
   h2 { font-size: 19px; line-height: 1.25; color: var(--text); }
   h2 a:hover { color: var(--sig); }
   .line { font-size: 14px; line-height: 1.55; color: var(--muted); }
-  .matched { font: 500 12px var(--mono); color: var(--sig); }
+  .matched { font: 500 14px var(--mono); color: var(--sig); }
   .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack li { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; }
+  .stack li { font: 500 14px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: auto; padding-top: 10px; }
   .more { font: 600 14px var(--sans); color: var(--text); padding-block: 11px; }
   .more:hover, .like:hover { color: var(--sig); }
-  .like { border-top: 1px solid var(--line); padding-block: 12px 0; font: 500 12px var(--mono); color: var(--muted); }
+  .like { border-top: 1px solid var(--line); padding-block: 12px 0; font: 500 14px var(--mono); color: var(--muted); }
   @media (max-width: 960px) { li[data-slug] { grid-column: span 3; } }
   @media (max-width: 640px) { li[data-slug] { grid-column: span 6; } }
   @supports (animation-timeline: view()) {

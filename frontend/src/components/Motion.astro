@@ -30,6 +30,8 @@ import Footer from './Footer.astro'
     })
     // the scroll animations are fetched only when motion is on; each gliding step is passed on to them
     import('../lib/anim').then(({ animate }) => lenis.on('scroll', animate().update))
+      // without them the first screen must not be left tall and empty
+      .catch(() => root.classList.remove('story'))
   }
   const toggle = document.querySelector<HTMLButtonElement>('#motion')!
   const note = document.querySelector<HTMLElement>('#note')!

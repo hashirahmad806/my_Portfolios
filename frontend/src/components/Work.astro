@@ -10,12 +10,14 @@ const { projects } = Astro.props
 
 // only what is true of each project today: no invented numbers
 const STORIES: Record<string, [string, string, string]> = {
+  parley: ['Say your limit too early and you pay it. Accept the first price and you overpay.', 'A team of LangGraph agents that bargains for you. Code, not the AI, sets the price range.', 'The website is live, with recorded runs of a real model. Live bargaining is not hosted yet.'],
   'global-avenir': ['A company with six engineering services needs one clear place to show them.', 'In a team: I added smooth scrolling, scroll animations, a lighter 3D start and richer Services, About and Approach pages.', 'In progress. The site is online and still being built.'],
   paypulse: ['Chasing late payments by hand takes time.', 'An agent that reads invoices from Excel and drafts WhatsApp reminders.', 'Live. By default, a person approves every reminder.'],
   'dr-hassan-clinic': ['A clinic needs to change its site without calling a developer.', 'The whole site, design to deployment, with an editor for the staff.', 'Live. Staff publish treatments, cases and articles.'],
   triostep: ['Shoppers need to find the right pair and keep their cart.', 'Most of the storefront with one teammate: search, filters, wishlist, cart.', 'Live, with a 39-pair catalogue.'],
 }
-// the project being built at work now comes first; its details are kept with the other projects
+// the projects being built now are marked as such. The one at work comes first; its details are kept with the other projects
+const NOW: Record<string, string> = { 'global-avenir': 'Now building · Global Avenir Corporation', parley: 'Now building · My own project' }
 const current = catalog(projects).filter((p) => p.slug === 'global-avenir')
 const shown = [...current, ...projects].map((p) => {
   // a whole-page picture, when one has been taken, can be looked through on hover
@@ -36,7 +38,7 @@ const shown = [...current, ...projects].map((p) => {
         </div>
       )}
       <div class="text">
-        {p.liveUrl && <p class="live">{p.slug === 'global-avenir' ? 'Now building · Global Avenir Corporation' : 'Live'}</p>}
+        {p.liveUrl && <p class="live">{NOW[p.slug] ?? 'Live'}</p>}
         <h3>{p.title}</h3>
         <dl class="story">
           {['Problem', 'Built', 'Result'].map((name, i) => <div><dt>{name}</dt><dd>{p.story[i]}</dd></div>)}
@@ -60,21 +62,21 @@ const shown = [...current, ...projects].map((p) => {
   .frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
   .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .bar span { margin-left: 10px; font: 400 11px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar span { margin-left: 10px; font: 400 14px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .window { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   /* hover looks down the page; leaving comes back quickly */
   :global(.js:not(.still)) img.tall { transition: object-position 1s var(--ease); }
   :global(.js:not(.still)) .frame:hover img.tall { object-position: bottom; transition: object-position 6s linear; }
-  .live { display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--sig); }
+  .live { display: flex; align-items: center; gap: 8px; font: 500 14px var(--mono); color: var(--sig); }
   .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sig); }
   h3 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; margin-top: 8px; }
   .story { margin-top: 14px; display: grid; gap: 8px; }
   .story div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; }
-  .story dt { font: 500 11px/2.1 var(--mono); color: var(--sig); }
+  .story dt { font: 500 14px/1.65 var(--mono); color: var(--sig); }
   .story dd { font-size: 15px; line-height: 1.5; color: var(--muted); }
   .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .stack li { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+  .stack li { font: 500 14px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
   .links { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
   .all { margin-top: 32px; }

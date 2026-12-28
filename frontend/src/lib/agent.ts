@@ -4,8 +4,8 @@ export const STEPS = ['plan', 'find proof', 'draft', 'approve', 'send'] as const
 
 export const NEEDS = {
   reminders: { label: 'Invoice reminders', contact: 'AI agent', keywords: ['invoice', 'reminder', 'agent', 'langchain'], ask: 'I need reminders for unpaid invoices' },
-  clinic: { label: 'A clinic website', contact: 'Website', keywords: ['clinic', 'website', 'staff', 'sanity'], ask: 'I need a clinic website that our staff can update' },
-  hire: { label: 'An AI hire', contact: 'Role', keywords: ['agent', 'langchain', 'python', 'fastapi'], ask: 'We are hiring for AI engineering work' },
+  clinic: { label: 'A business website', contact: 'Website', keywords: ['clinic', 'website', 'staff', 'sanity'], ask: 'I need a website that our staff can update' },
+  hire: { label: 'Hire me for AI work', contact: 'Role', keywords: ['agent', 'langchain', 'python', 'fastapi'], ask: 'We are hiring for AI engineering work' },
 } as const
 export type NeedId = keyof typeof NEEDS
 

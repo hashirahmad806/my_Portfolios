@@ -20,6 +20,7 @@ const person = {
 const setMotion = `(function(){var s=null;try{s=localStorage.getItem('motion')}catch(e){}
 var c=document.documentElement.classList;c.add('js');
 if(!(${motionOn})(s,matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('still')
+else if(matchMedia('(min-height: 560px)').matches)c.add('story')
 var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 document.documentElement.dataset.theme=(${themeOf})(t)})()`
 ---

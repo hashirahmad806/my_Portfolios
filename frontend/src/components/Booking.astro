@@ -91,18 +91,18 @@ import { whatsappLink } from '../lib/whatsapp'
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
   h3 { font: 600 22px var(--sans); color: var(--text); margin: 0; }
   .top p { font-size: 14px; color: var(--muted); margin-top: 4px; }
-  .top .now { font: 400 12px var(--mono); margin: 0; }
+  .top .now { font: 400 14px var(--mono); margin: 0; }
   .now b { color: var(--text); font-weight: 500; }
   .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
   /* the buttons are made by the script, so their rules are not scoped */
-  .days :global(button), .times :global(button) { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 48px; padding: 8px 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-s); color: var(--text); font: 500 13px var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+  .days :global(button), .times :global(button) { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 48px; padding: 8px 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-s); color: var(--text); font: 500 14px var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
   .days :global(button:hover:enabled), .times :global(button:hover) { border-color: var(--sig); }
   .days :global(button[aria-pressed='true']), .times :global(button[aria-pressed='true']) { border-color: var(--sig); color: var(--sig); box-shadow: 0 0 0 1px var(--sig); }
   .days :global(button:disabled) { cursor: default; color: var(--muted); background: transparent; border-style: dashed; }
   .days :global(b) { font-size: 17px; }
-  .days :global(small), .times :global(small) { font: 400 11px var(--mono); color: var(--muted); }
-  .picked { font: 500 12px var(--mono); color: var(--muted); }
+  .days :global(small), .times :global(small) { font: 400 14px var(--mono); color: var(--muted); }
+  .picked { font: 500 14px var(--mono); color: var(--muted); }
   .send { display: flex; flex-wrap: wrap; gap: 10px; }
   .send[hidden] { display: none; }
   @media (max-width: 520px) {

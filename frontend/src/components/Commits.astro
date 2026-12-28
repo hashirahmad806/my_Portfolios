@@ -1,0 +1,90 @@
+---
+// My public commits, sorted by kind of work: it comes after the projects, as proof of the work behind them.
+import sky from '../data/commits.json'
+const NAMES: Record<string, string> = {
+  my_Portfolios: 'This portfolio', Hassan_Web: 'Dr. Hassan clinic', MY_own_Portolio: 'Earlier portfolio', 'ai-payment-reminder-agent': 'PayPulse',
+  Lang_chain_Learning: 'LangChain study', LangChain_Projects: 'LangChain projects', Machine_Deep_Learning_Tasks: 'Deep learning',
+  Data_Science_final_project: 'Data science', Plant_Village_Deep_Learing_Project: 'Plant disease',
+}
+const kinds = ([['agent', 'AI agents & LLM apps'], ['web', 'Web & software'], ['ml', 'Machine learning']] as const).map(([id, title]) => {
+  const mine = sky.repos.filter((r) => r.kind === id)
+  return { id, title, commits: mine.reduce((n, r) => n + r.commits, 0), projects: mine.length, names: mine.slice(0, 3).map((r) => NAMES[r.name] ?? r.name) }
+})
+---
+<section id="commits">
+  <div class="stage">
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <div class="head">
+      <p class="label">Behind the work</p>
+      <h2>What my commits say I do</h2>
+      <p class="plain">A commit is one saved change to my code. Each dot is one.</p>
+    </div>
+    <ul class="groups">
+      {kinds.map((k) => (
+        <li class={k.id}>
+          <p class="count"><b>{k.commits}</b> commits</p>
+          <h3>{k.title}</h3>
+          <p>{k.names.join(' · ')}</p>
+          <small>{k.projects} public projects</small>
+        </li>
+      ))}
+    </ul>
+    <div class="finale">
+      <h3>Yours could be the next one.</h3>
+      <p>Tell me what is eating your team’s week.</p>
+      <div class="cta"><a class="btn p" href="#book">Book a 30-minute call</a><a class="btn" href="#services">What you can hire me for</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { createField, type Repo } from '../lib/field'
+  import sky from '../data/commits.json'
+
+  const still = document.documentElement.classList.contains('still')
+  // with motion off there is no sorting to watch, so it is shown already sorted
+  createField(document.querySelector<HTMLCanvasElement>('#commits canvas')!, sky.repos as Repo[], still, still ? 1 : 0)
+</script>
+
+<style>
+  #commits { position: relative; }
+  .stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .head { position: absolute; left: 16px; right: 16px; top: max(74px, 9vh); text-align: center; }
+  @media (max-height: 700px) and (min-width: 900px) { h2 { font-size: 34px; } .plain { margin-top: 0; } .head .label { display: none; } }
+  .head .label { justify-content: center; margin-bottom: 10px; }
+  .plain { margin-top: 6px; color: var(--muted); font-size: 16px; }
+  h2 { font-size: clamp(28px, 3.6vw, 52px); }
+  .groups { position: absolute; left: 0; right: 0; bottom: 6vh; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .groups li { --dot: var(--sig); padding: 0 24px; text-align: center; }
+  .count { font: 500 14px var(--mono); color: var(--muted); }
+  .count b { font: 800 34px var(--sans); color: var(--text); letter-spacing: -.03em; }
+  .groups h3 { font-size: clamp(19px, 1.8vw, 26px); margin-top: 2px; }
+  .groups li > p:not(.count) { font-size: 14px; color: var(--muted); }
+  small { font: 400 14px var(--mono); color: var(--muted); }
+  .finale { display: none; }
+
+  /* with motion: the screen holds still while the sky sorts itself */
+  :global(html.story) #commits { height: 300vh; }
+  :global(html.story) .stage { position: sticky; top: 0; min-height: 0; }
+  :global(html.story) .groups li, :global(html.story) .finale { visibility: hidden; }
+  :global(html.story) .finale { display: flex; flex-direction: column; align-items: center; position: absolute; left: 16px; right: 16px; bottom: 15vh; text-align: center; }
+  .finale h3 { font-size: clamp(30px, 4.4vw, 62px); line-height: 1.05; }
+  .finale p { color: var(--muted); margin-top: 6px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+  /* phones: each cluster on the left, its words beside it */
+  @media (max-width: 899px) {
+    .head { top: 84px; bottom: 3vh; display: flex; flex-direction: column; }
+    .plain { margin-top: auto; }
+    h2 { font-size: 26px; }
+    .groups { top: 0; bottom: 0; display: block; }
+    .groups li { position: absolute; left: 52%; right: 8px; padding: 0; text-align: left; translate: 0 -50%; }
+    .groups li:nth-child(1) { top: 30%; }
+    .groups li:nth-child(2) { top: 52%; }
+    .groups li:nth-child(3) { top: 74%; }
+    .groups li > p:not(.count) { font-size: 14px; }
+    .count b { font-size: 28px; }
+    :global(html.story) .finale { bottom: 10vh; }
+  }
+</style>

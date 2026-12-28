@@ -5,25 +5,33 @@ import { profile } from '../data/profile'
 import { projectChat } from '../lib/whatsapp'
 import { NEEDS } from '../lib/agent'
 import type { Project } from '../lib/types'
-interface Props { photo: string; cv?: string; projects: Project[] }
-const { photo, projects } = Astro.props
+import sky from '../data/commits.json'
+interface Props { photo: string; cv?: string; projects: Project[]; certificates: number }
+const { photo, projects, certificates } = Astro.props
 const cv = Astro.props.cv ?? (existsSync(join(process.cwd(), 'public', 'cv.pdf')) ? '/cv.pdf' : undefined)
 // a phone shows the portrait small, so it is given a small file
 const small = photo === '/me.webp' ? '/me-384.webp' : photo.replace('w=720&h=900', 'w=384&h=480')
 const live = projects.filter((p) => p.liveUrl)
+// an overview for a quick look: a short name, and what the thing is
+const ABOUT: Record<string, [string, string]> = {
+  parley: ['Parley', 'Agents that negotiate'],
+  paypulse: ['PayPulse', 'Payment reminder agent'],
+  'dr-hassan-clinic': ['Dr. Hassan clinic', 'Staff-edited website'],
+  triostep: ['Triostep', 'Online shoe shop'],
+}
 ---
 <section id="hero" class="rv">
   <div class="grid" aria-hidden="true"></div>
   <div class="wrap intro">
     <div class="words">
     <h1>
-      <span class="who">Hashir Ahmad · AI and full-stack developer</span>
-      <span class="mask"><span>Websites, and AI agents </span></span>
-      <span class="mask"><span>that do your office’s </span></span>
-      <span class="mask"><span>repetitive work<em>.</em></span></span>
+      <span class="who">Hashir Ahmad · AI engineer and full-stack developer</span>
+      <span class="mask"><span>I build AI agents and </span></span>
+      <span class="mask"><span>web apps your business </span></span>
+      <span class="mask"><span>can rely on<em>.</em></span></span>
     </h1>
-    <p class="lead">I’m an AI engineer and full-stack developer in Peshawar. I build it, put it online and hand it over.</p>
-    <div class="cta"><a class="btn p" href="#book">Book a call</a><a class="btn" href="#work">See the work</a></div>
+    <p class="lead">Multi-agent systems in LangGraph and Python, web apps in React and TypeScript, with approval built in. Open to client projects and engineering roles.</p>
+    <div class="cta"><a class="btn p" href="#book">Book a 30-minute call</a><a class="btn" href="#work">See my projects</a></div>
     <ul class="social">
       <li><a href={profile.github}>GitHub</a></li>
       <li><a href={profile.linkedin}>LinkedIn</a></li>
@@ -32,8 +40,11 @@ const live = projects.filter((p) => p.liveUrl)
     </ul>
     {live.length > 0 && (
       <div class="live">
-        <p>Live now</p>
-        <ul>{live.map((p) => <li><a href={p.liveUrl}>{p.title.split(':')[0]} ↗</a></li>)}</ul>
+        <p>Selected work, live</p>
+        <ul>{live.map((p) => {
+          const [name, what] = ABOUT[p.slug] ?? [p.title.split(':')[0], '']
+          return <li><a href={p.liveUrl}><b>{name} ↗</b><small>{what}</small></a></li>
+        })}</ul>
       </div>
     )}
     </div>
@@ -48,10 +59,10 @@ const live = projects.filter((p) => p.liveUrl)
   </div>
   <div class="wrap strip">
     <dl class="spec">
-      <div><dt>Now</dt><dd>Global Avenir Corporation</dd></div>
-      <div><dt>Agents</dt><dd>Python · LangChain · LangGraph</dd></div>
-      <div><dt>Web</dt><dd>TypeScript · React · Astro</dd></div>
+      <div><dt>Now</dt><dd>AI engineer at Global Avenir</dd></div>
       <div><dt>Study</dt><dd>BS Computer Science, UET Peshawar</dd></div>
+      <div><dt>GitHub</dt><dd>{sky.repos.length} public projects</dd></div>
+      <div><dt>Certificates</dt><dd>{certificates}, including Azure AI Fundamentals</dd></div>
     </dl>
   </div>
 </section>
@@ -68,7 +79,7 @@ const live = projects.filter((p) => p.liveUrl)
   .intro { width: 100%; margin-top: auto; margin-bottom: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 56px; align-items: center; }
   .words { grid-column: 1; grid-row: 1; min-width: 0; }
   .desk { grid-column: 2; grid-row: 1; overflow: hidden; }
-  .bar { display: flex; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid var(--line); font: 500 11px var(--mono); color: var(--muted); }
+  .bar { display: flex; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid var(--line); font: 500 14px var(--mono); color: var(--muted); }
   .bar span:last-child { color: var(--sig); }
   .ask { border-top: 1px solid var(--line); padding: 14px; }
   .ask p { font-weight: 600; margin-bottom: 8px; }
@@ -80,23 +91,25 @@ const live = projects.filter((p) => p.liveUrl)
     /* a cut-out portrait: a soft light behind it, fading out at the shoulders' base */
     background: radial-gradient(ellipse 60% 55% at 50% 52%, var(--glow), transparent 70%);
   }
-  .social, .live ul { list-style: none; display: flex; flex-wrap: wrap; }
-  .social { gap: 22px; margin-top: 18px; font: 500 13px var(--mono); }
+  .social { list-style: none; display: flex; flex-wrap: wrap; }
+  .social { gap: 22px; margin-top: 18px; font: 500 14px var(--mono); }
   .social a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); }
   .live { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .live p { font: 500 11px var(--mono); color: var(--sig); }
-  .live ul { gap: 4px 24px; }
-  .live a { display: inline-block; padding: 6px 0; font-size: 15px; }
-  .social a:hover, .live a:hover { color: var(--sig); }
+  .live p { font: 500 14px var(--mono); color: var(--sig); }
+  .live ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 4px 16px; }
+  .live a { display: block; padding: 4px 0; line-height: 1.35; }
+  .live b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .live small { display: block; font-size: 14px; color: var(--muted); }
+  .social a:hover, .live a:hover b { color: var(--sig); }
   h1 { font-size: clamp(32px, 4.8vw, 66px); line-height: 1.08; }
-  .who { display: block; font: 500 13px var(--mono); letter-spacing: 0; color: var(--sig); margin-bottom: 18px; }
+  .who { display: block; font: 500 14px var(--mono); letter-spacing: 0; color: var(--sig); margin-bottom: 18px; }
   em { font-style: normal; color: var(--sig); }
   .lead { margin-top: 20px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
   .spec { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .spec div { padding: 14px 18px 0; border-left: 1px solid var(--line); }
   .spec div:first-child { border: 0; padding-left: 0; }
-  dt { font: 500 11px var(--mono); color: var(--sig); }
+  dt { font: 500 14px var(--mono); color: var(--sig); }
   dd { font-size: 14px; }
   /* laptops: tighten so the whole introduction fits one screen */
   @media (min-width: 881px) and (max-height: 860px) {
@@ -109,6 +122,7 @@ const live = projects.filter((p) => p.liveUrl)
   }
   /* small enough that each line of the headline stays one line */
   @media (max-width: 420px) { h1 { font-size: clamp(23px, 7.4vw, 30px); } }
+  @media (max-width: 420px) { .social { gap: 16px; } .cta { flex-direction: column; gap: 10px; } }
   @media (max-width: 880px) {
     .intro { grid-template-columns: 1fr; gap: 20px; }
     /* on a phone: photo, then the introduction, then the choices */
@@ -118,5 +132,8 @@ const live = projects.filter((p) => p.liveUrl)
     .portrait { order: -1; width: 128px; height: 160px; }
     .ask { order: 1; border: 0; padding: 0; }
     .spec { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+    .live ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+    .lead { font-size: 16px; }
+    .live b { white-space: normal; }
   }
 </style>

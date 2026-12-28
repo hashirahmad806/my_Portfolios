@@ -2,6 +2,18 @@ import type { Project } from '../lib/types'
 
 export const projects: Project[] = [
   {
+    slug: 'parley',
+    image: '/work/parley.webp',
+    title: 'Parley: agents that negotiate for you',
+    problem: 'Say your limit too early and you pay it. Accept the first price and you overpay.',
+    summary: 'A team of LangGraph agents researches a fair price and bargains for you, never past your limit. You approve the deal.',
+    stack: ['Python', 'LangGraph', 'FastAPI', 'Groq', 'React', 'Astro'],
+    flow: ['your limit', 'research', 'offer inside a set range', 'referee check', 'your approval', 'deal or walk away'],
+    gateStep: 4,
+    liveUrl: 'https://parley-ai-agents.vercel.app',
+    codeUrl: 'https://github.com/hashirahmad806/Parley-AI-Agents',
+  },
+  {
     slug: 'paypulse',
     image: '/work/paypulse.webp',
     title: 'PayPulse: payment reminder agent',

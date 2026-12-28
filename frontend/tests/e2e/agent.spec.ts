@@ -23,7 +23,7 @@ test('a choice in the hero runs the agent up to approval, and no further', async
 test('approving sends the edited draft once', async ({ page }) => {
   const bodies: string[] = []
   await page.route('**/api/contact', (route) => { bodies.push(route.request().postData()!); return route.fulfill({ status: 201, json: { success: true } }) })
-  await brief(page, 'A clinic website')
+  await brief(page, 'A business website')
   await page.getByLabel('Draft message to Hashir').fill('My own words about our clinic.')
   await page.getByLabel('Name for the reply').fill('Sam')
   await page.getByLabel('Email for the reply').fill('sam@example.com')
